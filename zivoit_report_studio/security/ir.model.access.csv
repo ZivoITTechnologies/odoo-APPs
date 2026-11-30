@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zrs_template_user,zrs.template user,model_zrs_template,base.group_user,1,0,0,0
+access_zrs_template_designer,zrs.template designer,model_zrs_template,group_zrs_designer,1,1,1,0
+access_zrs_template_manager,zrs.template manager,model_zrs_template,group_zrs_manager,1,1,1,1
+access_zrs_element_user,zrs.element user,model_zrs_element,base.group_user,1,0,0,0
+access_zrs_element_designer,zrs.element designer,model_zrs_element,group_zrs_designer,1,1,1,1
+access_zrs_element_line_user,zrs.element.line user,model_zrs_element_line,base.group_user,1,0,0,0
+access_zrs_element_line_designer,zrs.element.line designer,model_zrs_element_line,group_zrs_designer,1,1,1,1
+access_zrs_version_user,zrs.template.version user,model_zrs_template_version,base.group_user,1,0,0,0
+access_zrs_version_designer,zrs.template.version designer,model_zrs_template_version,group_zrs_designer,1,1,1,0
+access_zrs_version_manager,zrs.template.version manager,model_zrs_template_version,group_zrs_manager,1,1,1,1
+access_zrs_gallery_user,zrs.gallery user,model_zrs_gallery,base.group_user,1,0,0,0
+access_zrs_gallery_manager,zrs.gallery manager,model_zrs_gallery,group_zrs_manager,1,1,1,1
+access_zrs_ai_wizard_designer,zrs.ai.wizard designer,model_zrs_ai_wizard,group_zrs_designer,1,1,1,1
+access_zrs_import_wizard_designer,zrs.import.wizard designer,model_zrs_import_wizard,group_zrs_designer,1,1,1,1
+access_ir_model_zrs_designer,ir.model zrs designer,base.model_ir_model,group_zrs_designer,1,0,0,0
+access_ir_model_fields_zrs_designer,ir.model.fields zrs designer,base.model_ir_model_fields,group_zrs_designer,1,0,0,0

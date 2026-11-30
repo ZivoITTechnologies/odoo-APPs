@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zrs_version_view_list" model="ir.ui.view">
+        <field name="name">zrs.template.version.list</field>
+        <field name="model">zrs.template.version</field>
+        <field name="arch" type="xml">
+            <list string="Versions" create="0">
+                <field name="create_date" string="Saved On"/>
+                <field name="template_id"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="element_count" string="Elements"/>
+                <button name="action_restore" type="object" string="Restore" icon="fa-undo" class="btn-link"
+                        confirm="Restore this version? The current layout is saved as a new version first."
+                        groups="zivoit_report_studio.group_zrs_designer"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zrs_version_view_form" model="ir.ui.view">
+        <field name="name">zrs.template.version.form</field>
+        <field name="model">zrs.template.version</field>
+        <field name="arch" type="xml">
+            <form string="Version" create="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore this Version" class="btn-primary"
+                            confirm="Restore this version? The current layout is saved as a new version first."
+                            groups="zivoit_report_studio.group_zrs_designer"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="template_id"/>
+                        <field name="name"/>
+                        <field name="user_id"/>
+                        <field name="create_date" string="Saved On"/>
+                    </group>
+                    <field name="snapshot" widget="code" options="{'mode': 'javascript'}" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zrs_version" model="ir.actions.act_window">
+        <field name="name">Template Versions</field>
+        <field name="res_model">zrs.template.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

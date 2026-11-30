@@ -1,0 +1,3253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="gallery_01" model="zrs.gallery">
+            <field name="name">Quotation / Sales Order - Classic</field>
+            <field name="sequence">10</field>
+            <field name="category">sales</field>
+            <field name="style">Classic</field>
+            <field name="model_name">sale.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Title switches between Quotation and Sales Order with the order status. Delivery address, line table with sections and notes, taxes, totals, terms and customer signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent'))]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Sales Order {{name}}",
+   "condition_domain": "[('state', 'not in', ('draft', 'sent'))]"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Customer",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "address",
+   "field_path": "partner_shipping_id",
+   "content": "Delivery Address",
+   "col_span": 6,
+   "addr_show_email": false
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Date"
+    },
+    {
+     "field_path": "validity_date",
+     "label": "Valid Until"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Salesperson"
+    },
+    {
+     "field_path": "client_order_ref",
+     "label": "Your Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "striped",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 40
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Quantity",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "discount",
+     "label": "Disc.%",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Customer Signature"
+  }
+ ],
+ "name": "Quotation / Sales Order - Classic",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_02" model="zrs.gallery">
+            <field name="name">Invoice / Credit Note - Classic</field>
+            <field name="sequence">20</field>
+            <field name="category">invoicing</field>
+            <field name="style">Classic</field>
+            <field name="model_name">account.move</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Invoice, credit note and vendor bill in one layout (conditional titles), line table, totals with amount due, payment reference QR code and signatory.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Invoice {{name}}",
+   "condition_domain": "[('move_type', '=', 'out_invoice')]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Credit Note {{name}}",
+   "condition_domain": "[('move_type', '=', 'out_refund')]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Vendor Bill {{name}}",
+   "condition_domain": "[('move_type', 'in', ('in_invoice', 'in_refund'))]"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Bill To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "invoice_date",
+     "label": "Invoice Date"
+    },
+    {
+     "field_path": "invoice_date_due",
+     "label": "Due Date"
+    },
+    {
+     "field_path": "invoice_origin",
+     "label": "Source"
+    },
+    {
+     "field_path": "ref",
+     "label": "Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "invoice_line_ids",
+   "table_style": "striped",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 42
+    },
+    {
+     "field_path": "quantity",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Subtotal"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Tax"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    },
+    {
+     "field_path": "amount_residual",
+     "label": "Amount Due"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "narration",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "barcode",
+   "barcode_type": "QR",
+   "field_path": "payment_reference",
+   "col_span": 3,
+   "image_height": 90,
+   "barcode_width": 300,
+   "margin_top": 16
+  },
+  {
+   "type": "text",
+   "col_span": 5,
+   "font_size": 10,
+   "content": "Scan to see the payment reference {{payment_reference}}.\nPlease use it as the communication of your transfer.",
+   "margin_top": 30
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Authorised Signatory\n{{company_id.name}}"
+  }
+ ],
+ "name": "Invoice / Credit Note - Classic",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_03" model="zrs.gallery">
+            <field name="name">RFQ / Purchase Order - Classic</field>
+            <field name="sequence">30</field>
+            <field name="category">purchase</field>
+            <field name="style">Classic</field>
+            <field name="model_name">purchase.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Request for quotation that becomes a purchase order once confirmed. Expected arrival, buyer, payment terms, incoterm and approval signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Request for Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent', 'to approve'))]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Purchase Order {{name}}",
+   "condition_domain": "[('state', 'in', ('purchase', 'done', 'cancel'))]"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Vendor",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Deadline"
+    },
+    {
+     "field_path": "date_planned",
+     "label": "Expected Arrival"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Buyer"
+    },
+    {
+     "field_path": "partner_ref",
+     "label": "Vendor Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "striped",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 34
+    },
+    {
+     "field_path": "name",
+     "label": "Description"
+    },
+    {
+     "field_path": "product_qty",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "field",
+   "field_path": "incoterm_id",
+   "label": "Incoterm"
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Approved by {{user_id.name}}"
+  }
+ ],
+ "name": "RFQ / Purchase Order - Classic",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_04" model="zrs.gallery">
+            <field name="name">Delivery Slip - Classic</field>
+            <field name="sequence">40</field>
+            <field name="category">inventory</field>
+            <field name="style">Classic</field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Delivery slip with Code128 barcode of the reference, numbered product lines, ordered vs delivered quantities and receiver signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Delivery Slip {{name}}"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Deliver To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "barcode",
+   "field_path": "name",
+   "barcode_type": "Code128",
+   "col_span": 6,
+   "align": "right",
+   "image_height": 50
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "origin",
+     "label": "Order"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Scheduled Date"
+    },
+    {
+     "field_path": "date_done",
+     "label": "Shipping Date"
+    },
+    {
+     "field_path": "picking_type_id",
+     "label": "Operation"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "move_ids",
+   "table_style": "striped",
+   "show_row_number": true,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 55
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Ordered",
+     "align": "right"
+    },
+    {
+     "field_path": "quantity",
+     "label": "Delivered",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom",
+     "label": "Unit"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Notes",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Received by"
+  }
+ ],
+ "name": "Delivery Slip - Classic",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_05" model="zrs.gallery">
+            <field name="name">Quotation / Sales Order - Modern</field>
+            <field name="sequence">50</field>
+            <field name="category">sales</field>
+            <field name="style">Modern</field>
+            <field name="model_name">sale.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Title switches between Quotation and Sales Order with the order status. Delivery address, line table with sections and notes, taxes, totals, terms and customer signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#0F766E",
+ "secondary_color": "#E6F4F1",
+ "font_family": "roboto",
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "company_id.logo",
+   "col_span": 6,
+   "image_height": 64
+  },
+  {
+   "type": "text",
+   "col_span": 6,
+   "align": "right",
+   "font_size": 11,
+   "content": "{{company_id.name}}\n{{company_id.street}}\n{{company_id.city}} {{company_id.zip}}\n{{company_id.email}} | {{company_id.phone}}"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Sales Order {{name}}",
+   "condition_domain": "[('state', 'not in', ('draft', 'sent'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Customer",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "address",
+   "field_path": "partner_shipping_id",
+   "content": "Delivery Address",
+   "col_span": 6,
+   "addr_show_email": false
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Date"
+    },
+    {
+     "field_path": "validity_date",
+     "label": "Valid Until"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Salesperson"
+    },
+    {
+     "field_path": "client_order_ref",
+     "label": "Your Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "bordered",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 40
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Quantity",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "discount",
+     "label": "Disc.%",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Customer Signature"
+  }
+ ],
+ "name": "Quotation / Sales Order - Modern",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_06" model="zrs.gallery">
+            <field name="name">Invoice / Credit Note - Modern</field>
+            <field name="sequence">60</field>
+            <field name="category">invoicing</field>
+            <field name="style">Modern</field>
+            <field name="model_name">account.move</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Invoice, credit note and vendor bill in one layout (conditional titles), line table, totals with amount due, payment reference QR code and signatory.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#0F766E",
+ "secondary_color": "#E6F4F1",
+ "font_family": "roboto",
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "company_id.logo",
+   "col_span": 6,
+   "image_height": 64
+  },
+  {
+   "type": "text",
+   "col_span": 6,
+   "align": "right",
+   "font_size": 11,
+   "content": "{{company_id.name}}\n{{company_id.street}}\n{{company_id.city}} {{company_id.zip}}\n{{company_id.email}} | {{company_id.phone}}"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Invoice {{name}}",
+   "condition_domain": "[('move_type', '=', 'out_invoice')]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Credit Note {{name}}",
+   "condition_domain": "[('move_type', '=', 'out_refund')]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Vendor Bill {{name}}",
+   "condition_domain": "[('move_type', 'in', ('in_invoice', 'in_refund'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Bill To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "invoice_date",
+     "label": "Invoice Date"
+    },
+    {
+     "field_path": "invoice_date_due",
+     "label": "Due Date"
+    },
+    {
+     "field_path": "invoice_origin",
+     "label": "Source"
+    },
+    {
+     "field_path": "ref",
+     "label": "Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "invoice_line_ids",
+   "table_style": "bordered",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 42
+    },
+    {
+     "field_path": "quantity",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Subtotal"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Tax"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    },
+    {
+     "field_path": "amount_residual",
+     "label": "Amount Due"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "narration",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "barcode",
+   "barcode_type": "QR",
+   "field_path": "payment_reference",
+   "col_span": 3,
+   "image_height": 90,
+   "barcode_width": 300,
+   "margin_top": 16
+  },
+  {
+   "type": "text",
+   "col_span": 5,
+   "font_size": 10,
+   "content": "Scan to see the payment reference {{payment_reference}}.\nPlease use it as the communication of your transfer.",
+   "margin_top": 30
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Authorised Signatory\n{{company_id.name}}"
+  }
+ ],
+ "name": "Invoice / Credit Note - Modern",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_07" model="zrs.gallery">
+            <field name="name">RFQ / Purchase Order - Modern</field>
+            <field name="sequence">70</field>
+            <field name="category">purchase</field>
+            <field name="style">Modern</field>
+            <field name="model_name">purchase.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Request for quotation that becomes a purchase order once confirmed. Expected arrival, buyer, payment terms, incoterm and approval signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#0F766E",
+ "secondary_color": "#E6F4F1",
+ "font_family": "roboto",
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "company_id.logo",
+   "col_span": 6,
+   "image_height": 64
+  },
+  {
+   "type": "text",
+   "col_span": 6,
+   "align": "right",
+   "font_size": 11,
+   "content": "{{company_id.name}}\n{{company_id.street}}\n{{company_id.city}} {{company_id.zip}}\n{{company_id.email}} | {{company_id.phone}}"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Request for Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent', 'to approve'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Purchase Order {{name}}",
+   "condition_domain": "[('state', 'in', ('purchase', 'done', 'cancel'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Vendor",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Deadline"
+    },
+    {
+     "field_path": "date_planned",
+     "label": "Expected Arrival"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Buyer"
+    },
+    {
+     "field_path": "partner_ref",
+     "label": "Vendor Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "bordered",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 34
+    },
+    {
+     "field_path": "name",
+     "label": "Description"
+    },
+    {
+     "field_path": "product_qty",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "field",
+   "field_path": "incoterm_id",
+   "label": "Incoterm"
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Approved by {{user_id.name}}"
+  }
+ ],
+ "name": "RFQ / Purchase Order - Modern",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_08" model="zrs.gallery">
+            <field name="name">Delivery Slip - Modern</field>
+            <field name="sequence">80</field>
+            <field name="category">inventory</field>
+            <field name="style">Modern</field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Delivery slip with Code128 barcode of the reference, numbered product lines, ordered vs delivered quantities and receiver signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#0F766E",
+ "secondary_color": "#E6F4F1",
+ "font_family": "roboto",
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "company_id.logo",
+   "col_span": 6,
+   "image_height": 64
+  },
+  {
+   "type": "text",
+   "col_span": 6,
+   "align": "right",
+   "font_size": 11,
+   "content": "{{company_id.name}}\n{{company_id.street}}\n{{company_id.city}} {{company_id.zip}}\n{{company_id.email}} | {{company_id.phone}}"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Delivery Slip {{name}}",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Deliver To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "barcode",
+   "field_path": "name",
+   "barcode_type": "Code128",
+   "col_span": 6,
+   "align": "right",
+   "image_height": 50
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "origin",
+     "label": "Order"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Scheduled Date"
+    },
+    {
+     "field_path": "date_done",
+     "label": "Shipping Date"
+    },
+    {
+     "field_path": "picking_type_id",
+     "label": "Operation"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "move_ids",
+   "table_style": "bordered",
+   "show_row_number": true,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 55
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Ordered",
+     "align": "right"
+    },
+    {
+     "field_path": "quantity",
+     "label": "Delivered",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom",
+     "label": "Unit"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Notes",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Received by"
+  }
+ ],
+ "name": "Delivery Slip - Modern",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_09" model="zrs.gallery">
+            <field name="name">Quotation / Sales Order - Minimal</field>
+            <field name="sequence">90</field>
+            <field name="category">sales</field>
+            <field name="style">Minimal</field>
+            <field name="model_name">sale.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Title switches between Quotation and Sales Order with the order status. Delivery address, line table with sections and notes, taxes, totals, terms and customer signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#222222",
+ "secondary_color": "#F4F4F4",
+ "font_family": "serif",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent'))]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Sales Order {{name}}",
+   "condition_domain": "[('state', 'not in', ('draft', 'sent'))]"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Customer",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "address",
+   "field_path": "partner_shipping_id",
+   "content": "Delivery Address",
+   "col_span": 6,
+   "addr_show_email": false
+  },
+  {
+   "type": "fields_block",
+   "block_style": "list",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Date"
+    },
+    {
+     "field_path": "validity_date",
+     "label": "Valid Until"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Salesperson"
+    },
+    {
+     "field_path": "client_order_ref",
+     "label": "Your Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "minimal",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 40
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Quantity",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "discount",
+     "label": "Disc.%",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Customer Signature"
+  }
+ ],
+ "name": "Quotation / Sales Order - Minimal",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_10" model="zrs.gallery">
+            <field name="name">Invoice / Credit Note - Minimal</field>
+            <field name="sequence">100</field>
+            <field name="category">invoicing</field>
+            <field name="style">Minimal</field>
+            <field name="model_name">account.move</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Invoice, credit note and vendor bill in one layout (conditional titles), line table, totals with amount due, payment reference QR code and signatory.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#222222",
+ "secondary_color": "#F4F4F4",
+ "font_family": "serif",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Invoice {{name}}",
+   "condition_domain": "[('move_type', '=', 'out_invoice')]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Credit Note {{name}}",
+   "condition_domain": "[('move_type', '=', 'out_refund')]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Vendor Bill {{name}}",
+   "condition_domain": "[('move_type', 'in', ('in_invoice', 'in_refund'))]"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Bill To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "list",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "invoice_date",
+     "label": "Invoice Date"
+    },
+    {
+     "field_path": "invoice_date_due",
+     "label": "Due Date"
+    },
+    {
+     "field_path": "invoice_origin",
+     "label": "Source"
+    },
+    {
+     "field_path": "ref",
+     "label": "Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "invoice_line_ids",
+   "table_style": "minimal",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 42
+    },
+    {
+     "field_path": "quantity",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Subtotal"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Tax"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    },
+    {
+     "field_path": "amount_residual",
+     "label": "Amount Due"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "narration",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "barcode",
+   "barcode_type": "QR",
+   "field_path": "payment_reference",
+   "col_span": 3,
+   "image_height": 90,
+   "barcode_width": 300,
+   "margin_top": 16
+  },
+  {
+   "type": "text",
+   "col_span": 5,
+   "font_size": 10,
+   "content": "Scan to see the payment reference {{payment_reference}}.\nPlease use it as the communication of your transfer.",
+   "margin_top": 30
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Authorised Signatory\n{{company_id.name}}"
+  }
+ ],
+ "name": "Invoice / Credit Note - Minimal",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_11" model="zrs.gallery">
+            <field name="name">RFQ / Purchase Order - Minimal</field>
+            <field name="sequence">110</field>
+            <field name="category">purchase</field>
+            <field name="style">Minimal</field>
+            <field name="model_name">purchase.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Request for quotation that becomes a purchase order once confirmed. Expected arrival, buyer, payment terms, incoterm and approval signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#222222",
+ "secondary_color": "#F4F4F4",
+ "font_family": "serif",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Request for Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent', 'to approve'))]"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Purchase Order {{name}}",
+   "condition_domain": "[('state', 'in', ('purchase', 'done', 'cancel'))]"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Vendor",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "list",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Deadline"
+    },
+    {
+     "field_path": "date_planned",
+     "label": "Expected Arrival"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Buyer"
+    },
+    {
+     "field_path": "partner_ref",
+     "label": "Vendor Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "minimal",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 34
+    },
+    {
+     "field_path": "name",
+     "label": "Description"
+    },
+    {
+     "field_path": "product_qty",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "field",
+   "field_path": "incoterm_id",
+   "label": "Incoterm"
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Approved by {{user_id.name}}"
+  }
+ ],
+ "name": "RFQ / Purchase Order - Minimal",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_12" model="zrs.gallery">
+            <field name="name">Delivery Slip - Minimal</field>
+            <field name="sequence">120</field>
+            <field name="category">inventory</field>
+            <field name="style">Minimal</field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Delivery slip with Code128 barcode of the reference, numbered product lines, ordered vs delivered quantities and receiver signature.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#222222",
+ "secondary_color": "#F4F4F4",
+ "font_family": "serif",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Delivery Slip {{name}}"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Deliver To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "barcode",
+   "field_path": "name",
+   "barcode_type": "Code128",
+   "col_span": 6,
+   "align": "right",
+   "image_height": 50
+  },
+  {
+   "type": "fields_block",
+   "block_style": "list",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "origin",
+     "label": "Order"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Scheduled Date"
+    },
+    {
+     "field_path": "date_done",
+     "label": "Shipping Date"
+    },
+    {
+     "field_path": "picking_type_id",
+     "label": "Operation"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "move_ids",
+   "table_style": "minimal",
+   "show_row_number": true,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 55
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Ordered",
+     "align": "right"
+    },
+    {
+     "field_path": "quantity",
+     "label": "Delivered",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom",
+     "label": "Unit"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Notes",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Received by"
+  }
+ ],
+ "name": "Delivery Slip - Minimal",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_13" model="zrs.gallery">
+            <field name="name">Quotation with Product Images</field>
+            <field name="sequence">130</field>
+            <field name="category">sales</field>
+            <field name="style">Modern</field>
+            <field name="model_name">sale.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Modern quotation that shows the product photo on every line - ideal for retail, furniture and catalogue sales.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#0F766E",
+ "secondary_color": "#E6F4F1",
+ "font_family": "roboto",
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "company_id.logo",
+   "col_span": 6,
+   "image_height": 64
+  },
+  {
+   "type": "text",
+   "col_span": 6,
+   "align": "right",
+   "font_size": 11,
+   "content": "{{company_id.name}}\n{{company_id.street}}\n{{company_id.city}} {{company_id.zip}}\n{{company_id.email}} | {{company_id.phone}}"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Quotation {{name}}",
+   "condition_domain": "[('state', 'in', ('draft', 'sent'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Sales Order {{name}}",
+   "condition_domain": "[('state', 'not in', ('draft', 'sent'))]",
+   "bg_color": "#0F766E",
+   "text_color": "#FFFFFF",
+   "padding": 8
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Customer",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "address",
+   "field_path": "partner_shipping_id",
+   "content": "Delivery Address",
+   "col_span": 6,
+   "addr_show_email": false
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Date"
+    },
+    {
+     "field_path": "validity_date",
+     "label": "Valid Until"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Salesperson"
+    },
+    {
+     "field_path": "client_order_ref",
+     "label": "Your Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "bordered",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id.image_128",
+     "label": "Image",
+     "width": 10
+    },
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 40
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Qty",
+     "align": "right"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Customer Signature"
+  }
+ ],
+ "name": "Quotation with Product Images",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_14" model="zrs.gallery">
+            <field name="name">Pro-Forma Invoice</field>
+            <field name="sequence">140</field>
+            <field name="category">sales</field>
+            <field name="style">Classic</field>
+            <field name="model_name">sale.order</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Pro-forma invoice printed from a sales order for advance payments and customs.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Pro-Forma Invoice {{name}}"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Customer",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "address",
+   "field_path": "partner_shipping_id",
+   "content": "Delivery Address",
+   "col_span": 6,
+   "addr_show_email": false
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Date"
+    },
+    {
+     "field_path": "validity_date",
+     "label": "Valid Until"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Salesperson"
+    },
+    {
+     "field_path": "client_order_ref",
+     "label": "Your Reference"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "table_style": "striped",
+   "show_row_number": false,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Description",
+     "width": 40
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "Quantity",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom_id",
+     "label": "Unit"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price",
+     "align": "right"
+    },
+    {
+     "field_path": "discount",
+     "label": "Disc.%",
+     "align": "right"
+    },
+    {
+     "field_path": "tax_ids",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Amount",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "spacer",
+   "col_span": 6,
+   "image_height": 1
+  },
+  {
+   "type": "fields_block",
+   "block_style": "totals",
+   "col_span": 6,
+   "lines": [
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed Amount"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Taxes"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  },
+  {
+   "type": "field",
+   "field_path": "payment_term_id",
+   "label": "Payment Terms",
+   "margin_top": 8
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Terms & Conditions",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Authorised Signatory\n{{company_id.name}}"
+  }
+ ],
+ "name": "Pro-Forma Invoice",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_15" model="zrs.gallery">
+            <field name="name">Delivery Note with Lots / Serials</field>
+            <field name="sequence">150</field>
+            <field name="category">inventory</field>
+            <field name="style">Minimal</field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Delivery note listing the lot and serial numbers shipped for each product - for traceability.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#222222",
+ "secondary_color": "#F4F4F4",
+ "font_family": "serif",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Delivery Note {{name}}"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Deliver To",
+   "col_span": 6,
+   "addr_show_vat": true
+  },
+  {
+   "type": "barcode",
+   "field_path": "name",
+   "barcode_type": "Code128",
+   "col_span": 6,
+   "align": "right",
+   "image_height": 50
+  },
+  {
+   "type": "fields_block",
+   "block_style": "list",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "origin",
+     "label": "Order"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Scheduled Date"
+    },
+    {
+     "field_path": "date_done",
+     "label": "Shipping Date"
+    },
+    {
+     "field_path": "picking_type_id",
+     "label": "Operation"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "move_ids",
+   "table_style": "minimal",
+   "show_row_number": true,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 45
+    },
+    {
+     "field_path": "lot_ids",
+     "label": "Lot / Serial Numbers",
+     "width": 25
+    },
+    {
+     "field_path": "quantity",
+     "label": "Quantity",
+     "align": "right"
+    },
+    {
+     "field_path": "product_uom",
+     "label": "Unit"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Notes",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "field_path": "signature",
+   "content": "Received by"
+  }
+ ],
+ "name": "Delivery Note with Lots / Serials",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_16" model="zrs.gallery">
+            <field name="name">Warehouse Picking List</field>
+            <field name="sequence">160</field>
+            <field name="category">inventory</field>
+            <field name="style">Classic</field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Internal picking list for warehouse staff: barcode, source and destination locations, internal references and quantities to pick.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Picking List {{name}}"
+  },
+  {
+   "type": "barcode",
+   "field_path": "name",
+   "barcode_type": "Code128",
+   "image_height": 45,
+   "align": "right"
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 4,
+   "margin_top": 12,
+   "lines": [
+    {
+     "field_path": "origin",
+     "label": "Source"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Scheduled"
+    },
+    {
+     "field_path": "location_id",
+     "label": "From"
+    },
+    {
+     "field_path": "location_dest_id",
+     "label": "To"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "move_ids",
+   "table_style": "striped",
+   "show_row_number": true,
+   "margin_top": 12,
+   "handle_sections": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product",
+     "width": 45
+    },
+    {
+     "field_path": "product_id.default_code",
+     "label": "Internal Ref"
+    },
+    {
+     "field_path": "location_id",
+     "label": "From Location"
+    },
+    {
+     "field_path": "product_uom_qty",
+     "label": "To Pick",
+     "align": "right"
+    },
+    {
+     "field_path": "quantity",
+     "label": "Picked",
+     "align": "right"
+    }
+   ]
+  },
+  {
+   "type": "html",
+   "field_path": "note",
+   "content": "Instructions",
+   "margin_top": 12
+  },
+  {
+   "type": "spacer",
+   "col_span": 8,
+   "image_height": 1
+  },
+  {
+   "type": "signature",
+   "col_span": 4,
+   "align": "center",
+   "margin_top": 20,
+   "content": "Picked by"
+  }
+ ],
+ "name": "Warehouse Picking List",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_17" model="zrs.gallery">
+            <field name="name">Customer Statement of Account</field>
+            <field name="sequence">170</field>
+            <field name="category">invoicing</field>
+            <field name="style">Classic</field>
+            <field name="model_name">res.partner</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">Statement of all posted customer invoices and credit notes with amount and balance totals. Print it from any contact.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "external",
+ "primary_color": "#1F3B73",
+ "secondary_color": "#EAF0FA",
+ "font_family": "lato",
+ "elements": [
+  {
+   "type": "heading",
+   "heading_level": "h2",
+   "content": "Statement of Account"
+  },
+  {
+   "type": "text",
+   "col_span": 6,
+   "content": "{{name}}\n{{street}}\n{{zip}} {{city}}\n{{country_id.name}}"
+  },
+  {
+   "type": "fields_block",
+   "col_span": 6,
+   "block_style": "list",
+   "lines": [
+    {
+     "field_path": "vat",
+     "label": "Tax ID"
+    },
+    {
+     "field_path": "email",
+     "label": "Email"
+    },
+    {
+     "field_path": "phone",
+     "label": "Phone"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "invoice_ids",
+   "margin_top": 14,
+   "table_style": "striped",
+   "line_domain": "[('state', '=', 'posted'), ('move_type', 'in', ('out_invoice', 'out_refund'))]",
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Document"
+    },
+    {
+     "field_path": "invoice_date",
+     "label": "Date"
+    },
+    {
+     "field_path": "invoice_date_due",
+     "label": "Due Date"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Amount",
+     "align": "right",
+     "sum_total": true
+    },
+    {
+     "field_path": "amount_residual",
+     "label": "Balance",
+     "align": "right",
+     "sum_total": true
+    }
+   ],
+   "total_label": "Total"
+  },
+  {
+   "type": "text",
+   "font_size": 11,
+   "italic": true,
+   "margin_top": 10,
+   "content": "Please contact us at {{company_id.email}} for any question about this statement."
+  }
+ ],
+ "name": "Customer Statement of Account",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_18" model="zrs.gallery">
+            <field name="name">Contact Profile Card</field>
+            <field name="sequence">180</field>
+            <field name="category">contacts</field>
+            <field name="style">Modern</field>
+            <field name="model_name">res.partner</field>
+            <field name="report_kind">pdf</field>
+            <field name="description">One-page contact profile with photo, details grid and a QR code of the email address.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#5B2A86",
+ "secondary_color": "#F3EEF8",
+ "font_family": "opensans",
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "image_1920",
+   "col_span": 3,
+   "image_height": 110
+  },
+  {
+   "type": "heading",
+   "col_span": 9,
+   "heading_level": "h1",
+   "content": "{{name}}"
+  },
+  {
+   "type": "fields_block",
+   "block_style": "grid",
+   "block_columns": 3,
+   "margin_top": 10,
+   "lines": [
+    {
+     "field_path": "function",
+     "label": "Job Position"
+    },
+    {
+     "field_path": "parent_id",
+     "label": "Company"
+    },
+    {
+     "field_path": "email"
+    },
+    {
+     "field_path": "phone"
+    },
+    {
+     "field_path": "vat",
+     "label": "Tax ID"
+    },
+    {
+     "field_path": "country_id"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "margin_top": 8,
+   "content": "{{street}}\n{{zip}} {{city}}"
+  },
+  {
+   "type": "barcode",
+   "barcode_type": "QR",
+   "field_path": "email",
+   "col_span": 3,
+   "image_height": 100,
+   "barcode_width": 300,
+   "margin_top": 14
+  }
+ ],
+ "name": "Contact Profile Card",
+ "report_kind": "pdf"
+}]]></field>
+        </record>
+        <record id="gallery_19" model="zrs.gallery">
+            <field name="name">Product Barcode Labels (3 x 8 on A4)</field>
+            <field name="sequence">190</field>
+            <field name="category">products</field>
+            <field name="style"></field>
+            <field name="model_name">product.product</field>
+            <field name="report_kind">label</field>
+            <field name="description">A4 sheet of 24 labels (Avery L7159 size) with product name, internal reference, sales price and Code128 barcode.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#1F3B73",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "sheet",
+ "label_width_mm": 63.5,
+ "label_height_mm": 33.9,
+ "label_cols": 3,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": true,
+ "elements": [
+  {
+   "type": "text",
+   "bold": true,
+   "font_size": 11,
+   "content": "{{name}}"
+  },
+  {
+   "type": "text",
+   "font_size": 9,
+   "col_span": 6,
+   "content": "{{default_code}}"
+  },
+  {
+   "type": "field",
+   "field_path": "lst_price",
+   "label_position": "none",
+   "col_span": 6,
+   "align": "right",
+   "bold": true
+  },
+  {
+   "type": "barcode",
+   "field_path": "barcode",
+   "barcode_type": "Code128",
+   "image_height": 34,
+   "align": "center",
+   "barcode_width": 600,
+   "barcode_height": 120
+  }
+ ],
+ "name": "Product Barcode Labels (3 x 8 on A4)",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_20" model="zrs.gallery">
+            <field name="name">Shelf Labels with QR Code</field>
+            <field name="sequence">200</field>
+            <field name="category">products</field>
+            <field name="style"></field>
+            <field name="model_name">product.product</field>
+            <field name="report_kind">label</field>
+            <field name="description">Two-column shelf labels with a big price and a QR code of the internal reference.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#B3261E",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "sheet",
+ "label_width_mm": 99.1,
+ "label_height_mm": 38.1,
+ "label_cols": 2,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": true,
+ "elements": [
+  {
+   "type": "barcode",
+   "field_path": "default_code",
+   "barcode_type": "QR",
+   "col_span": 3,
+   "image_height": 105,
+   "barcode_width": 300
+  },
+  {
+   "type": "text",
+   "col_span": 9,
+   "bold": true,
+   "font_size": 13,
+   "content": "{{name}}\n"
+  },
+  {
+   "type": "field",
+   "field_path": "lst_price",
+   "label_position": "none",
+   "font_size": 20,
+   "bold": true,
+   "col_span": 9,
+   "text_color": "#B3261E"
+  }
+ ],
+ "name": "Shelf Labels with QR Code",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_21" model="zrs.gallery">
+            <field name="name">Price Tags (label roll 50 x 25 mm)</field>
+            <field name="sequence">210</field>
+            <field name="category">products</field>
+            <field name="style"></field>
+            <field name="model_name">product.product</field>
+            <field name="report_kind">label</field>
+            <field name="description">Thermal printer price tags, one label per page (Zebra / TSC / Brother label rolls).</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#1F3B73",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "roll",
+ "label_width_mm": 50,
+ "label_height_mm": 25,
+ "label_cols": 1,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": false,
+ "elements": [
+  {
+   "type": "text",
+   "bold": true,
+   "font_size": 10,
+   "align": "center",
+   "content": "{{name}}"
+  },
+  {
+   "type": "field",
+   "field_path": "lst_price",
+   "label_position": "none",
+   "align": "center",
+   "font_size": 16,
+   "bold": true
+  }
+ ],
+ "name": "Price Tags (label roll 50 x 25 mm)",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_22" model="zrs.gallery">
+            <field name="name">Product Labels with Image (100 x 50 mm roll)</field>
+            <field name="sequence">220</field>
+            <field name="category">products</field>
+            <field name="style"></field>
+            <field name="model_name">product.product</field>
+            <field name="report_kind">label</field>
+            <field name="description">Large product label with photo, category and EAN-13 barcode for a 100 x 50 mm roll.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#1F3B73",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "roll",
+ "label_width_mm": 100,
+ "label_height_mm": 50,
+ "label_cols": 1,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": false,
+ "elements": [
+  {
+   "type": "image",
+   "field_path": "image_1920",
+   "col_span": 4,
+   "image_height": 120
+  },
+  {
+   "type": "text",
+   "col_span": 8,
+   "bold": true,
+   "font_size": 13,
+   "content": "{{name}}\n{{categ_id.name}}"
+  },
+  {
+   "type": "barcode",
+   "field_path": "barcode",
+   "barcode_type": "EAN13",
+   "image_height": 40,
+   "align": "center"
+  }
+ ],
+ "name": "Product Labels with Image (100 x 50 mm roll)",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_23" model="zrs.gallery">
+            <field name="name">Address Labels (2 x 7 on A4)</field>
+            <field name="sequence">230</field>
+            <field name="category">contacts</field>
+            <field name="style"></field>
+            <field name="model_name">res.partner</field>
+            <field name="report_kind">label</field>
+            <field name="description">Mailing labels for envelopes (Avery L7163 size) printed from the contact list.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#1F3B73",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "sheet",
+ "label_width_mm": 99.1,
+ "label_height_mm": 38.1,
+ "label_cols": 2,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": false,
+ "elements": [
+  {
+   "type": "text",
+   "bold": true,
+   "font_size": 12,
+   "content": "{{name}}"
+  },
+  {
+   "type": "text",
+   "font_size": 11,
+   "content": "{{street}}\n{{zip}} {{city}}\n{{country_id.name}}"
+  }
+ ],
+ "name": "Address Labels (2 x 7 on A4)",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_24" model="zrs.gallery">
+            <field name="name">Visiting Cards (85 x 55 mm)</field>
+            <field name="sequence">240</field>
+            <field name="category">contacts</field>
+            <field name="style"></field>
+            <field name="model_name">res.partner</field>
+            <field name="report_kind">label</field>
+            <field name="description">Business cards on A4 with name, job position, contact details and QR code.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#14213D",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "sheet",
+ "label_width_mm": 85,
+ "label_height_mm": 55,
+ "label_cols": 2,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": true,
+ "elements": [
+  {
+   "type": "text",
+   "bold": true,
+   "font_size": 14,
+   "content": "{{name}}"
+  },
+  {
+   "type": "text",
+   "font_size": 10,
+   "italic": true,
+   "content": "{{function}}"
+  },
+  {
+   "type": "separator"
+  },
+  {
+   "type": "text",
+   "font_size": 9,
+   "col_span": 8,
+   "content": "{{email}}\n{{phone}}\n{{city}}"
+  },
+  {
+   "type": "barcode",
+   "field_path": "email",
+   "barcode_type": "QR",
+   "col_span": 4,
+   "image_height": 70,
+   "barcode_width": 300
+  }
+ ],
+ "name": "Visiting Cards (85 x 55 mm)",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_25" model="zrs.gallery">
+            <field name="name">Shipping Label (100 x 150 mm roll)</field>
+            <field name="sequence">250</field>
+            <field name="category">inventory</field>
+            <field name="style"></field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">label</field>
+            <field name="description">Courier shipping label for thermal printers: sender, receiver address and barcode of the delivery.</field>
+            <field name="layout_json"><![CDATA[{
+ "layout": "clean",
+ "primary_color": "#1F3B73",
+ "font_family": "sans",
+ "base_font_size": 10,
+ "label_layout": "roll",
+ "label_width_mm": 100,
+ "label_height_mm": 150,
+ "label_cols": 1,
+ "label_gap_mm": 2.5,
+ "label_copies": 1,
+ "label_show_border": false,
+ "elements": [
+  {
+   "type": "text",
+   "bold": true,
+   "font_size": 11,
+   "content": "FROM: {{company_id.name}}\n{{company_id.city}}"
+  },
+  {
+   "type": "separator",
+   "bold": true
+  },
+  {
+   "type": "text",
+   "font_size": 10,
+   "bold": true,
+   "content": "SHIP TO:"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "font_size": 14,
+   "addr_show_email": false
+  },
+  {
+   "type": "separator",
+   "bold": true
+  },
+  {
+   "type": "barcode",
+   "field_path": "name",
+   "barcode_type": "Code128",
+   "image_height": 70,
+   "align": "center",
+   "barcode_human": true
+  },
+  {
+   "type": "fields_block",
+   "block_style": "list",
+   "font_size": 10,
+   "lines": [
+    {
+     "field_path": "origin",
+     "label": "Order"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Date"
+    }
+   ]
+  }
+ ],
+ "name": "Shipping Label (100 x 150 mm roll)",
+ "report_kind": "label"
+}]]></field>
+        </record>
+        <record id="gallery_26" model="zrs.gallery">
+            <field name="name">Sales Orders Register (Excel)</field>
+            <field name="sequence">260</field>
+            <field name="category">excel</field>
+            <field name="style"></field>
+            <field name="model_name">sale.order</field>
+            <field name="report_kind">excel</field>
+            <field name="description">Select orders in the list view and export one row per order with totals, filters and frozen header.</field>
+            <field name="layout_json"><![CDATA[{
+ "excel_mode": "list",
+ "primary_color": "#1E7B4B",
+ "elements": [
+  {
+   "type": "heading",
+   "content": "Sales Orders"
+  },
+  {
+   "type": "fields_block",
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Order"
+    },
+    {
+     "field_path": "date_order",
+     "label": "Date"
+    },
+    {
+     "field_path": "partner_id",
+     "label": "Customer"
+    },
+    {
+     "field_path": "user_id",
+     "label": "Salesperson"
+    },
+    {
+     "field_path": "state",
+     "label": "Status"
+    },
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    }
+   ]
+  }
+ ],
+ "name": "Sales Orders Register (Excel)",
+ "report_kind": "excel"
+}]]></field>
+        </record>
+        <record id="gallery_27" model="zrs.gallery">
+            <field name="name">Invoice Register (Excel)</field>
+            <field name="sequence">270</field>
+            <field name="category">excel</field>
+            <field name="style"></field>
+            <field name="model_name">account.move</field>
+            <field name="report_kind">excel</field>
+            <field name="description">Accounting register of invoices / bills with SUM formulas - perfect for your auditor or CA.</field>
+            <field name="layout_json"><![CDATA[{
+ "excel_mode": "list",
+ "primary_color": "#1F3B73",
+ "elements": [
+  {
+   "type": "heading",
+   "content": "Invoice Register"
+  },
+  {
+   "type": "fields_block",
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Number"
+    },
+    {
+     "field_path": "invoice_date",
+     "label": "Date"
+    },
+    {
+     "field_path": "invoice_date_due",
+     "label": "Due Date"
+    },
+    {
+     "field_path": "partner_id",
+     "label": "Partner"
+    },
+    {
+     "field_path": "amount_untaxed",
+     "label": "Untaxed"
+    },
+    {
+     "field_path": "amount_tax",
+     "label": "Tax"
+    },
+    {
+     "field_path": "amount_total",
+     "label": "Total"
+    },
+    {
+     "field_path": "amount_residual",
+     "label": "Due"
+    }
+   ]
+  }
+ ],
+ "name": "Invoice Register (Excel)",
+ "report_kind": "excel"
+}]]></field>
+        </record>
+        <record id="gallery_28" model="zrs.gallery">
+            <field name="name">Product Price List (Excel)</field>
+            <field name="sequence">280</field>
+            <field name="category">excel</field>
+            <field name="style"></field>
+            <field name="model_name">product.product</field>
+            <field name="report_kind">excel</field>
+            <field name="description">Price list export of the selected products.</field>
+            <field name="layout_json"><![CDATA[{
+ "excel_mode": "list",
+ "primary_color": "#D9690B",
+ "elements": [
+  {
+   "type": "heading",
+   "content": "Price List"
+  },
+  {
+   "type": "fields_block",
+   "lines": [
+    {
+     "field_path": "default_code",
+     "label": "Reference"
+    },
+    {
+     "field_path": "name",
+     "label": "Product"
+    },
+    {
+     "field_path": "categ_id",
+     "label": "Category"
+    },
+    {
+     "field_path": "barcode",
+     "label": "Barcode"
+    },
+    {
+     "field_path": "lst_price",
+     "label": "Sales Price"
+    }
+   ]
+  }
+ ],
+ "name": "Product Price List (Excel)",
+ "report_kind": "excel"
+}]]></field>
+        </record>
+        <record id="gallery_29" model="zrs.gallery">
+            <field name="name">Contacts List (Excel)</field>
+            <field name="sequence">290</field>
+            <field name="category">excel</field>
+            <field name="style"></field>
+            <field name="model_name">res.partner</field>
+            <field name="report_kind">excel</field>
+            <field name="description">Contact list export with email, phone, city and tax ID.</field>
+            <field name="layout_json"><![CDATA[{
+ "excel_mode": "list",
+ "primary_color": "#5B2A86",
+ "elements": [
+  {
+   "type": "heading",
+   "content": "Contacts"
+  },
+  {
+   "type": "fields_block",
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Name"
+    },
+    {
+     "field_path": "email",
+     "label": "Email"
+    },
+    {
+     "field_path": "phone",
+     "label": "Phone"
+    },
+    {
+     "field_path": "city",
+     "label": "City"
+    },
+    {
+     "field_path": "country_id",
+     "label": "Country"
+    },
+    {
+     "field_path": "vat",
+     "label": "Tax ID"
+    }
+   ]
+  }
+ ],
+ "name": "Contacts List (Excel)",
+ "report_kind": "excel"
+}]]></field>
+        </record>
+        <record id="gallery_30" model="zrs.gallery">
+            <field name="name">Purchase Order Sheet (Excel)</field>
+            <field name="sequence">300</field>
+            <field name="category">excel</field>
+            <field name="style"></field>
+            <field name="model_name">purchase.order</field>
+            <field name="report_kind">excel</field>
+            <field name="description">One worksheet per purchase order with vendor, dates and numbered lines with a SUM formula - send it to vendors who want Excel.</field>
+            <field name="layout_json"><![CDATA[{
+ "excel_mode": "document",
+ "primary_color": "#1F3B73",
+ "elements": [
+  {
+   "type": "heading",
+   "content": "Purchase Order {{name}}"
+  },
+  {
+   "type": "address",
+   "field_path": "partner_id",
+   "content": "Vendor"
+  },
+  {
+   "type": "fields_block",
+   "lines": [
+    {
+     "field_path": "date_order",
+     "label": "Order Date"
+    },
+    {
+     "field_path": "date_planned",
+     "label": "Expected Arrival"
+    },
+    {
+     "field_path": "partner_ref",
+     "label": "Vendor Ref"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "field_path": "order_line",
+   "show_row_number": true,
+   "lines": [
+    {
+     "field_path": "product_id",
+     "label": "Product"
+    },
+    {
+     "field_path": "product_qty",
+     "label": "Qty"
+    },
+    {
+     "field_path": "price_unit",
+     "label": "Unit Price"
+    },
+    {
+     "field_path": "price_subtotal",
+     "label": "Subtotal",
+     "sum_total": true
+    }
+   ]
+  }
+ ],
+ "name": "Purchase Order Sheet (Excel)",
+ "report_kind": "excel"
+}]]></field>
+        </record>
+        <record id="gallery_31" model="zrs.gallery">
+            <field name="name">Stock Moves List (Excel)</field>
+            <field name="sequence">310</field>
+            <field name="category">excel</field>
+            <field name="style"></field>
+            <field name="model_name">stock.picking</field>
+            <field name="report_kind">excel</field>
+            <field name="description">Export of the selected transfers with partner, source document, dates and status.</field>
+            <field name="layout_json"><![CDATA[{
+ "excel_mode": "list",
+ "primary_color": "#4B5563",
+ "elements": [
+  {
+   "type": "heading",
+   "content": "Transfers"
+  },
+  {
+   "type": "fields_block",
+   "lines": [
+    {
+     "field_path": "name",
+     "label": "Reference"
+    },
+    {
+     "field_path": "partner_id",
+     "label": "Partner"
+    },
+    {
+     "field_path": "origin",
+     "label": "Source"
+    },
+    {
+     "field_path": "scheduled_date",
+     "label": "Scheduled"
+    },
+    {
+     "field_path": "date_done",
+     "label": "Done"
+    },
+    {
+     "field_path": "picking_type_id",
+     "label": "Operation"
+    },
+    {
+     "field_path": "state",
+     "label": "Status"
+    }
+   ]
+  }
+ ],
+ "name": "Stock Moves List (Excel)",
+ "report_kind": "excel"
+}]]></field>
+        </record>
+    </data>
+</odoo>

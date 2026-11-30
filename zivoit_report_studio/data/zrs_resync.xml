@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ask for a rebuild of the generated QWeb of every template once all apps are loaded
+         (see zrs.template._register_hook), so builder improvements reach existing templates. -->
+    <function model="zrs.template" name="_zrs_request_resync"/>
+</odoo>

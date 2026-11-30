@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record model="ir.module.category" id="module_category_zrs">
+            <field name="name">Report Studio</field>
+            <field name="sequence">90</field>
+        </record>
+        <record model="res.groups.privilege" id="res_groups_privilege_zrs">
+            <field name="name">Report Studio</field>
+            <field name="sequence">90</field>
+            <field name="category_id" ref="module_category_zrs"/>
+        </record>
+        <record id="group_zrs_designer" model="res.groups">
+            <field name="name">Designer</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_zrs"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Design, publish and schedule report templates.</field>
+        </record>
+        <record id="group_zrs_manager" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_zrs"/>
+            <field name="implied_ids" eval="[(4, ref('group_zrs_designer'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Designer rights plus the gallery, AI settings and deletion of templates.</field>
+        </record>
+    </data>
+    <data noupdate="1">
+        <record id="zrs_template_company_rule" model="ir.rule">
+            <field name="name">Report Studio Template: multi-company</field>
+            <field name="model_id" ref="model_zrs_template"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

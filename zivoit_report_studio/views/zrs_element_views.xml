@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zrs_element_view_form" model="ir.ui.view">
+        <field name="name">zrs.element.form</field>
+        <field name="model">zrs.element</field>
+        <field name="arch" type="xml">
+            <form string="Report Element">
+                <sheet>
+                    <field name="model_name" invisible="1"/>
+                    <field name="table_model" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="element_type"/>
+                            <field name="name"/>
+                            <field name="col_span"/>
+                            <field name="align"/>
+                        </group>
+                        <group>
+                            <field name="heading_level" invisible="element_type != 'heading'"/>
+                            <field name="field_path" widget="field_selector" options="{'model': 'model_name'}"
+                                   invisible="element_type in ('heading', 'text', 'fields_block', 'separator', 'spacer', 'page_break')"/>
+                            <field name="label" invisible="element_type != 'field'"/>
+                            <field name="label_position" invisible="element_type != 'field'"/>
+                            <field name="block_style" invisible="element_type != 'fields_block'"/>
+                            <field name="block_columns" invisible="element_type != 'fields_block' or block_style != 'grid'"/>
+                            <field name="barcode_type" invisible="element_type != 'barcode'"/>
+                            <field name="barcode_human" invisible="element_type != 'barcode'"/>
+                            <field name="image_height" invisible="element_type not in ('image', 'barcode', 'signature', 'spacer', 'field')"/>
+                        </group>
+                    </group>
+                    <field name="content" placeholder="Text - insert values with {{field}}, e.g. Invoice {{name}}"
+                           invisible="element_type not in ('heading', 'text', 'signature', 'address', 'html')"/>
+                    <field name="content_html" invisible="element_type != 'html' or field_path"/>
+                    <field name="image" widget="image" invisible="element_type != 'image' or field_path"/>
+                    <group string="Table" invisible="element_type != 'table'">
+                        <group>
+                            <field name="table_style"/>
+                            <field name="show_header"/>
+                            <field name="show_row_number"/>
+                        </group>
+                        <group>
+                            <field name="handle_sections"/>
+                            <field name="total_label"/>
+                            <field name="line_domain" widget="domain" options="{'model': 'table_model'}"/>
+                        </group>
+                    </group>
+                    <group string="Address" invisible="element_type != 'address'">
+                        <field name="addr_show_phone"/>
+                        <field name="addr_show_email"/>
+                        <field name="addr_show_vat"/>
+                    </group>
+                    <field name="line_ids" invisible="element_type not in ('table', 'fields_block')">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="target_model" column_invisible="1"/>
+                            <field name="label"/>
+                            <field name="field_path" widget="field_selector" options="{'model': 'target_model'}"/>
+                            <field name="width"/>
+                            <field name="align"/>
+                            <field name="sum_total"/>
+                        </list>
+                    </field>
+                    <group string="Style &amp; Condition">
+                        <group>
+                            <field name="font_size"/>
+                            <field name="bold"/>
+                            <field name="italic"/>
+                            <field name="border"/>
+                        </group>
+                        <group>
+                            <field name="text_color" widget="color"/>
+                            <field name="bg_color" widget="color"/>
+                            <field name="padding"/>
+                            <field name="margin_top"/>
+                        </group>
+                    </group>
+                    <field name="condition_domain" widget="domain" options="{'model': 'model_name'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

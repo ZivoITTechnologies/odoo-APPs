@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zrs_gallery_view_kanban" model="ir.ui.view">
+        <field name="name">zrs.gallery.kanban</field>
+        <field name="model">zrs.gallery</field>
+        <field name="arch" type="xml">
+            <kanban class="o_zrs_gallery_kanban" create="0" group_create="0">
+                <field name="color"/>
+                <field name="is_available"/>
+                <field name="report_kind"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_zrs_gallery_band" t-att-style="'background-color: %s' % (record.color.raw_value or '#1F3B73')">
+                            <i title="Type" t-attf-class="fa fa-2x #{record.report_kind.raw_value == 'excel' ? 'fa-file-excel-o' : record.report_kind.raw_value == 'label' ? 'fa-barcode' : 'fa-file-pdf-o'}"/>
+                            <field name="style" class="o_zrs_gallery_style"/>
+                        </div>
+                        <field name="name" class="fw-bold fs-6 mt-2"/>
+                        <div class="text-muted small"><field name="model_label"/></div>
+                        <field name="description" class="small mt-1 o_zrs_gallery_desc"/>
+                        <footer class="mt-2">
+                            <button name="action_use" type="object" class="btn btn-sm btn-primary"
+                                    invisible="not is_available" groups="zivoit_report_studio.group_zrs_designer">
+                                Use this layout
+                            </button>
+                            <span invisible="is_available" class="badge text-bg-warning">App not installed</span>
+                            <span class="ms-auto text-muted small" invisible="not template_count">
+                                <field name="template_count"/> used
+                            </span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="zrs_gallery_view_list" model="ir.ui.view">
+        <field name="name">zrs.gallery.list</field>
+        <field name="model">zrs.gallery</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="style"/>
+                <field name="model_name"/>
+                <field name="report_kind"/>
+                <field name="is_available"/>
+                <button name="action_use" type="object" string="Use" icon="fa-plus" class="btn-link"
+                        invisible="not is_available" groups="zivoit_report_studio.group_zrs_designer"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zrs_gallery_view_form" model="ir.ui.view">
+        <field name="name">zrs.gallery.form</field>
+        <field name="model">zrs.gallery</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_use" type="object" string="Use this Layout" class="btn-primary"
+                            invisible="not is_available" groups="zivoit_report_studio.group_zrs_designer"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="style"/>
+                            <field name="report_kind"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="is_available"/>
+                            <field name="template_count"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                    <field name="layout_json" widget="code" options="{'mode': 'javascript'}" groups="base.group_no_one"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="zrs_gallery_view_search" model="ir.ui.view">
+        <field name="name">zrs.gallery.search</field>
+        <field name="model">zrs.gallery</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_name"/>
+                <filter name="available" string="Available in this database" domain="[('is_available', '=', True)]"/>
+                <separator/>
+                <filter name="pdf" string="PDF" domain="[('report_kind', '=', 'pdf')]"/>
+                <filter name="excel" string="Excel" domain="[('report_kind', '=', 'excel')]"/>
+                <filter name="label" string="Labels" domain="[('report_kind', '=', 'label')]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zrs_gallery" model="ir.actions.act_window">
+        <field name="name">Template Gallery</field>
+        <field name="res_model">zrs.gallery</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_available': 1}</field>
+    </record>
+</odoo>

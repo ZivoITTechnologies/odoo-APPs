@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zrs_import_wizard_view_form" model="ir.ui.view">
+        <field name="name">zrs.import.wizard.form</field>
+        <field name="model">zrs.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Template">
+                <p class="text-muted">
+                    Import a template exported with <b>Export JSON</b> from another database. Fields that do not
+                    exist in this database are skipped and listed in the template chatter.
+                </p>
+                <group>
+                    <field name="json_file" filename="json_filename"/>
+                    <field name="json_filename" invisible="1"/>
+                    <field name="name"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zrs_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import Template</field>
+        <field name="res_model">zrs.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

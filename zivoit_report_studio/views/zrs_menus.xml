@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_zrs_root" name="Report Studio" sequence="85"
+              web_icon="zivoit_report_studio,static/description/icon.png"
+              groups="zivoit_report_studio.group_zrs_designer"/>
+    <menuitem id="menu_zrs_templates" name="Templates" parent="menu_zrs_root" sequence="10"
+              action="action_zrs_template"/>
+    <menuitem id="menu_zrs_gallery" name="Gallery" parent="menu_zrs_root" sequence="20"
+              action="action_zrs_gallery"/>
+    <menuitem id="menu_zrs_ai" name="Generate with AI" parent="menu_zrs_root" sequence="30"
+              action="action_zrs_ai_wizard"/>
+    <menuitem id="menu_zrs_config" name="Configuration" parent="menu_zrs_root" sequence="90"/>
+    <menuitem id="menu_zrs_import" name="Import Template" parent="menu_zrs_config" sequence="10"
+              action="action_zrs_import_wizard"/>
+    <menuitem id="menu_zrs_versions" name="Versions" parent="menu_zrs_config" sequence="20"
+              action="action_zrs_version"/>
+    <menuitem id="menu_zrs_settings" name="Settings" parent="menu_zrs_config" sequence="30"
+              action="action_zrs_settings" groups="zivoit_report_studio.group_zrs_manager"/>
+</odoo>

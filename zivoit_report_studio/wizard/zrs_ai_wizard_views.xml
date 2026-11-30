@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zrs_ai_wizard_view_form" model="ir.ui.view">
+        <field name="name">zrs.ai.wizard.form</field>
+        <field name="model">zrs.ai.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate a Layout with AI">
+                <field name="has_api_key" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="has_api_key">
+                    <i class="fa fa-magic"/> No AI API key is configured: the built-in <b>Smart Layout</b> engine
+                    will build the layout from your model fields and the keywords of your description
+                    (colours, QR code, barcode, signature, terms, landscape, clean / logo...).
+                    Add an OpenAI-compatible key in <b>Settings &gt; Report Studio</b> for full AI and to recreate
+                    layouts from images.
+                </div>
+                <group>
+                    <group>
+                        <field name="template_id" invisible="not template_id" readonly="1"/>
+                        <field name="model_id" invisible="template_id" required="not template_id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="name" invisible="template_id" placeholder="e.g. Tax Invoice (AI)"/>
+                        <field name="mode" invisible="not template_id" widget="radio"/>
+                    </group>
+                    <group>
+                        <field name="reference_file" filename="reference_filename"/>
+                        <field name="reference_filename" invisible="1"/>
+                    </group>
+                </group>
+                <label for="prompt"/>
+                <field name="prompt" placeholder="Describe the document you want..."/>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" icon="fa-magic"
+                            data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zrs_ai_wizard" model="ir.actions.act_window">
+        <field name="name">Generate with AI</field>
+        <field name="res_model">zrs.ai.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

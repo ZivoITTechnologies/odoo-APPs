@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zrs_template_view_list" model="ir.ui.view">
+        <field name="name">zrs.template.list</field>
+        <field name="model">zrs.template</field>
+        <field name="arch" type="xml">
+            <list string="Report Templates" decoration-muted="state == 'draft'">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="report_kind" widget="badge"/>
+                <field name="layout" optional="show"/>
+                <field name="element_count" string="Elements" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="ai_generated" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'" decoration-info="state == 'draft'"/>
+                <button name="action_open_designer" type="object" string="Designer" icon="fa-paint-brush"
+                        class="btn-link" groups="zivoit_report_studio.group_zrs_designer"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zrs_template_view_kanban" model="ir.ui.view">
+        <field name="name">zrs.template.kanban</field>
+        <field name="model">zrs.template</field>
+        <field name="arch" type="xml">
+            <kanban class="o_zrs_template_kanban" sample="1">
+                <field name="primary_color"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start gap-2">
+                            <div class="o_zrs_kanban_swatch rounded" t-att-style="'background-color: %s' % (record.primary_color.raw_value or '#1F3B73')"/>
+                            <div class="flex-grow-1">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <div class="text-muted"><field name="model_id"/></div>
+                            </div>
+                            <field name="state" widget="badge" decoration-success="state == 'published'"/>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <field name="report_kind" widget="badge"/>
+                            <span class="text-muted"><field name="element_count"/> elements</span>
+                        </div>
+                        <footer class="mt-2">
+                            <button name="action_open_designer" type="object" class="btn btn-sm btn-primary"
+                                    groups="zivoit_report_studio.group_zrs_designer">
+                                <i class="fa fa-paint-brush"/> Designer
+                            </button>
+                            <button name="action_print_sample" type="object" class="btn btn-sm btn-secondary">
+                                <i class="fa fa-print"/> Sample
+                            </button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="zrs_template_view_form" model="ir.ui.view">
+        <field name="name">zrs.template.form</field>
+        <field name="model">zrs.template</field>
+        <field name="arch" type="xml">
+            <form string="Report Template">
+                <header>
+                    <button name="action_open_designer" type="object" string="Open Designer" class="btn-primary"
+                            groups="zivoit_report_studio.group_zrs_designer" invisible="not id"/>
+                    <button name="action_publish" type="object" string="Publish" class="btn-primary"
+                            invisible="state == 'published' or not id" groups="zivoit_report_studio.group_zrs_designer"/>
+                    <button name="action_unpublish" type="object" string="Unpublish"
+                            invisible="state != 'published'" groups="zivoit_report_studio.group_zrs_designer"/>
+                    <button name="action_open_ai_wizard" type="object" string="Generate with AI" icon="fa-magic"
+                            invisible="not id" groups="zivoit_report_studio.group_zrs_designer"/>
+                    <button name="action_preview" type="object" string="Preview" icon="fa-eye"
+                            invisible="not id or report_kind == 'excel'"/>
+                    <button name="action_print_sample" type="object" string="Print Sample" icon="fa-print"
+                            invisible="not id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_versions" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="version_count" widget="statinfo" string="Versions"/>
+                        </button>
+                        <button name="action_export_json" type="object" class="oe_stat_button" icon="fa-download"
+                                string="Export JSON" invisible="not id"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Tax Invoice - Modern"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"
+                                   readonly="element_count"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="element_count" invisible="1"/>
+                            <field name="report_kind"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="add_to_print_menu"/>
+                            <field name="filename_pattern" placeholder="e.g. Invoice - {{name}}"
+                                   invisible="report_kind == 'excel'"/>
+                            <field name="sample_res_id"/>
+                            <field name="sample_record_name" string="Preview Record"/>
+                            <field name="gallery_id" invisible="not gallery_id"/>
+                            <field name="ai_generated" invisible="not ai_generated"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Internal description..."/>
+                    <notebook>
+                        <page string="Elements" name="elements">
+                            <field name="element_ids" context="{'default_template_id': id}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="element_type"/>
+                                    <field name="summary"/>
+                                    <field name="col_span"/>
+                                    <field name="condition_domain" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Page &amp; Style" name="style" invisible="report_kind == 'excel'">
+                            <group>
+                                <group string="Page">
+                                    <field name="layout"/>
+                                    <field name="orientation" invisible="report_kind == 'label'"/>
+                                    <field name="paperformat_id" invisible="report_kind == 'label'"/>
+                                </group>
+                                <group string="Style">
+                                    <field name="primary_color" widget="color"/>
+                                    <field name="secondary_color" widget="color"/>
+                                    <field name="text_color" widget="color"/>
+                                    <field name="font_family"/>
+                                    <field name="base_font_size"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Labels" name="labels" invisible="report_kind != 'label'">
+                            <group>
+                                <group>
+                                    <field name="label_layout"/>
+                                    <field name="label_width_mm"/>
+                                    <field name="label_height_mm"/>
+                                </group>
+                                <group>
+                                    <field name="label_cols" invisible="label_layout != 'sheet'"/>
+                                    <field name="label_gap_mm" invisible="label_layout != 'sheet'"/>
+                                    <field name="label_copies"/>
+                                    <field name="label_show_border"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Excel" name="excel" invisible="report_kind != 'excel'">
+                            <group>
+                                <field name="excel_mode" widget="radio"/>
+                                <field name="primary_color" widget="color" string="Header Colour"/>
+                            </group>
+                            <div class="text-muted">
+                                List mode exports one row per selected record with a column for each Field
+                                and each row of a Fields Block. Document mode creates one worksheet per record
+                                with all blocks and the line tables (with SUM formulas).
+                            </div>
+                        </page>
+                        <page string="Schedule" name="schedule" invisible="report_kind == 'label'">
+                            <group>
+                                <group>
+                                    <field name="schedule_active"/>
+                                    <field name="schedule_interval" invisible="not schedule_active"/>
+                                    <field name="schedule_next_date" invisible="not schedule_active"/>
+                                    <field name="schedule_last_sent" invisible="not schedule_active"/>
+                                </group>
+                                <group invisible="not schedule_active">
+                                    <field name="schedule_partner_ids" widget="many2many_tags_email"/>
+                                    <field name="schedule_email_to" placeholder="ceo@company.com, ca@firm.in"/>
+                                    <field name="schedule_limit"/>
+                                </group>
+                            </group>
+                            <field name="schedule_domain" widget="domain" options="{'model': 'model_name'}"
+                                   invisible="not schedule_active"/>
+                        </page>
+                        <page string="Technical" name="technical" groups="base.group_no_one">
+                            <group>
+                                <field name="view_id"/>
+                                <field name="report_action_id"/>
+                                <field name="server_action_id"/>
+                                <field name="own_paperformat_id"/>
+                            </group>
+                            <field name="generated_arch" widget="code" options="{'mode': 'xml'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zrs_template_view_search" model="ir.ui.view">
+        <field name="name">zrs.template.search</field>
+        <field name="model">zrs.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="pdf" string="PDF" domain="[('report_kind', '=', 'pdf')]"/>
+                <filter name="excel" string="Excel" domain="[('report_kind', '=', 'excel')]"/>
+                <filter name="label" string="Labels" domain="[('report_kind', '=', 'label')]"/>
+                <separator/>
+                <filter name="ai" string="AI Generated" domain="[('ai_generated', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_model" string="Model" context="{'group_by': 'model_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'report_kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zrs_template" model="ir.actions.act_window">
+        <field name="name">Report Templates</field>
+        <field name="res_model">zrs.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Design your first report</p>
+            <p>Start from the Gallery, let AI build a layout, or create a template and open the designer.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,69 @@
+// Styles shared by every Report Studio report (PDF and HTML preview).
+.zrs-page {
+    .zrs-el {
+        page-break-inside: avoid;
+    }
+    .zrs-el-table {
+        page-break-inside: auto;
+    }
+    .zrs-row {
+        width: 100%;
+        border-collapse: collapse;
+        td.zrs-col {
+            vertical-align: top;
+        }
+    }
+    .zrs-label-above {
+        font-size: 0.85em;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        font-weight: bold;
+    }
+    .zrs-table {
+        border-collapse: collapse;
+        margin-bottom: 4px;
+        th, td {
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+        thead {
+            display: table-header-group;
+        }
+        tr {
+            page-break-inside: avoid;
+        }
+        tfoot td {
+            padding-top: 6px;
+        }
+    }
+    .zrs-kv td {
+        vertical-align: top;
+    }
+    .zrs-grid td {
+        padding: 2px 6px 6px 0;
+    }
+    .zrs-text {
+        white-space: normal;
+    }
+    .zrs-signature-label {
+        margin-top: 2px;
+        font-size: 0.9em;
+    }
+    img.zrs-barcode {
+        display: inline-block;
+    }
+}
+
+.zrs-labels {
+    .zrs-label-sheet {
+        td.zrs-label {
+            text-align: left;
+        }
+    }
+    .zrs-label {
+        line-height: 1.15;
+        .zrs-row td.zrs-col {
+            padding: 0 1mm !important;
+        }
+    }
+}

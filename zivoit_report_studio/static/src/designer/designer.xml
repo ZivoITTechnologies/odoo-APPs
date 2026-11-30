@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="zivoit_report_studio.Designer">
+        <div class="o_zrs_designer d-flex flex-column h-100">
+            <t t-if="!state.loaded">
+                <div class="p-5 text-center text-muted"><i class="fa fa-spinner fa-spin"/> Loading designer...</div>
+            </t>
+            <t t-elif="!templateId">
+                <div class="p-5 text-center text-muted">Open the designer from a report template.</div>
+            </t>
+            <t t-else="">
+                <!-- Toolbar -->
+                <div class="o_zrs_toolbar d-flex align-items-center gap-2 px-3 py-2 border-bottom">
+                    <button class="btn btn-link px-1" title="Back to template" t-on-click="openForm">
+                        <i class="fa fa-arrow-left"/>
+                    </button>
+                    <input class="form-control o_zrs_name" t-att-value="state.tpl.name"
+                           t-on-input="(ev) => this.onTplInput('name', ev)"/>
+                    <span class="badge text-bg-light border" t-esc="state.tpl.model_label"/>
+                    <span t-attf-class="badge #{state.tpl.state === 'published' ? 'text-bg-success' : 'text-bg-info'}"
+                          t-esc="state.tpl.state === 'published' ? 'Published' : 'Draft'"/>
+                    <span t-if="state.dirty" class="text-warning small o_zrs_dirty"><i class="fa fa-circle"/> Unsaved</span>
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                        <button class="btn btn-light" title="Undo (Ctrl+Z)" t-on-click="undo" t-att-disabled="!history.length">
+                            <i class="fa fa-undo"/>
+                        </button>
+                        <button class="btn btn-light" title="Redo (Ctrl+Shift+Z)" t-on-click="redo" t-att-disabled="!future.length">
+                            <i class="fa fa-repeat"/>
+                        </button>
+                        <select class="form-select o_zrs_sample" title="Preview record" t-on-change="onSampleChange">
+                            <option value="">Latest record</option>
+                            <t t-foreach="state.samples" t-as="sample" t-key="sample.id">
+                                <option t-att-value="sample.id" t-att-selected="sample.id === state.sampleId" t-esc="sample.name"/>
+                            </t>
+                        </select>
+                        <button class="btn btn-light o_zrs_ai_btn" t-on-click="openAi"><i class="fa fa-magic"/> AI</button>
+                        <button t-attf-class="btn #{state.mode === 'preview' ? 'btn-dark' : 'btn-light'} o_zrs_preview_btn"
+                                t-on-click="togglePreview" t-if="state.tpl.report_kind !== 'excel'">
+                            <i t-attf-class="fa #{state.mode === 'preview' ? 'fa-pencil' : 'fa-eye'}"/>
+                            <t t-esc="state.mode === 'preview' ? ' Design' : ' Preview'"/>
+                        </button>
+                        <button class="btn btn-light" t-on-click="printPdf" t-if="state.tpl.report_kind !== 'excel'" title="Print PDF of the preview record">
+                            <i class="fa fa-file-pdf-o"/> PDF
+                        </button>
+                        <button class="btn btn-light" t-on-click="downloadExcel" title="Download Excel of the preview record">
+                            <i class="fa fa-file-excel-o"/> Excel
+                        </button>
+                        <button class="btn btn-light" t-on-click="saveVersion" title="Save a version"><i class="fa fa-history"/></button>
+                        <button class="btn btn-primary o_zrs_save" t-on-click="() => this.save()" t-att-disabled="state.saving">
+                            <i class="fa fa-save"/> Save
+                        </button>
+                        <button t-if="state.tpl.state !== 'published'" class="btn btn-success o_zrs_publish" t-on-click="publish">
+                            <i class="fa fa-rocket"/> Publish
+                        </button>
+                        <button t-else="" class="btn btn-outline-secondary" t-on-click="unpublish">Unpublish</button>
+                    </div>
+                </div>
+
+                <div class="o_zrs_body d-flex flex-grow-1 overflow-hidden">
+                    <!-- Palette -->
+                    <div class="o_zrs_palette border-end p-2 overflow-auto">
+                        <div class="o_zrs_section_title">Blocks</div>
+                        <div class="small text-muted mb-2">Click or drag onto the page</div>
+                        <t t-foreach="palette" t-as="item" t-key="item_index">
+                            <div class="o_zrs_palette_item" draggable="true" t-att-data-type="item.key || item.type"
+                                 t-on-dragstart="(ev) => this.onPaletteDragStart(ev, item_index)"
+                                 t-on-click="() => this.addElement(item)">
+                                <i t-attf-class="fa fa-fw #{item.icon}"/>
+                                <span t-esc="item.label"/>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Canvas / Preview -->
+                    <div class="o_zrs_stage flex-grow-1 overflow-auto p-4" t-on-click.self="deselect">
+                        <t t-if="state.mode === 'preview'">
+                            <iframe class="o_zrs_preview_frame" t-att-src="state.previewUrl"/>
+                        </t>
+                        <t t-else="">
+                            <div t-attf-class="o_zrs_paper #{isLabel ? 'o_zrs_paper_label' : ''}" t-att-style="paperStyle"
+                                 t-on-dragover="onCanvasDragOver" t-on-drop="onDrop" t-on-dragleave="onDragLeaveCanvas"
+                                 t-on-click.self="deselect">
+                                <div t-if="state.tpl.layout === 'external' and !isLabel" class="o_zrs_layout_hint">
+                                    <i class="fa fa-building-o"/> Company header &amp; footer from Document Layout
+                                </div>
+                                <div t-if="!state.elements.length" class="o_zrs_empty">
+                                    <i class="fa fa-hand-pointer-o fa-2x"/><br/>
+                                    Drag blocks here, pick a layout in the Gallery, or click <b>AI</b>.
+                                </div>
+                                <div class="o_zrs_grid">
+                                    <t t-foreach="state.elements" t-as="el" t-key="el._key">
+                                        <div t-if="state.dropIndex === el_index" class="o_zrs_drop_marker"/>
+                                        <div t-attf-class="o_zrs_card o_zrs_card_#{el.type} #{el._key === state.selectedKey ? 'o_zrs_selected' : ''}"
+                                             t-att-style="cardStyle(el)" draggable="true"
+                                             t-att-data-type="el.type"
+                                             t-on-dragstart="(ev) => this.onCardDragStart(ev, el)"
+                                             t-on-dragover="(ev) => this.onCardDragOver(ev, el_index)"
+                                             t-on-click.stop="() => this.selectElement(el)">
+                                            <div class="o_zrs_card_tag">
+                                                <i t-attf-class="fa #{paletteFor(el).icon}"/>
+                                                <span t-esc="paletteFor(el).label"/>
+                                                <i t-if="hasCondition(el)" class="fa fa-filter ms-1" title="Conditional"/>
+                                            </div>
+                                            <t t-call="zivoit_report_studio.DesignerCard"/>
+                                            <div class="o_zrs_card_actions" t-if="el._key === state.selectedKey">
+                                                <button class="btn btn-sm btn-light" title="Move up" t-on-click.stop="() => this.moveElement(el, -1)"><i class="fa fa-arrow-up"/></button>
+                                                <button class="btn btn-sm btn-light" title="Move down" t-on-click.stop="() => this.moveElement(el, 1)"><i class="fa fa-arrow-down"/></button>
+                                                <button class="btn btn-sm btn-light" title="Duplicate" t-on-click.stop="() => this.duplicateElement(el)"><i class="fa fa-clone"/></button>
+                                                <button class="btn btn-sm btn-light text-danger o_zrs_remove" title="Delete" t-on-click.stop="() => this.removeElement(el)"><i class="fa fa-trash"/></button>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <div t-if="state.dropIndex === state.elements.length and state.elements.length" class="o_zrs_drop_marker"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Properties -->
+                    <div class="o_zrs_props border-start overflow-auto">
+                        <div class="d-flex border-bottom">
+                            <button t-attf-class="btn btn-link flex-fill o_zrs_tab #{selected ? 'active' : ''}" t-att-disabled="!selected"
+                                    t-on-click="() => this.state.panel = 'element'">Block</button>
+                            <button t-attf-class="btn btn-link flex-fill o_zrs_tab o_zrs_tab_page #{!selected ? 'active' : ''}"
+                                    t-on-click="deselect">Page</button>
+                        </div>
+                        <div class="p-3">
+                            <t t-if="selected" t-call="zivoit_report_studio.DesignerElementProps">
+                                <t t-set="el" t-value="selected"/>
+                            </t>
+                            <t t-else="" t-call="zivoit_report_studio.DesignerPageProps"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Card body (approximate visual of each block) -->
+    <t t-name="zivoit_report_studio.DesignerCard">
+        <t t-if="el.type === 'heading'">
+            <div t-attf-class="o_zrs_h o_zrs_h_#{el.heading_level}">
+                <t t-foreach="tokens(el.content)" t-as="tok" t-key="tok_index">
+                    <span t-if="tok.field" class="o_zrs_chip" t-esc="tok.field"/>
+                    <t t-else="" t-esc="tok.text"/>
+                </t>
+            </div>
+        </t>
+        <t t-elif="el.type === 'text' or el.type === 'signature' and !el.field_path">
+            <div t-if="el.type === 'signature'" class="o_zrs_sigline"/>
+            <div class="o_zrs_textblock">
+                <t t-foreach="tokens(el.content)" t-as="tok" t-key="tok_index">
+                    <span t-if="tok.field" class="o_zrs_chip" t-esc="tok.field"/>
+                    <t t-else="" t-esc="tok.text"/>
+                </t>
+            </div>
+        </t>
+        <t t-elif="el.type === 'signature'">
+            <div class="o_zrs_placeholder"><i class="fa fa-pencil"/> <t t-esc="el.field_path"/></div>
+            <div class="o_zrs_sigline"/>
+            <div t-esc="el.content"/>
+        </t>
+        <t t-elif="el.type === 'field'">
+            <div><b t-if="el.label_position !== 'none'"><t t-esc="el.label || el.field_path"/>: </b>
+                <span class="o_zrs_chip" t-esc="el.field_path || '?'"/></div>
+        </t>
+        <t t-elif="el.type === 'fields_block'">
+            <table t-attf-class="o_zrs_kv #{el.block_style === 'totals' ? 'o_zrs_totals' : ''}">
+                <tr t-foreach="el.lines" t-as="line" t-key="line._key">
+                    <td class="fw-bold" t-esc="line.label || line.field_path"/>
+                    <td><span class="o_zrs_chip" t-esc="line.field_path || '?'"/></td>
+                </tr>
+                <tr t-if="!el.lines.length"><td class="text-muted">Add rows in the panel</td></tr>
+            </table>
+        </t>
+        <t t-elif="el.type === 'table'">
+            <div class="small text-muted mb-1"><i class="fa fa-list"/> <t t-esc="el.field_path || 'choose a lines field'"/></div>
+            <table t-attf-class="o_zrs_mini_table o_zrs_mini_#{el.table_style}">
+                <thead><tr>
+                    <th t-if="el.show_row_number">#</th>
+                    <th t-foreach="el.lines" t-as="line" t-key="line._key" t-esc="line.label || line.field_path"/>
+                    <th t-if="!el.lines.length">Add columns in the panel</th>
+                </tr></thead>
+                <tbody>
+                    <tr><td t-if="el.show_row_number">1</td><td t-foreach="el.lines" t-as="line" t-key="line._key"><span class="o_zrs_chip" t-esc="line.field_path"/></td><td t-if="!el.lines.length"/></tr>
+                    <tr><td t-if="el.show_row_number">2</td><td t-foreach="el.lines" t-as="line" t-key="line._key">...</td><td t-if="!el.lines.length"/></tr>
+                </tbody>
+            </table>
+        </t>
+        <t t-elif="el.type === 'address'">
+            <div class="fw-bold" t-esc="el.content"/>
+            <div class="o_zrs_placeholder"><i class="fa fa-map-marker"/> <t t-esc="el.field_path"/> (name, address<t t-if="el.addr_show_phone">, phone</t><t t-if="el.addr_show_email">, email</t>)</div>
+        </t>
+        <t t-elif="el.type === 'image'">
+            <img t-if="el.image and !el.field_path" t-att-src="'data:image/png;base64,' + el.image" t-att-style="'max-height:' + (el.image_height || 60) + 'px; max-width: 100%'"/>
+            <div t-else="" class="o_zrs_placeholder" t-att-style="'height:' + Math.min(el.image_height || 60, 160) + 'px'">
+                <i class="fa fa-picture-o"/> <t t-esc="el.field_path || 'Upload an image'"/>
+            </div>
+        </t>
+        <t t-elif="el.type === 'barcode'">
+            <div class="o_zrs_placeholder o_zrs_barcode_ph">
+                <i t-attf-class="fa fa-2x #{el.barcode_type === 'QR' ? 'fa-qrcode' : 'fa-barcode'}"/>
+                <span class="o_zrs_chip" t-esc="el.field_path || '?'"/>
+            </div>
+        </t>
+        <t t-elif="el.type === 'html'">
+            <div class="fw-bold" t-esc="el.content"/>
+            <div t-if="el.field_path" class="o_zrs_placeholder"><i class="fa fa-file-text-o"/> <t t-esc="el.field_path"/></div>
+            <div t-else="" class="o_zrs_textblock text-muted" t-esc="stripHtml(el.content_html)"/>
+        </t>
+        <t t-elif="el.type === 'separator'"><hr class="o_zrs_hr"/></t>
+        <t t-elif="el.type === 'spacer'"><div class="o_zrs_spacer" t-att-style="'height:' + Math.min(el.image_height || 20, 200) + 'px'"/></t>
+        <t t-elif="el.type === 'page_break'"><div class="o_zrs_pagebreak"><span>page break</span></div></t>
+    </t>
+
+    <!-- Element properties -->
+    <t t-name="zivoit_report_studio.DesignerElementProps">
+        <div class="o_zrs_section_title"><i t-attf-class="fa #{paletteFor(el).icon}"/> <t t-esc="paletteFor(el).label"/></div>
+
+        <div class="mb-2" t-if="['field', 'table', 'address', 'barcode', 'image', 'signature', 'html'].includes(el.type)">
+            <label class="form-label">Field</label>
+            <div class="o_zrs_field_selector">
+                <ModelFieldSelector resModel="state.tpl.model" path="el.field_path || ''" readonly="false"
+                                    isDebugMode="true" allowEmpty="true"
+                                    followRelations="el.type !== 'table'"
+                                    filter="fieldFilter(el)"
+                                    update="(path, info) => this.onPathChange(el, path, info)"/>
+            </div>
+        </div>
+
+        <t t-if="['heading', 'text', 'signature', 'address', 'html'].includes(el.type)">
+            <label class="form-label"><t t-esc="['address', 'html'].includes(el.type) ? 'Title' : 'Text'"/></label>
+            <textarea class="form-control mb-1 o_zrs_content" rows="3" t-att-value="el.content or ''"
+                      t-on-input="(ev) => this.onInput(el, 'content', ev)"/>
+            <div class="mb-2 small" t-if="['heading', 'text', 'signature'].includes(el.type)">
+                <span class="text-muted">Insert value: </span>
+                <div class="o_zrs_field_selector d-inline-block">
+                    <ModelFieldSelector resModel="state.tpl.model" path="''" readonly="false" isDebugMode="true"
+                                        allowEmpty="true" filter="lineFilter()"
+                                        update="(path) => this.insertPlaceholder(el, path)"/>
+                </div>
+            </div>
+        </t>
+        <div class="mb-2" t-if="el.type === 'heading'">
+            <label class="form-label">Level</label>
+            <select class="form-select" t-on-change="(ev) => this.setProp(el, 'heading_level', ev.target.value)">
+                <t t-foreach="selectionOf('heading_level')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === el.heading_level" t-esc="opt[1]"/>
+                </t>
+            </select>
+        </div>
+        <t t-if="el.type === 'field'">
+            <label class="form-label">Label</label>
+            <input class="form-control mb-2" t-att-value="el.label or ''" placeholder="Field label"
+                   t-on-input="(ev) => this.onInput(el, 'label', ev)"/>
+            <label class="form-label">Label position</label>
+            <select class="form-select mb-2" t-on-change="(ev) => this.setProp(el, 'label_position', ev.target.value)">
+                <t t-foreach="selectionOf('label_position')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === el.label_position" t-esc="opt[1]"/>
+                </t>
+            </select>
+        </t>
+        <t t-if="el.type === 'html' and !el.field_path">
+            <label class="form-label">Rich text (HTML)</label>
+            <textarea class="form-control mb-2 font-monospace" rows="5" t-att-value="el.content_html or ''"
+                      t-on-input="(ev) => this.onInput(el, 'content_html', ev)"/>
+        </t>
+        <t t-if="el.type === 'image'">
+            <label class="form-label">Or upload an image</label>
+            <input type="file" accept="image/*" class="form-control mb-2" t-on-change="(ev) => this.onImageUpload(el, ev)"/>
+        </t>
+        <t t-if="el.type === 'barcode'">
+            <label class="form-label">Symbology</label>
+            <select class="form-select mb-2" t-on-change="(ev) => this.setProp(el, 'barcode_type', ev.target.value)">
+                <t t-foreach="selectionOf('barcode_type')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === el.barcode_type" t-esc="opt[1]"/>
+                </t>
+            </select>
+            <div class="form-check mb-2">
+                <input type="checkbox" class="form-check-input" t-att-checked="el.barcode_human"
+                       t-on-change="(ev) => this.onInput(el, 'barcode_human', ev)"/>
+                <label class="form-check-label">Show human readable text</label>
+            </div>
+        </t>
+        <t t-if="['image', 'barcode', 'signature', 'spacer'].includes(el.type)">
+            <label class="form-label">Height (px)</label>
+            <input type="number" class="form-control mb-2" t-att-value="el.image_height"
+                   t-on-input="(ev) => this.onInput(el, 'image_height', ev)"/>
+        </t>
+        <t t-if="el.type === 'address'">
+            <div class="d-flex gap-3 mb-2">
+                <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.addr_show_phone" t-on-change="(ev) => this.onInput(el, 'addr_show_phone', ev)"/><label class="form-check-label">Phone</label></div>
+                <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.addr_show_email" t-on-change="(ev) => this.onInput(el, 'addr_show_email', ev)"/><label class="form-check-label">Email</label></div>
+                <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.addr_show_vat" t-on-change="(ev) => this.onInput(el, 'addr_show_vat', ev)"/><label class="form-check-label">Tax ID</label></div>
+            </div>
+        </t>
+        <t t-if="el.type === 'fields_block'">
+            <label class="form-label">Style</label>
+            <select class="form-select mb-2" t-on-change="(ev) => this.setProp(el, 'block_style', ev.target.value)">
+                <t t-foreach="selectionOf('block_style')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === el.block_style" t-esc="opt[1]"/>
+                </t>
+            </select>
+            <t t-if="el.block_style === 'grid'">
+                <label class="form-label">Boxes per row</label>
+                <input type="number" min="1" max="6" class="form-control mb-2" t-att-value="el.block_columns"
+                       t-on-input="(ev) => this.onInput(el, 'block_columns', ev)"/>
+            </t>
+        </t>
+        <t t-if="el.type === 'table'">
+            <label class="form-label">Table style</label>
+            <select class="form-select mb-2" t-on-change="(ev) => this.setProp(el, 'table_style', ev.target.value)">
+                <t t-foreach="selectionOf('table_style')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === el.table_style" t-esc="opt[1]"/>
+                </t>
+            </select>
+            <div class="d-flex flex-wrap gap-3 mb-2">
+                <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.show_header" t-on-change="(ev) => this.onInput(el, 'show_header', ev)"/><label class="form-check-label">Header</label></div>
+                <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.show_row_number" t-on-change="(ev) => this.onInput(el, 'show_row_number', ev)"/><label class="form-check-label">Row #</label></div>
+                <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.handle_sections" t-on-change="(ev) => this.onInput(el, 'handle_sections', ev)"/><label class="form-check-label">Sections</label></div>
+            </div>
+            <label class="form-label">Filter lines (domain)</label>
+            <input class="form-control mb-2 font-monospace" t-att-value="el.line_domain or '[]'" t-on-input="(ev) => this.onInput(el, 'line_domain', ev)"/>
+            <label class="form-label">Total label</label>
+            <input class="form-control mb-2" t-att-value="el.total_label or ''" t-on-input="(ev) => this.onInput(el, 'total_label', ev)"/>
+        </t>
+
+        <t t-if="el.type === 'table' or el.type === 'fields_block'">
+            <div class="o_zrs_section_title mt-3"><t t-esc="el.type === 'table' ? 'Columns' : 'Rows'"/></div>
+            <div t-if="el.type === 'table' and !el.table_model" class="text-muted small mb-2">Choose the lines field first.</div>
+            <t t-else="">
+                <div t-foreach="el.lines" t-as="line" t-key="line._key + '_' + (el.table_model || '')" class="o_zrs_line">
+                    <div class="d-flex gap-1 mb-1">
+                        <input class="form-control form-control-sm" placeholder="Label" t-att-value="line.label or ''"
+                               t-on-input="(ev) => this.onInput(line, 'label', ev)"/>
+                        <button class="btn btn-sm btn-light" t-on-click="() => this.moveLine(el, line, -1)"><i class="fa fa-arrow-up"/></button>
+                        <button class="btn btn-sm btn-light" t-on-click="() => this.moveLine(el, line, 1)"><i class="fa fa-arrow-down"/></button>
+                        <button class="btn btn-sm btn-light text-danger" t-on-click="() => this.removeLine(el, line)"><i class="fa fa-times"/></button>
+                    </div>
+                    <div class="o_zrs_field_selector mb-1">
+                        <ModelFieldSelector resModel="lineModel(el)" path="line.field_path || ''" readonly="false"
+                                            isDebugMode="true" allowEmpty="true" filter="lineFilter()"
+                                            update="(path, info) => this.onLinePathChange(line, path, info)"/>
+                    </div>
+                    <div class="d-flex gap-1 align-items-center" t-if="el.type === 'table'">
+                        <input type="number" class="form-control form-control-sm" style="width: 70px" placeholder="W %"
+                               t-att-value="line.width or ''" t-on-input="(ev) => this.onInput(line, 'width', ev)"/>
+                        <select class="form-select form-select-sm" t-on-change="(ev) => this.setProp(line, 'align', ev.target.value)">
+                            <option value="">Auto</option>
+                            <t t-foreach="selectionOf('line_align')" t-as="opt" t-key="opt[0]">
+                                <option t-att-value="opt[0]" t-att-selected="opt[0] === line.align" t-esc="opt[1]"/>
+                            </t>
+                        </select>
+                        <div class="form-check ms-1"><input type="checkbox" class="form-check-input" t-att-checked="line.sum_total" t-on-change="(ev) => this.onInput(line, 'sum_total', ev)"/><label class="form-check-label small">Sum</label></div>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary w-100 o_zrs_add_line" t-on-click="() => this.addLine(el)">
+                    <i class="fa fa-plus"/> Add <t t-esc="el.type === 'table' ? 'column' : 'row'"/>
+                </button>
+            </t>
+        </t>
+
+        <div class="o_zrs_section_title mt-3">Layout &amp; style</div>
+        <div class="row g-2 mb-2">
+            <div class="col-6">
+                <label class="form-label">Width</label>
+                <select class="form-select o_zrs_colspan" t-on-change="(ev) => this.onColSpan(el, ev)">
+                    <t t-foreach="selectionOf('col_span')" t-as="opt" t-key="opt[0]">
+                        <option t-att-value="opt[0]" t-att-selected="opt[0] == el.col_span" t-esc="opt[1]"/>
+                    </t>
+                </select>
+            </div>
+            <div class="col-6">
+                <label class="form-label">Align</label>
+                <select class="form-select" t-on-change="(ev) => this.setProp(el, 'align', ev.target.value)">
+                    <t t-foreach="selectionOf('align')" t-as="opt" t-key="opt[0]">
+                        <option t-att-value="opt[0]" t-att-selected="opt[0] === el.align" t-esc="opt[1]"/>
+                    </t>
+                </select>
+            </div>
+            <div class="col-6">
+                <label class="form-label">Font size</label>
+                <input type="number" class="form-control" t-att-value="el.font_size or ''" placeholder="auto"
+                       t-on-input="(ev) => this.onInput(el, 'font_size', ev)"/>
+            </div>
+            <div class="col-6">
+                <label class="form-label">Space above</label>
+                <input type="number" class="form-control" t-att-value="el.margin_top or ''" placeholder="0"
+                       t-on-input="(ev) => this.onInput(el, 'margin_top', ev)"/>
+            </div>
+            <div class="col-6">
+                <label class="form-label">Text colour</label>
+                <div class="d-flex gap-1">
+                    <input type="color" class="form-control form-control-color" t-att-value="el.text_color or '#222222'"
+                           t-on-input="(ev) => this.onInput(el, 'text_color', ev)"/>
+                    <button class="btn btn-sm btn-light" title="Reset" t-on-click="() => this.setProp(el, 'text_color', false)"><i class="fa fa-times"/></button>
+                </div>
+            </div>
+            <div class="col-6">
+                <label class="form-label">Background</label>
+                <div class="d-flex gap-1">
+                    <input type="color" class="form-control form-control-color" t-att-value="el.bg_color or '#ffffff'"
+                           t-on-input="(ev) => this.onInput(el, 'bg_color', ev)"/>
+                    <button class="btn btn-sm btn-light" title="Reset" t-on-click="() => this.setProp(el, 'bg_color', false)"><i class="fa fa-times"/></button>
+                </div>
+            </div>
+            <div class="col-6">
+                <label class="form-label">Padding</label>
+                <input type="number" class="form-control" t-att-value="el.padding or ''" placeholder="0"
+                       t-on-input="(ev) => this.onInput(el, 'padding', ev)"/>
+            </div>
+        </div>
+        <div class="d-flex gap-3 mb-2">
+            <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.bold" t-on-change="(ev) => this.onInput(el, 'bold', ev)"/><label class="form-check-label fw-bold">Bold</label></div>
+            <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.italic" t-on-change="(ev) => this.onInput(el, 'italic', ev)"/><label class="form-check-label fst-italic">Italic</label></div>
+            <div class="form-check"><input type="checkbox" class="form-check-input" t-att-checked="el.border" t-on-change="(ev) => this.onInput(el, 'border', ev)"/><label class="form-check-label">Border</label></div>
+        </div>
+        <div class="o_zrs_section_title mt-3"><i class="fa fa-filter"/> Show only when</div>
+        <input class="form-control font-monospace mb-1 o_zrs_condition" t-att-value="el.condition_domain or '[]'"
+               t-on-input="(ev) => this.onInput(el, 'condition_domain', ev)"/>
+        <div class="small text-muted mb-3">Odoo domain, e.g. [('state', '=', 'sale')]</div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-light flex-fill" t-on-click="() => this.duplicateElement(el)"><i class="fa fa-clone"/> Duplicate</button>
+            <button class="btn btn-sm btn-outline-danger flex-fill" t-on-click="() => this.removeElement(el)"><i class="fa fa-trash"/> Delete</button>
+        </div>
+    </t>
+
+    <!-- Page properties -->
+    <t t-name="zivoit_report_studio.DesignerPageProps">
+        <div class="o_zrs_section_title"><i class="fa fa-file-o"/> Page</div>
+        <label class="form-label">Output</label>
+        <select class="form-select mb-2" t-on-change="(ev) => this.setProp(state.tpl, 'report_kind', ev.target.value)">
+            <t t-foreach="selectionOf('tpl_report_kind')" t-as="opt" t-key="opt[0]">
+                <option t-att-value="opt[0]" t-att-selected="opt[0] === state.tpl.report_kind" t-esc="opt[1]"/>
+            </t>
+        </select>
+        <t t-if="state.tpl.report_kind !== 'excel'">
+            <label class="form-label">Layout</label>
+            <select class="form-select mb-2 o_zrs_layout" t-on-change="(ev) => this.setProp(state.tpl, 'layout', ev.target.value)">
+                <t t-foreach="selectionOf('tpl_layout')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === state.tpl.layout" t-esc="opt[1]"/>
+                </t>
+            </select>
+            <t t-if="!isLabel">
+                <label class="form-label">Orientation</label>
+                <select class="form-select mb-2" t-on-change="(ev) => this.setProp(state.tpl, 'orientation', ev.target.value)">
+                    <t t-foreach="selectionOf('tpl_orientation')" t-as="opt" t-key="opt[0]">
+                        <option t-att-value="opt[0]" t-att-selected="opt[0] === state.tpl.orientation" t-esc="opt[1]"/>
+                    </t>
+                </select>
+            </t>
+            <label class="form-label">File name</label>
+            <input class="form-control mb-2" t-att-value="state.tpl.filename_pattern or ''" placeholder="e.g. Invoice - {{name}}"
+                   t-on-input="(ev) => this.onTplInput('filename_pattern', ev)"/>
+        </t>
+        <div class="o_zrs_section_title mt-3"><i class="fa fa-paint-brush"/> Style</div>
+        <div class="row g-2 mb-2">
+            <div class="col-4"><label class="form-label">Primary</label>
+                <input type="color" class="form-control form-control-color w-100 o_zrs_primary" t-att-value="state.tpl.primary_color or '#1F3B73'" t-on-input="(ev) => this.onTplInput('primary_color', ev)"/></div>
+            <div class="col-4"><label class="form-label">Light</label>
+                <input type="color" class="form-control form-control-color w-100" t-att-value="state.tpl.secondary_color or '#EAF0FA'" t-on-input="(ev) => this.onTplInput('secondary_color', ev)"/></div>
+            <div class="col-4"><label class="form-label">Text</label>
+                <input type="color" class="form-control form-control-color w-100" t-att-value="state.tpl.text_color or '#222222'" t-on-input="(ev) => this.onTplInput('text_color', ev)"/></div>
+        </div>
+        <t t-if="state.tpl.report_kind !== 'excel'">
+            <div class="row g-2 mb-2">
+                <div class="col-8"><label class="form-label">Font</label>
+                    <select class="form-select" t-on-change="(ev) => this.setProp(state.tpl, 'font_family', ev.target.value)">
+                        <t t-foreach="selectionOf('tpl_font_family')" t-as="opt" t-key="opt[0]">
+                            <option t-att-value="opt[0]" t-att-selected="opt[0] === state.tpl.font_family" t-esc="opt[1]"/>
+                        </t>
+                    </select></div>
+                <div class="col-4"><label class="form-label">Size</label>
+                    <input type="number" class="form-control" t-att-value="state.tpl.base_font_size" t-on-input="(ev) => this.onTplInput('base_font_size', ev)"/></div>
+            </div>
+        </t>
+        <t t-if="isLabel">
+            <div class="o_zrs_section_title mt-3"><i class="fa fa-barcode"/> Labels</div>
+            <label class="form-label">Printing</label>
+            <select class="form-select mb-2" t-on-change="(ev) => this.setProp(state.tpl, 'label_layout', ev.target.value)">
+                <t t-foreach="selectionOf('tpl_label_layout')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === state.tpl.label_layout" t-esc="opt[1]"/>
+                </t>
+            </select>
+            <div class="row g-2 mb-2">
+                <div class="col-6"><label class="form-label">Width mm</label><input type="number" step="0.1" class="form-control" t-att-value="state.tpl.label_width_mm" t-on-input="(ev) => this.onTplInput('label_width_mm', ev)"/></div>
+                <div class="col-6"><label class="form-label">Height mm</label><input type="number" step="0.1" class="form-control" t-att-value="state.tpl.label_height_mm" t-on-input="(ev) => this.onTplInput('label_height_mm', ev)"/></div>
+                <div class="col-4" t-if="state.tpl.label_layout === 'sheet'"><label class="form-label">Per row</label><input type="number" class="form-control" t-att-value="state.tpl.label_cols" t-on-input="(ev) => this.onTplInput('label_cols', ev)"/></div>
+                <div class="col-4" t-if="state.tpl.label_layout === 'sheet'"><label class="form-label">Gap mm</label><input type="number" step="0.1" class="form-control" t-att-value="state.tpl.label_gap_mm" t-on-input="(ev) => this.onTplInput('label_gap_mm', ev)"/></div>
+                <div class="col-4"><label class="form-label">Copies</label><input type="number" class="form-control" t-att-value="state.tpl.label_copies" t-on-input="(ev) => this.onTplInput('label_copies', ev)"/></div>
+            </div>
+            <div class="form-check mb-2"><input type="checkbox" class="form-check-input" t-att-checked="state.tpl.label_show_border" t-on-change="(ev) => this.onTplInput('label_show_border', ev)"/><label class="form-check-label">Show cut lines</label></div>
+        </t>
+        <t t-if="state.tpl.report_kind === 'excel'">
+            <div class="o_zrs_section_title mt-3"><i class="fa fa-file-excel-o"/> Excel</div>
+            <select class="form-select mb-2" t-on-change="(ev) => this.setProp(state.tpl, 'excel_mode', ev.target.value)">
+                <t t-foreach="selectionOf('tpl_excel_mode')" t-as="opt" t-key="opt[0]">
+                    <option t-att-value="opt[0]" t-att-selected="opt[0] === state.tpl.excel_mode" t-esc="opt[1]"/>
+                </t>
+            </select>
+        </t>
+        <div class="alert alert-light border small mt-3">
+            <b>Tips</b><br/>
+            Two half-width blocks sit side by side. Use <code>{{field}}</code> placeholders in texts.
+            <kbd>Ctrl+S</kbd> saves, <kbd>Ctrl+Z</kbd> undoes, <kbd>Del</kbd> removes the selected block.
+        </div>
+    </t>
+
+</templates>
