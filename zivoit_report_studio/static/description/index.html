@@ -1,258 +1,328 @@
-<section style="font-family: Poppins, Inter, 'Segoe UI', Roboto, Arial, sans-serif; color: #0f1e36; max-width: 1140px; margin: 0 auto; line-height: 1.6;">
+<!--
+    Odoo Apps Store description.
+    Rules followed (the store sanitises this HTML):
+    - layout uses Bootstrap 5 classes (row / col / g-* / shadow / rounded), which the store loads;
+    - colours use background-color only (the "background" shorthand, flex, gap, box-shadow and
+      border-left inline styles are stripped by the store);
+    - ASCII only, special characters written as HTML entities.
+-->
+<section class="container" style="font-family: Poppins, Inter, 'Segoe UI', Roboto, Arial, sans-serif; color: #0f1e36; line-height: 1.65;">
 
-    <!-- ============================== HERO ============================== -->
-    <div style="background-color: #071a33; background-image: linear-gradient(rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(120deg, #05182f 0%, #0e2f59 100%); background-size: 56px 56px, 56px 56px, 100% 100%; border-radius: 20px; padding: 54px 48px 50px 48px; color: #ffffff; margin-bottom: 34px;">
-        <div style="font-size: 14px; letter-spacing: .2em; color: #67d6e8; font-weight: 500;">ODOO 19 &nbsp;·&nbsp; COMMUNITY &amp; ENTERPRISE &nbsp;·&nbsp; ODOO.SH</div>
-        <h1 style="font-size: 46px; font-weight: 700; line-height: 1.15; margin: 14px 0 8px 0; color: #ffffff;">Report Studio <span style="color: #22c8e2;">AI</span><br/>No-code Report Designer for Odoo</h1>
-        <p style="font-size: 19px; color: #c6def7; max-width: 860px; margin: 10px 0 26px 0;">
-            Design invoices, quotations, purchase orders, delivery slips, statements, Excel exports and barcode labels
-            for any Odoo model &mdash; visually, with live preview on real records and AI that drafts the layout for you.
-            Publish to the Print menu in one click. No QWeb, no XML, no developer.
-        </p>
-        <div>
-            <span style="display: inline-block; background: #22c8e2; color: #06182f; font-weight: 600; padding: 9px 20px; border-radius: 24px; margin: 4px 8px 4px 0;">AI layout builder</span>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #e2eefa; padding: 8px 20px; border-radius: 24px; margin: 4px 8px 4px 0;">Drag &amp; drop</span>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #e2eefa; padding: 8px 20px; border-radius: 24px; margin: 4px 8px 4px 0;">Live preview</span>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #e2eefa; padding: 8px 20px; border-radius: 24px; margin: 4px 8px 4px 0;">31 ready layouts</span>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #e2eefa; padding: 8px 20px; border-radius: 24px; margin: 4px 8px 4px 0;">Barcode · QR labels</span>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #e2eefa; padding: 8px 20px; border-radius: 24px; margin: 4px 8px 4px 0;">Excel exports</span>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #e2eefa; padding: 8px 20px; border-radius: 24px; margin: 4px 0;">Version history</span>
+    <!-- ===================================================== HERO -->
+    <div class="rounded-4 shadow mb-5" style="background-color: #071a33; background-image: linear-gradient(rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(120deg, #05182f 0%, #0e2f59 100%); background-size: 56px 56px, 56px 56px, 100% 100%; padding: 56px 52px; color: #ffffff;">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <p style="font-size: 13px; letter-spacing: .22em; color: #67d6e8; font-weight: 600; margin: 0 0 14px 0;">ODOO 19 &nbsp;&middot;&nbsp; COMMUNITY &amp; ENTERPRISE &nbsp;&middot;&nbsp; ODOO.SH</p>
+                <h1 style="font-size: 44px; font-weight: 700; line-height: 1.15; color: #ffffff; margin: 0 0 16px 0;">Report Studio <span style="color: #22c8e2;">AI</span></h1>
+                <h3 style="font-size: 24px; font-weight: 600; line-height: 1.35; color: #ffffff; margin: 0 0 16px 0;">The no-code report designer for Odoo</h3>
+                <p style="font-size: 17px; color: #c6def7; margin: 0 0 26px 0;">
+                    Design invoices, quotations, purchase orders, delivery slips, statements, Excel exports and barcode
+                    labels for any Odoo model &ndash; visually, validated on real records, with AI that drafts the layout
+                    for you. Publish to the Print menu in one click.
+                </p>
+                <span class="d-inline-block rounded-pill" style="background-color: #22c8e2; color: #06182f; font-weight: 700; font-size: 14px; padding: 8px 18px; margin: 0 6px 8px 0;">AI layout builder</span>
+                <span class="d-inline-block rounded-pill" style="background-color: #123a63; color: #e2eefa; font-size: 14px; padding: 8px 18px; margin: 0 6px 8px 0;">Drag &amp; drop</span>
+                <span class="d-inline-block rounded-pill" style="background-color: #123a63; color: #e2eefa; font-size: 14px; padding: 8px 18px; margin: 0 6px 8px 0;">Live preview</span>
+                <span class="d-inline-block rounded-pill" style="background-color: #123a63; color: #e2eefa; font-size: 14px; padding: 8px 18px; margin: 0 6px 8px 0;">31 ready layouts</span>
+                <span class="d-inline-block rounded-pill" style="background-color: #123a63; color: #e2eefa; font-size: 14px; padding: 8px 18px; margin: 0 6px 8px 0;">Barcode &amp; QR labels</span>
+                <span class="d-inline-block rounded-pill" style="background-color: #123a63; color: #e2eefa; font-size: 14px; padding: 8px 18px; margin: 0 6px 8px 0;">Excel exports</span>
+            </div>
+            <div class="col-lg-5 mt-4 mt-lg-0">
+                <img src="screenshots/12_pdf_invoice_modern.png" alt="Invoice designed with Report Studio AI" class="img-fluid rounded-3 shadow" style="border: 6px solid #ffffff;"/>
+            </div>
         </div>
     </div>
 
-    <!-- ============================== IN BRIEF ============================== -->
-    <div style="background: #ffffff; border: 1px solid #dbe6f3; border-left: 8px solid #0891b2; border-radius: 14px; padding: 24px 28px; margin-bottom: 40px; box-shadow: 0 8px 24px rgba(7,26,51,.06);">
-        <div style="font-size: 13px; letter-spacing: .18em; color: #0891b2; font-weight: 700; margin-bottom: 6px;">IN BRIEF</div>
-        <p style="font-size: 17px; margin: 0; color: #24344d;">
-            Every business wants its documents to carry its own identity, legal wording and data. In Odoo, each of those
-            changes has traditionally meant QWeb development &mdash; and re-work at every version upgrade. <b>Report Studio AI</b>
-            puts document design in the hands of your functional team: choose a professional layout or describe one to the AI,
-            refine it on a visual canvas, validate it on real records and publish it to users &mdash; in minutes, safely,
-            without touching code.
+    <!-- ===================================================== IN BRIEF -->
+    <div class="rounded-4 shadow-sm mb-5" style="background-color: #eef6fb; border: 1px solid #cfe3ef; border-top: 5px solid #0891b2; padding: 28px 32px;">
+        <p style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700; margin: 0 0 8px 0;">IN BRIEF</p>
+        <p style="font-size: 17px; color: #24344d; margin: 0;">
+            Every company wants its documents to carry its own identity, legal wording and data. In Odoo, each such change
+            has traditionally required QWeb development &ndash; and rework at every version upgrade.
+            <b>Report Studio AI</b> puts document design in the hands of your functional team: start from a professional
+            layout or an AI draft, refine it on a visual canvas, validate it on real records and publish it to users
+            &ndash; in minutes, safely, without writing code.
         </p>
     </div>
 
-    <!-- ============================== KEY FIGURES ============================== -->
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px;">
-        <div style="flex: 1 1 190px; background: #0e2f59; color: #fff; border-radius: 14px; padding: 22px; text-align: center;">
-            <div style="font-size: 38px; font-weight: 700; color: #22c8e2;">15</div><div style="color: #c6def7;">design blocks</div></div>
-        <div style="flex: 1 1 190px; background: #071a33; color: #fff; border-radius: 14px; padding: 22px; text-align: center;">
-            <div style="font-size: 38px; font-weight: 700; color: #22c8e2;">31</div><div style="color: #c6def7;">ready-made layouts</div></div>
-        <div style="flex: 1 1 190px; background: #0e2f59; color: #fff; border-radius: 14px; padding: 22px; text-align: center;">
-            <div style="font-size: 38px; font-weight: 700; color: #22c8e2;">3</div><div style="color: #c6def7;">outputs: PDF · Excel · Labels</div></div>
-        <div style="flex: 1 1 190px; background: #071a33; color: #fff; border-radius: 14px; padding: 22px; text-align: center;">
-            <div style="font-size: 38px; font-weight: 700; color: #22c8e2;">52</div><div style="color: #c6def7;">automated tests</div></div>
-    </div>
-
-    <!-- ============================== SECTION 01 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 01</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 10px 0;">A visual designer built for functional teams</h2>
-    <p style="font-size: 16.5px; color: #3c4c66; margin-bottom: 4px;">
-        Build documents from blocks on an A4 canvas. Place two half-width blocks side by side, reorder by drag and drop and
-        configure each block in the properties panel. An Odoo field picker follows relations
-        (for example <code>partner_id.country_id.name</code>), and texts accept live placeholders such as
-        <code>Invoice {{name}} for {{partner_id.name}}</code>. Undo / redo, duplicate and keyboard shortcuts are built in.
-    </p>
-    <img src="screenshots/01_designer.png" alt="Report Studio AI designer" style="width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(7,26,51,.18); margin: 18px 0 22px 0;"/>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 50px;">
-        <div style="flex: 1 1 330px;"><img src="screenshots/02_designer_text_placeholders.png" alt="Placeholders" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(7,26,51,.14);"/>
-            <p style="color: #3c4c66; margin-top: 10px;"><b style="color: #071a33;">Dynamic text.</b> Combine fixed wording with live field values, chosen from a picker.</p></div>
-        <div style="flex: 1 1 330px;"><img src="screenshots/04_page_style.png" alt="Page and style" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(7,26,51,.14);"/>
-            <p style="color: #3c4c66; margin-top: 10px;"><b style="color: #071a33;">Brand control.</b> Company document layout or clean layout, orientation, brand colours, fonts and file naming.</p></div>
-    </div>
-
-    <!-- ============================== SECTION 02 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 02</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 10px 0;">Validate on real records before you publish</h2>
-    <p style="font-size: 16.5px; color: #3c4c66;">
-        Preview renders the exact document Odoo will print, for any record you select. Generate the PDF or the Excel file
-        from the designer itself, then publish: the template appears in the <b>Print</b> menu of the model for every user
-        who can read the records, alongside Odoo's standard reports.
-    </p>
-    <img src="screenshots/03_live_preview.png" alt="Live preview" style="width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(7,26,51,.18); margin: 16px 0 18px 0;"/>
-    <img src="screenshots/10_print_menu.png" alt="Print menu" style="width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(7,26,51,.18); margin: 0 0 50px 0;"/>
-
-    <!-- ============================== SECTION 03 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 03</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 16px 0;">Fifteen building blocks</h2>
-    <table style="width: 100%; border-collapse: collapse; font-size: 15.5px; margin-bottom: 50px;">
-        <thead><tr style="background: #071a33; color: #ffffff;">
-            <th style="padding: 12px 16px; text-align: left; width: 26%;">Block</th><th style="padding: 12px 16px; text-align: left;">Purpose</th></tr></thead>
-        <tbody>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Heading &amp; Text</td><td style="padding: 10px 16px;">Titles and paragraphs with live placeholders, typography, colour and alignment</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Field</td><td style="padding: 10px 16px;">Any field or related field, formatted by Odoo: dates, amounts with currency, selections</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Fields Block</td><td style="padding: 10px 16px;">Label / value lists or information grids &mdash; dates, salesperson, references, terms</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Totals</td><td style="padding: 10px 16px;">Right-aligned amounts with an emphasised grand total</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Lines Table</td><td style="padding: 10px 16px;">Document lines with chosen columns, widths, sums, row numbers, sections &amp; notes, line filters and product images</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Address</td><td style="padding: 10px 16px;">Customer, vendor or delivery address with optional phone, email and tax ID</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Image / Logo</td><td style="padding: 10px 16px;">Uploaded artwork or image fields &mdash; company logo, product photo, contact picture</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Barcode &amp; QR Code</td><td style="padding: 10px 16px;">Code 128, EAN-13, EAN-8, UPC-A, Code 39 and QR codes generated from any field</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Signature</td><td style="padding: 10px 16px;">Authorised-signatory line, or the customer's online signature image</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Terms / Rich Text</td><td style="padding: 10px 16px;">Standard terms &amp; conditions, or the document's own notes field</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Separator · Spacer · Page Break</td><td style="padding: 10px 16px;">Precise control of page flow and spacing</td></tr>
-        </tbody>
-    </table>
-
-    <!-- ============================== SECTION 04 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 04</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 16px 0;">Documents that adapt to the data</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 50px;">
-        <div style="flex: 1 1 250px; background: #f3f8fd; border-top: 4px solid #0891b2; border-radius: 12px; padding: 20px;">
-            <div style="font-weight: 700; color: #071a33; font-size: 17px;">Conditional sections</div>
-            <p style="color: #3c4c66; margin: 6px 0 0 0;">Display a block only when the document meets a condition &mdash; "Quotation" in draft and "Sales Order" once confirmed, or a tax block for domestic customers only.</p></div>
-        <div style="flex: 1 1 250px; background: #f3f8fd; border-top: 4px solid #0891b2; border-radius: 12px; padding: 20px;">
-            <div style="font-weight: 700; color: #071a33; font-size: 17px;">Filtered line tables</div>
-            <p style="color: #3c4c66; margin: 6px 0 0 0;">Print only the relevant lines, such as posted invoices on a statement of account or services only on an annexure.</p></div>
-        <div style="flex: 1 1 250px; background: #f3f8fd; border-top: 4px solid #0891b2; border-radius: 12px; padding: 20px;">
-            <div style="font-weight: 700; color: #071a33; font-size: 17px;">Multi-language &amp; multi-company</div>
-            <p style="color: #3c4c66; margin: 6px 0 0 0;">Documents print in the partner's language, templates can be scoped per company, and headers follow each company's Document Layout.</p></div>
-    </div>
-
-    <!-- ============================== SECTION 05 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 05</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 10px 0;">AI that drafts the layout for you</h2>
-    <p style="font-size: 16.5px; color: #3c4c66;">
-        Describe the document in plain language &mdash; <i>"modern tax invoice with logo, customer address, taxes, totals,
-        terms, QR code and signature"</i> &mdash; and receive a complete, editable layout mapped to your Odoo fields.
-        Moving from another ERP? Upload a photo or PDF of the existing invoice and the AI reproduces its structure with
-        Odoo data. Report Studio AI works with any OpenAI-compatible provider (OpenAI, Azure OpenAI, Groq, OpenRouter or a
-        self-hosted model). Without an API key, the built-in <b>Smart Layout</b> engine still generates a complete layout
-        from your model and description.
-    </p>
-    <img src="screenshots/07_ai_wizard.png" alt="Generate with AI" style="width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(7,26,51,.18); margin: 16px 0 16px 0;"/>
-    <div style="background: #ffffff; border: 1px solid #dbe6f3; border-left: 8px solid #0891b2; border-radius: 14px; padding: 18px 24px; margin-bottom: 50px;">
-        <div style="font-size: 13px; letter-spacing: .18em; color: #0891b2; font-weight: 700;">GOVERNED BY DESIGN</div>
-        <p style="margin: 4px 0 0 0; color: #24344d;">Every element produced by a designer or by the AI is validated against your database, field by field. Unknown fields are discarded, text is escaped, and no free code ever reaches Odoo's report engine.</p>
-    </div>
-
-    <!-- ============================== SECTION 06 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 06</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 10px 0;">A professional gallery to start from</h2>
-    <p style="font-size: 16.5px; color: #3c4c66;">
-        31 production-ready layouts: Quotation / Sales Order, Invoice / Credit Note, RFQ / Purchase Order and Delivery Slip
-        in Classic, Modern and Minimal styles; Pro-Forma Invoice; quotation with product images; warehouse picking list;
-        delivery note with lots and serial numbers; customer statement of account; contact profile; seven label formats and
-        six Excel exports. The gallery only offers layouts whose applications are installed in your database.
-    </p>
-    <img src="screenshots/06_gallery.png" alt="Template gallery" style="width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(7,26,51,.18); margin: 16px 0 22px 0;"/>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 50px;">
-        <div style="flex: 1 1 260px; text-align: center;"><img src="screenshots/12_pdf_invoice_modern.png" alt="Invoice" style="width: 100%; border: 1px solid #dbe6f3; border-radius: 10px;"/><div style="color: #3c4c66; margin-top: 8px;">Invoice &middot; Modern</div></div>
-        <div style="flex: 1 1 260px; text-align: center;"><img src="screenshots/13_pdf_purchase_order.png" alt="Purchase order" style="width: 100%; border: 1px solid #dbe6f3; border-radius: 10px;"/><div style="color: #3c4c66; margin-top: 8px;">Purchase Order &middot; Modern</div></div>
-        <div style="flex: 1 1 260px; text-align: center;"><img src="screenshots/15_pdf_customer_statement.png" alt="Statement" style="width: 100%; border: 1px solid #dbe6f3; border-radius: 10px;"/><div style="color: #3c4c66; margin-top: 8px;">Statement of Account</div></div>
-    </div>
-
-    <!-- ============================== SECTION 07 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 07</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 10px 0;">Barcode &amp; QR labels for sheets and thermal printers</h2>
-    <p style="font-size: 16.5px; color: #3c4c66;">
-        Design product, shelf, price-tag, address, business-card and shipping labels. Print on A4 / Letter label sheets
-        (labels per row, spacing, cut lines, copies per record) or on thermal label rolls at the exact label size.
-    </p>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 50px 0;">
-        <div style="flex: 2 1 440px;"><img src="screenshots/05_label_designer.png" alt="Label designer" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(7,26,51,.14);"/></div>
-        <div style="flex: 1 1 260px;"><img src="screenshots/14_pdf_qr_shelf_labels.png" alt="QR labels" style="width: 100%; border: 1px solid #dbe6f3; border-radius: 10px;"/></div>
-    </div>
-
-    <!-- ============================== SECTION 08 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 08</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 16px 0;">Excel, versions and scheduled delivery</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px;">
-        <div style="flex: 1 1 250px; background: #071a33; color: #c6def7; border-radius: 14px; padding: 22px;">
-            <div style="font-weight: 700; color: #22c8e2; font-size: 17px;">Excel exports</div>
-            <p style="margin: 6px 0 0 0;">One worksheet per document with SUM formulas, or one row per selected record with styled headers, filters and totals &mdash; available from the Action menu.</p></div>
-        <div style="flex: 1 1 250px; background: #0e2f59; color: #c6def7; border-radius: 14px; padding: 22px;">
-            <div style="font-weight: 700; color: #22c8e2; font-size: 17px;">Version history</div>
-            <p style="margin: 6px 0 0 0;">Automatic versions on publish and before AI changes, manual checkpoints and one-click restore. JSON export / import between databases.</p></div>
-        <div style="flex: 1 1 250px; background: #071a33; color: #c6def7; border-radius: 14px; padding: 22px;">
-            <div style="font-weight: 700; color: #22c8e2; font-size: 17px;">Scheduled emails</div>
-            <p style="margin: 6px 0 0 0;">Send the PDF or Excel of the records matching a filter daily, weekly or monthly to management or your accountant.</p></div>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 50px;">
-        <div style="flex: 1 1 360px;"><img src="screenshots/09_schedule.png" alt="Scheduling" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(7,26,51,.14);"/></div>
-        <div style="flex: 1 1 360px;"><img src="screenshots/08_templates.png" alt="Templates" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(7,26,51,.14);"/></div>
-    </div>
-
-    <!-- ============================== SECTION 09 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 09</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 16px 0;">Report Studio AI versus custom report development</h2>
-    <table style="width: 100%; border-collapse: collapse; font-size: 15.5px; margin-bottom: 50px;">
-        <thead><tr style="background: #071a33; color: #ffffff;">
-            <th style="padding: 12px 16px; text-align: left;"></th>
-            <th style="padding: 12px 16px; text-align: left;">Custom QWeb development</th>
-            <th style="padding: 12px 16px; text-align: left; background: #0891b2;">Report Studio AI</th></tr></thead>
-        <tbody>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Who makes changes</td><td style="padding: 10px 16px;">Odoo developer</td><td style="padding: 10px 16px; font-weight: 600;">Functional users</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Turnaround per change</td><td style="padding: 10px 16px;">Development, testing and deployment</td><td style="padding: 10px 16px; font-weight: 600;">Minutes, with live preview</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Starting point</td><td style="padding: 10px 16px;">Blank template</td><td style="padding: 10px 16px; font-weight: 600;">31 layouts or an AI draft</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Excel &amp; labels</td><td style="padding: 10px 16px;">Separate developments</td><td style="padding: 10px 16px; font-weight: 600;">Same designer</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">Rollback</td><td style="padding: 10px 16px;">Code revert and redeployment</td><td style="padding: 10px 16px; font-weight: 600;">One-click version restore</td></tr>
-        </tbody>
-    </table>
-
-    <!-- ============================== SECTION 10 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 10</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 16px 0;">Security, access rights &amp; configuration</h2>
-    <ul style="font-size: 16px; color: #3c4c66; margin-bottom: 18px;">
-        <li><b style="color: #071a33;">Designer</b> rights to create, preview, publish and schedule templates; <b style="color: #071a33;">Administrator</b> rights add deletion and AI configuration.</li>
-        <li>Published reports can be printed by every employee who has read access to the records &mdash; no additional rights required.</li>
-        <li>Field paths, conditions and colours are validated; user text is escaped; users never write Python or QWeb.</li>
-        <li>Multi-company record rules on templates.</li>
-    </ul>
-    <img src="screenshots/11_settings.png" alt="Settings" style="width: 100%; border-radius: 14px; box-shadow: 0 14px 34px rgba(7,26,51,.18); margin: 4px 0 50px 0;"/>
-
-    <!-- ============================== SECTION 11 ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">SECTION 11</div>
-    <h2 style="font-size: 32px; font-weight: 700; color: #071a33; margin: 4px 0 16px 0;">Live in three steps</h2>
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 50px;">
-        <div style="flex: 1 1 250px; border: 2px solid #0e2f59; border-radius: 14px; padding: 22px;">
-            <div style="font-size: 30px; font-weight: 700; color: #0891b2;">01</div>
-            <b style="color: #071a33;">Install.</b> Administrators receive full access; assign the Designer right to your power users.</div>
-        <div style="flex: 1 1 250px; border: 2px solid #0e2f59; border-radius: 14px; padding: 22px;">
-            <div style="font-size: 30px; font-weight: 700; color: #0891b2;">02</div>
-            <b style="color: #071a33;">Design.</b> Start from the Gallery or Generate with AI, then refine with live preview.</div>
-        <div style="flex: 1 1 250px; border: 2px solid #0e2f59; border-radius: 14px; padding: 22px;">
-            <div style="font-size: 30px; font-weight: 700; color: #0891b2;">03</div>
-            <b style="color: #071a33;">Publish.</b> The report is available in the Print menu, or the Action menu for Excel.</div>
-    </div>
-
-    <!-- ============================== TECHNICAL ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">TECHNICAL SPECIFICATIONS</div>
-    <table style="width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0 50px 0;">
-        <tbody>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600; width: 30%;">Odoo version</td><td style="padding: 10px 16px;">19.0 &mdash; Community, Enterprise, Odoo.sh and on-premise</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Dependencies</td><td style="padding: 10px 16px;"><code>base</code>, <code>web</code>, <code>mail</code> only &mdash; works with Sales, Invoicing, Purchase, Inventory, Contacts, Products and custom models</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">PDF engine</td><td style="padding: 10px 16px;">Odoo's standard engine (wkhtmltopdf 0.12.6 with patched Qt, as recommended by Odoo)</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Python libraries</td><td style="padding: 10px 16px;"><code>xlsxwriter</code> and <code>reportlab</code>, already part of Odoo's requirements</td></tr>
-            <tr style="background: #f3f8fd;"><td style="padding: 10px 16px; font-weight: 600;">AI (optional)</td><td style="padding: 10px 16px;">Any OpenAI-compatible chat completions API; offline Smart Layout engine without a key</td></tr>
-            <tr><td style="padding: 10px 16px; font-weight: 600;">Quality</td><td style="padding: 10px 16px;">52 automated tests including a browser test of the designer</td></tr>
-        </tbody>
-    </table>
-
-    <!-- ============================== FAQ ============================== -->
-    <div style="font-size: 13px; letter-spacing: .2em; color: #0891b2; font-weight: 700;">FREQUENTLY ASKED QUESTIONS</div>
-    <div style="margin: 12px 0 50px 0;">
-        <p style="margin: 0 0 4px 0; font-weight: 700; color: #071a33;">Does it replace Odoo's standard reports?</p>
-        <p style="margin: 0 0 18px 0; color: #3c4c66;">No. Your templates are added next to the standard reports, which remain untouched. You decide which documents users print.</p>
-        <p style="margin: 0 0 4px 0; font-weight: 700; color: #071a33;">Is an AI subscription required?</p>
-        <p style="margin: 0 0 18px 0; color: #3c4c66;">No. The designer, gallery and offline Smart Layout engine work without any API key. An OpenAI-compatible key adds free-text AI design and layout recreation from images.</p>
-        <p style="margin: 0 0 4px 0; font-weight: 700; color: #071a33;">Can I use it on custom models and fields?</p>
-        <p style="margin: 0 0 18px 0; color: #3c4c66;">Yes. Any model and field present in your database, including fields from custom modules, is available in the field picker.</p>
-        <p style="margin: 0 0 4px 0; font-weight: 700; color: #071a33;">Can templates move from a test database to production?</p>
-        <p style="margin: 0; color: #3c4c66;">Yes. Export a template as JSON and import it in another database; any field missing there is reported rather than silently broken.</p>
-    </div>
-
-    <!-- ============================== LET'S TALK ============================== -->
-    <div style="background-color: #071a33; background-image: linear-gradient(rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(120deg, #05182f 0%, #0e2f59 100%); background-size: 56px 56px, 56px 56px, 100% 100%; border-radius: 20px; padding: 48px; color: #ffffff; text-align: center;">
-        <div style="font-size: 14px; letter-spacing: .2em; color: #67d6e8; font-weight: 600;">LET'S TALK</div>
-        <h2 style="font-size: 34px; font-weight: 700; margin: 10px 0 12px 0; color: #ffffff;">Custom layouts, migrations and Odoo expertise</h2>
-        <p style="font-size: 16.5px; color: #c6def7; max-width: 760px; margin: 0 auto 26px auto;">
-            Zivo IT Technologies is an official Odoo partner based in Hyderabad, India, delivering Odoo implementations,
-            version upgrades and migrations from other ERPs. Every purchase of Report Studio AI includes 90 days of support.
-        </p>
-        <div>
-            <a href="mailto:info@zivoit.com" style="display: inline-block; background: #22c8e2; color: #06182f; font-weight: 700; padding: 12px 28px; border-radius: 26px; text-decoration: none; margin: 6px;">info@zivoit.com</a>
-            <a href="https://www.zivoit.com" target="_blank" style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #ffffff; font-weight: 600; padding: 11px 28px; border-radius: 26px; text-decoration: none; margin: 6px;">www.zivoit.com</a>
-            <span style="display: inline-block; background: #0d2c4a; border: 1px solid #346c8c; color: #ffffff; font-weight: 600; padding: 11px 28px; border-radius: 26px; margin: 6px;">+91 98665 71616</span>
+    <!-- ===================================================== KEY FIGURES -->
+    <div class="row g-3 mb-5 text-center">
+        <div class="col-6 col-md-3">
+            <div class="rounded-4 shadow-sm h-100" style="background-color: #071a33; padding: 26px 12px;">
+                <div style="font-size: 40px; font-weight: 700; color: #22c8e2; line-height: 1.1;">15</div>
+                <div style="color: #c6def7; font-size: 15px; margin-top: 6px;">design blocks</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="rounded-4 shadow-sm h-100" style="background-color: #0e2f59; padding: 26px 12px;">
+                <div style="font-size: 40px; font-weight: 700; color: #22c8e2; line-height: 1.1;">31</div>
+                <div style="color: #c6def7; font-size: 15px; margin-top: 6px;">ready-made layouts</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="rounded-4 shadow-sm h-100" style="background-color: #071a33; padding: 26px 12px;">
+                <div style="font-size: 40px; font-weight: 700; color: #22c8e2; line-height: 1.1;">3</div>
+                <div style="color: #c6def7; font-size: 15px; margin-top: 6px;">outputs: PDF, Excel, labels</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="rounded-4 shadow-sm h-100" style="background-color: #0e2f59; padding: 26px 12px;">
+                <div style="font-size: 40px; font-weight: 700; color: #22c8e2; line-height: 1.1;">52</div>
+                <div style="color: #c6def7; font-size: 15px; margin-top: 6px;">automated tests</div>
+            </div>
         </div>
     </div>
+
+    <!-- ===================================================== 01 DESIGNER -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 01</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 12px 0;">A visual designer built for functional teams</h2>
+        <p style="font-size: 16px; color: #3c4c66; margin: 0 0 22px 0;">
+            Build documents from blocks on an A4 canvas. Place two half-width blocks side by side, reorder them by drag and
+            drop, and configure each block in the properties panel. The Odoo field picker follows relations, and texts accept
+            live placeholders such as <code>Invoice {{name}} for {{partner_id.name}}</code>. Undo / redo, duplicate and
+            keyboard shortcuts are built in.
+        </p>
+        <img src="screenshots/01_designer.png" alt="Report Studio AI designer" class="img-fluid rounded-4 shadow mb-4"/>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <img src="screenshots/02_designer_text_placeholders.png" alt="Dynamic text" class="img-fluid rounded-3 shadow-sm mb-2"/>
+                <p style="color: #3c4c66; margin: 0;"><b style="color: #071a33;">Dynamic text.</b> Combine fixed wording with live field values chosen from a picker.</p>
+            </div>
+            <div class="col-md-6">
+                <img src="screenshots/04_page_style.png" alt="Page and style" class="img-fluid rounded-3 shadow-sm mb-2"/>
+                <p style="color: #3c4c66; margin: 0;"><b style="color: #071a33;">Brand control.</b> Company or clean layout, orientation, brand colours, fonts and file naming.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 02 PREVIEW -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 02</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 12px 0;">Validate on real records, then publish</h2>
+        <p style="font-size: 16px; color: #3c4c66; margin: 0 0 22px 0;">
+            Preview renders the exact document Odoo will print, for any record you select. Print the PDF or download the
+            Excel file from the designer, then publish: the template joins the <b>Print</b> menu of the model, next to
+            Odoo's standard reports, for every user who can read the records.
+        </p>
+        <div class="row g-4">
+            <div class="col-md-6"><img src="screenshots/03_live_preview.png" alt="Live preview" class="img-fluid rounded-3 shadow"/></div>
+            <div class="col-md-6"><img src="screenshots/10_print_menu.png" alt="Print menu" class="img-fluid rounded-3 shadow"/></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 03 BLOCKS -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 03</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">Fifteen building blocks</h2>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Heading &amp; Text</b><br/><span style="color: #3c4c66; font-size: 15px;">Titles and paragraphs with live placeholders, typography and colour.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Field</b><br/><span style="color: #3c4c66; font-size: 15px;">Any field or related field, formatted by Odoo: dates, currency amounts, selections.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Fields Block</b><br/><span style="color: #3c4c66; font-size: 15px;">Label / value lists or information grids: dates, salesperson, references.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Totals</b><br/><span style="color: #3c4c66; font-size: 15px;">Right-aligned amounts with an emphasised grand total.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Lines Table</b><br/><span style="color: #3c4c66; font-size: 15px;">Columns, widths, sums, row numbers, sections, notes, filters and product images.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Address</b><br/><span style="color: #3c4c66; font-size: 15px;">Customer, vendor or delivery address with phone, email and tax ID options.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Image &amp; Logo</b><br/><span style="color: #3c4c66; font-size: 15px;">Uploaded artwork or image fields: company logo, product photo.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Barcode &amp; QR Code</b><br/><span style="color: #3c4c66; font-size: 15px;">Code 128, EAN-13, EAN-8, UPC-A, Code 39 and QR from any field.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Signature</b><br/><span style="color: #3c4c66; font-size: 15px;">Authorised-signatory line or the customer's online signature.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Terms &amp; Rich Text</b><br/><span style="color: #3c4c66; font-size: 15px;">Standard terms and conditions or the document's notes field.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Separator &amp; Spacer</b><br/><span style="color: #3c4c66; font-size: 15px;">Lines and white space for a clean, balanced page.</span></div></div>
+            <div class="col-md-6 col-lg-4"><div class="rounded-3 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; padding: 18px 20px;"><b style="color: #071a33;">Page Break</b><br/><span style="color: #3c4c66; font-size: 15px;">Precise control of page flow for annexures and long documents.</span></div></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 04 CONDITIONAL -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 04</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">Documents that adapt to the data</h2>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="rounded-4 shadow-sm h-100" style="background-color: #071a33; padding: 24px;">
+                <h4 style="color: #22c8e2; font-size: 18px; font-weight: 700; margin: 0 0 8px 0;">Conditional sections</h4>
+                <p style="color: #c6def7; margin: 0;">Show a block only when the document meets a condition: &quot;Quotation&quot; in draft, &quot;Sales Order&quot; once confirmed, or a tax block for domestic customers only.</p></div></div>
+            <div class="col-md-4"><div class="rounded-4 shadow-sm h-100" style="background-color: #0e2f59; padding: 24px;">
+                <h4 style="color: #22c8e2; font-size: 18px; font-weight: 700; margin: 0 0 8px 0;">Filtered line tables</h4>
+                <p style="color: #c6def7; margin: 0;">Print only the relevant lines, such as posted invoices on a statement of account or services only on an annexure.</p></div></div>
+            <div class="col-md-4"><div class="rounded-4 shadow-sm h-100" style="background-color: #071a33; padding: 24px;">
+                <h4 style="color: #22c8e2; font-size: 18px; font-weight: 700; margin: 0 0 8px 0;">Multi-language &amp; company</h4>
+                <p style="color: #c6def7; margin: 0;">Printed in the partner's language, templates scoped per company, headers from each company's Document Layout.</p></div></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 05 AI -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 05</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">AI that drafts the layout for you</h2>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <p style="font-size: 16px; color: #3c4c66;">Describe the document in plain language &ndash; <i>&quot;modern tax invoice with logo, customer address, taxes, totals, terms, QR code and signature&quot;</i> &ndash; and receive a complete, editable layout mapped to your Odoo fields.</p>
+                <p style="font-size: 16px; color: #3c4c66;">Migrating from another ERP? Upload a photo or PDF of the existing invoice and the AI reproduces its structure with Odoo data.</p>
+                <p style="font-size: 16px; color: #3c4c66;">Works with any OpenAI-compatible provider: OpenAI, Azure OpenAI, Groq, OpenRouter or a self-hosted model. Without an API key, the built-in <b>Smart Layout</b> engine still builds a complete layout.</p>
+                <div class="rounded-3" style="background-color: #eef6fb; border: 1px solid #cfe3ef; border-top: 4px solid #0891b2; padding: 16px 20px;">
+                    <p style="font-size: 12px; letter-spacing: .2em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">GOVERNED BY DESIGN</p>
+                    <p style="color: #24344d; margin: 0; font-size: 15px;">Every element produced by a designer or by the AI is validated against your database, field by field. Unknown fields are discarded and no free code ever reaches Odoo's report engine.</p>
+                </div>
+            </div>
+            <div class="col-lg-6"><img src="screenshots/07_ai_wizard.png" alt="Generate with AI" class="img-fluid rounded-3 shadow"/></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 06 GALLERY -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 06</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 12px 0;">A professional gallery to start from</h2>
+        <p style="font-size: 16px; color: #3c4c66; margin: 0 0 22px 0;">
+            31 production-ready layouts: Quotation / Sales Order, Invoice / Credit Note, RFQ / Purchase Order and Delivery
+            Slip in Classic, Modern and Minimal styles; Pro-Forma Invoice; quotation with product images; picking list;
+            delivery note with lots and serial numbers; statement of account; contact profile; seven label formats and six
+            Excel exports. Only layouts whose apps are installed are offered.
+        </p>
+        <img src="screenshots/06_gallery.png" alt="Template gallery" class="img-fluid rounded-4 shadow mb-4"/>
+        <div class="row g-4 text-center">
+            <div class="col-md-4"><img src="screenshots/12_pdf_invoice_modern.png" alt="Invoice" class="img-fluid rounded-3 shadow-sm" style="border: 1px solid #dbe6f3;"/><p style="color: #3c4c66; margin: 10px 0 0 0;">Invoice &middot; Modern</p></div>
+            <div class="col-md-4"><img src="screenshots/13_pdf_purchase_order.png" alt="Purchase order" class="img-fluid rounded-3 shadow-sm" style="border: 1px solid #dbe6f3;"/><p style="color: #3c4c66; margin: 10px 0 0 0;">Purchase Order &middot; Modern</p></div>
+            <div class="col-md-4"><img src="screenshots/15_pdf_customer_statement.png" alt="Statement" class="img-fluid rounded-3 shadow-sm" style="border: 1px solid #dbe6f3;"/><p style="color: #3c4c66; margin: 10px 0 0 0;">Statement of Account</p></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 07 LABELS -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 07</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 12px 0;">Barcode &amp; QR labels for sheets and thermal printers</h2>
+        <p style="font-size: 16px; color: #3c4c66; margin: 0 0 22px 0;">
+            Product, shelf, price-tag, address, business-card and shipping labels. Print on A4 / Letter label sheets
+            (labels per row, spacing, cut lines, copies per record) or on thermal label rolls at the exact label size.
+        </p>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-8"><img src="screenshots/05_label_designer.png" alt="Label designer" class="img-fluid rounded-3 shadow"/></div>
+            <div class="col-lg-4"><img src="screenshots/14_pdf_qr_shelf_labels.png" alt="QR shelf labels" class="img-fluid rounded-3 shadow-sm" style="border: 1px solid #dbe6f3;"/></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 08 EXCEL / VERSIONS / SCHEDULE -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 08</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">Excel, version history and scheduled delivery</h2>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4"><div class="rounded-4 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; border-top: 4px solid #0891b2; padding: 22px;">
+                <h4 style="color: #071a33; font-size: 18px; font-weight: 700; margin: 0 0 8px 0;">Excel exports</h4>
+                <p style="color: #3c4c66; margin: 0;">One worksheet per document with SUM formulas, or one row per selected record with styled headers, filters and totals, from the Action menu.</p></div></div>
+            <div class="col-md-4"><div class="rounded-4 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; border-top: 4px solid #0891b2; padding: 22px;">
+                <h4 style="color: #071a33; font-size: 18px; font-weight: 700; margin: 0 0 8px 0;">Version history</h4>
+                <p style="color: #3c4c66; margin: 0;">Automatic versions on publish and before AI changes, manual checkpoints, one-click restore and JSON export / import between databases.</p></div></div>
+            <div class="col-md-4"><div class="rounded-4 h-100" style="background-color: #f3f8fd; border: 1px solid #dbe6f3; border-top: 4px solid #0891b2; padding: 22px;">
+                <h4 style="color: #071a33; font-size: 18px; font-weight: 700; margin: 0 0 8px 0;">Scheduled emails</h4>
+                <p style="color: #3c4c66; margin: 0;">Send the PDF or Excel of the records matching a filter daily, weekly or monthly to management or your accountant.</p></div></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6"><img src="screenshots/09_schedule.png" alt="Scheduling" class="img-fluid rounded-3 shadow-sm"/></div>
+            <div class="col-md-6"><img src="screenshots/08_templates.png" alt="Templates" class="img-fluid rounded-3 shadow-sm"/></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 09 COMPARISON -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 09</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">Report Studio AI versus custom report development</h2>
+        <div class="rounded-4 shadow-sm" style="border: 1px solid #dbe6f3; padding: 0; overflow: hidden;">
+            <table class="table mb-0" style="font-size: 15px;">
+                <thead>
+                    <tr>
+                        <th style="background-color: #071a33; color: #ffffff; padding: 14px 18px; width: 30%;">&nbsp;</th>
+                        <th style="background-color: #071a33; color: #ffffff; padding: 14px 18px; width: 35%;">Custom QWeb development</th>
+                        <th style="background-color: #0891b2; color: #ffffff; padding: 14px 18px; width: 35%;">Report Studio AI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding: 12px 18px; font-weight: 600;">Who makes changes</td><td style="padding: 12px 18px; color: #3c4c66;">Odoo developer</td><td style="padding: 12px 18px; font-weight: 600; color: #0e2f59; background-color: #eef6fb;">Functional users</td></tr>
+                    <tr><td style="padding: 12px 18px; font-weight: 600;">Turnaround per change</td><td style="padding: 12px 18px; color: #3c4c66;">Development, testing, deployment</td><td style="padding: 12px 18px; font-weight: 600; color: #0e2f59; background-color: #eef6fb;">Minutes, with live preview</td></tr>
+                    <tr><td style="padding: 12px 18px; font-weight: 600;">Starting point</td><td style="padding: 12px 18px; color: #3c4c66;">Blank template</td><td style="padding: 12px 18px; font-weight: 600; color: #0e2f59; background-color: #eef6fb;">31 layouts or an AI draft</td></tr>
+                    <tr><td style="padding: 12px 18px; font-weight: 600;">Excel and labels</td><td style="padding: 12px 18px; color: #3c4c66;">Separate developments</td><td style="padding: 12px 18px; font-weight: 600; color: #0e2f59; background-color: #eef6fb;">Same designer</td></tr>
+                    <tr><td style="padding: 12px 18px; font-weight: 600;">Rollback</td><td style="padding: 12px 18px; color: #3c4c66;">Code revert and redeployment</td><td style="padding: 12px 18px; font-weight: 600; color: #0e2f59; background-color: #eef6fb;">One-click version restore</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===================================================== 10 SECURITY -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 10</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">Security, access rights &amp; configuration</h2>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <ul style="font-size: 16px; color: #3c4c66; padding-left: 20px; margin: 0;">
+                    <li style="margin-bottom: 10px;"><b style="color: #071a33;">Designer</b> rights to create, preview, publish and schedule templates; <b style="color: #071a33;">Administrator</b> rights add deletion and AI settings.</li>
+                    <li style="margin-bottom: 10px;">Published reports can be printed by every employee with read access to the records.</li>
+                    <li style="margin-bottom: 10px;">Field paths, conditions and colours are validated; user text is escaped; users never write Python or QWeb.</li>
+                    <li>Multi-company record rules on templates.</li>
+                </ul>
+            </div>
+            <div class="col-lg-7"><img src="screenshots/11_settings.png" alt="Settings" class="img-fluid rounded-3 shadow"/></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== 11 STEPS -->
+    <div class="mb-5">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 4px 0;">SECTION 11</p>
+        <h2 style="font-size: 30px; font-weight: 700; color: #071a33; margin: 0 0 18px 0;">Live in three steps</h2>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="rounded-4 h-100" style="border: 2px solid #0e2f59; padding: 24px;">
+                <div style="font-size: 32px; font-weight: 700; color: #0891b2; line-height: 1;">01</div>
+                <h4 style="color: #071a33; font-size: 18px; font-weight: 700; margin: 12px 0 6px 0;">Install</h4>
+                <p style="color: #3c4c66; margin: 0;">Administrators get full access. Assign the Designer right to your power users.</p></div></div>
+            <div class="col-md-4"><div class="rounded-4 h-100" style="border: 2px solid #0e2f59; padding: 24px;">
+                <div style="font-size: 32px; font-weight: 700; color: #0891b2; line-height: 1;">02</div>
+                <h4 style="color: #071a33; font-size: 18px; font-weight: 700; margin: 12px 0 6px 0;">Design</h4>
+                <p style="color: #3c4c66; margin: 0;">Start from the gallery or Generate with AI, then refine with live preview.</p></div></div>
+            <div class="col-md-4"><div class="rounded-4 h-100" style="border: 2px solid #0e2f59; padding: 24px;">
+                <div style="font-size: 32px; font-weight: 700; color: #0891b2; line-height: 1;">03</div>
+                <h4 style="color: #071a33; font-size: 18px; font-weight: 700; margin: 12px 0 6px 0;">Publish</h4>
+                <p style="color: #3c4c66; margin: 0;">The report appears in the Print menu, or the Action menu for Excel exports.</p></div></div>
+        </div>
+    </div>
+
+    <!-- ===================================================== TECHNICAL + FAQ -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 12px 0;">TECHNICAL SPECIFICATIONS</p>
+            <div class="rounded-4 shadow-sm" style="border: 1px solid #dbe6f3; overflow: hidden;">
+                <table class="table mb-0" style="font-size: 15px;">
+                    <tbody>
+                        <tr><td style="padding: 12px 16px; font-weight: 600; width: 38%; background-color: #f3f8fd;">Odoo version</td><td style="padding: 12px 16px;">19.0 Community, Enterprise, Odoo.sh, on-premise</td></tr>
+                        <tr><td style="padding: 12px 16px; font-weight: 600; background-color: #f3f8fd;">Dependencies</td><td style="padding: 12px 16px;">base, web, mail &ndash; works with any app and custom models</td></tr>
+                        <tr><td style="padding: 12px 16px; font-weight: 600; background-color: #f3f8fd;">PDF engine</td><td style="padding: 12px 16px;">Odoo standard (wkhtmltopdf 0.12.6, patched Qt)</td></tr>
+                        <tr><td style="padding: 12px 16px; font-weight: 600; background-color: #f3f8fd;">Libraries</td><td style="padding: 12px 16px;">xlsxwriter, reportlab (part of Odoo requirements)</td></tr>
+                        <tr><td style="padding: 12px 16px; font-weight: 600; background-color: #f3f8fd;">AI (optional)</td><td style="padding: 12px 16px;">Any OpenAI-compatible API; offline engine without a key</td></tr>
+                        <tr><td style="padding: 12px 16px; font-weight: 600; background-color: #f3f8fd;">Quality</td><td style="padding: 12px 16px;">52 automated tests incl. a browser test of the designer</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <p style="font-size: 13px; letter-spacing: .22em; color: #0891b2; font-weight: 700; margin: 0 0 12px 0;">FREQUENTLY ASKED QUESTIONS</p>
+            <div class="rounded-4 shadow-sm" style="border: 1px solid #dbe6f3; padding: 20px 22px;">
+                <p style="font-weight: 700; color: #071a33; margin: 0 0 2px 0;">Does it replace Odoo's standard reports?</p>
+                <p style="color: #3c4c66; margin: 0 0 14px 0; font-size: 15px;">No. Templates are added next to the standard reports, which remain untouched.</p>
+                <p style="font-weight: 700; color: #071a33; margin: 0 0 2px 0;">Is an AI subscription required?</p>
+                <p style="color: #3c4c66; margin: 0 0 14px 0; font-size: 15px;">No. The designer, gallery and offline Smart Layout engine work without an API key.</p>
+                <p style="font-weight: 700; color: #071a33; margin: 0 0 2px 0;">Does it work on custom models and fields?</p>
+                <p style="color: #3c4c66; margin: 0 0 14px 0; font-size: 15px;">Yes. Every model and field in your database is available in the field picker.</p>
+                <p style="font-weight: 700; color: #071a33; margin: 0 0 2px 0;">Can templates move from test to production?</p>
+                <p style="color: #3c4c66; margin: 0; font-size: 15px;">Yes, through JSON export / import. Missing fields are reported, never silently broken.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== LET'S TALK -->
+    <div class="rounded-4 shadow text-center" style="background-color: #071a33; background-image: linear-gradient(rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,220,.09) 1px, transparent 1px), linear-gradient(120deg, #05182f 0%, #0e2f59 100%); background-size: 56px 56px, 56px 56px, 100% 100%; padding: 52px 40px; color: #ffffff;">
+        <p style="font-size: 13px; letter-spacing: .22em; color: #67d6e8; font-weight: 600; margin: 0 0 10px 0;">LET'S TALK</p>
+        <h2 style="font-size: 32px; font-weight: 700; color: #ffffff; margin: 0 0 12px 0;">Custom layouts, migrations and Odoo expertise</h2>
+        <p style="font-size: 16px; color: #c6def7; margin: 0 auto 26px auto; max-width: 720px;">
+            Zivo IT Technologies is an official Odoo partner in Hyderabad, India, delivering Odoo implementations,
+            version upgrades and migrations from other ERPs. Every purchase includes 90 days of support.
+        </p>
+        <a href="mailto:info@zivoit.com" class="d-inline-block rounded-pill" style="background-color: #22c8e2; color: #06182f; font-weight: 700; padding: 12px 28px; margin: 6px; text-decoration: none;">info@zivoit.com</a>
+        <a href="https://www.zivoit.com" target="_blank" class="d-inline-block rounded-pill" style="background-color: #123a63; color: #ffffff; font-weight: 600; padding: 12px 28px; margin: 6px; text-decoration: none;">www.zivoit.com</a>
+        <span class="d-inline-block rounded-pill" style="background-color: #123a63; color: #ffffff; font-weight: 600; padding: 12px 28px; margin: 6px;">+91 98665 71616</span>
+    </div>
+
 </section>

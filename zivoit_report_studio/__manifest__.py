@@ -2,7 +2,7 @@
 # Part of Zivo IT Technologies. See LICENSE file for full copyright and licensing details.
 {
     'name': 'ZivoIT Report Studio AI - No-Code PDF, Excel & Label Report Designer',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Productivity',
     'summary': 'No-code report designer for Odoo 19: design PDF documents, Excel exports and '
                'barcode / QR labels for any model with drag and drop, live preview and AI layout '
