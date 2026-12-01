@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_zivo_ds_exception" model="ir.sequence">
+        <field name="name">Dropship Exception</field>
+        <field name="code">zivo.ds.exception</field>
+        <field name="prefix">DSX/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_zivo_ds_rma" model="ir.sequence">
+        <field name="name">Dropship RMA</field>
+        <field name="code">zivo.ds.rma</field>
+        <field name="prefix">DRMA/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

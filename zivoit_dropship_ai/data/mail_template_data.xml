@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_zivo_ds_shipment" model="mail.template">
+        <field name="name">DropShip: Your order has shipped</field>
+        <field name="model_id" ref="model_zivo_ds_shipment"/>
+        <field name="subject">Your order {{ object.sale_order_id.name or '' }} is on its way</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.customer_id.id }}</field>
+        <field name="description">Sent to the customer when a supplier adds a valid tracking number</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Hello <t t-out="object.customer_id.name or ''">Customer</t>,</p>
+    <p>Good news: a package from your order <strong t-out="object.sale_order_id.name or ''">S00001</strong> has shipped.</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Carrier</td><td style="padding: 4px 0;"><strong t-out="dict(object._fields['carrier_name'].selection).get(object.carrier_name) or ''">Delhivery</strong></td></tr>
+        <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Tracking number</td><td style="padding: 4px 0;"><strong t-out="object.tracking_ref or ''">1234567890</strong></td></tr>
+        <tr t-if="object.eta"><td style="padding: 4px 12px 4px 0; color: #6b7280;">Expected delivery</td><td style="padding: 4px 0;"><strong t-out="object.eta or ''"/></td></tr>
+    </table>
+    <p t-if="object.tracking_url">
+        <a t-att-href="object.tracking_url" style="background-color: #0b1a3e; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; display: inline-block;">Track your package</a>
+    </p>
+    <p>If your order ships in more than one package, you will get a separate email for each one.</p>
+    <p>Thank you,<br/><t t-out="object.company_id.name or ''">Company</t></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_zivo_ds_supplier_reminder" model="mail.template">
+        <field name="name">DropShip: Supplier SLA reminder</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="subject">Action needed: {{ object.name }} dispatch due {{ object.zivo_ds_dispatch_deadline or '' }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="description">Reminder to a supplier about acknowledgement and dispatch deadlines</field>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Supplier</t>,</p>
+    <p>Dropship order <strong t-out="object.name or ''">P00001</strong> needs your attention.</p>
+    <ul>
+        <li>Acknowledge by: <strong t-out="object.zivo_ds_ack_deadline or ''"/></li>
+        <li>Dispatch by: <strong t-out="object.zivo_ds_dispatch_deadline or ''"/></li>
+    </ul>
+    <p>Please confirm the order and upload the tracking number in the supplier portal under <strong>My Account &gt; Dropship Orders</strong>, or through the API.</p>
+    <p>Regards,<br/><t t-out="object.company_id.name or ''">Company</t></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

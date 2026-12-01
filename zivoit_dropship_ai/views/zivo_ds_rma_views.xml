@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zivo_ds_rma_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.rma.list</field>
+        <field name="model">zivo.ds.rma</field>
+        <field name="arch" type="xml">
+            <list string="Dropship Returns">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="customer_id" optional="show"/>
+                <field name="supplier_id"/>
+                <field name="reason_code"/>
+                <field name="fault" optional="show"/>
+                <field name="mode" optional="show"/>
+                <field name="within_policy" optional="show"/>
+                <field name="refund_amount" sum="Total"/>
+                <field name="supplier_credit_amount" sum="Total"/>
+                <field name="net_loss" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state in ('refunded', 'closed')" decoration-info="state in ('draft', 'approved')" decoration-warning="state == 'supplier_claimed'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_rma_view_form" model="ir.ui.view">
+        <field name="name">zivo.ds.rma.form</field>
+        <field name="model">zivo.ds.rma</field>
+        <field name="arch" type="xml">
+            <form string="Dropship Return">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_claim_supplier" type="object" string="Claim from Supplier" class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_refund_customer" type="object" string="Refund Customer" class="btn-primary" invisible="state not in ('approved', 'supplier_claimed') or credit_note_id"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'refunded'"/>
+                    <button name="action_ai_classify" type="object" string="AI: Classify Reason" invisible="not reason_text or state != 'draft'"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state not in ('draft', 'approved')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,supplier_claimed,refunded,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_credit_note" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not credit_note_id" string="Customer Credit"/>
+                        <button name="action_open_credit_note" type="object" class="oe_stat_button" icon="fa-reply" invisible="not vendor_refund_id" string="Supplier Credit" context="{'vendor': True}"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="What is returned">
+                            <field name="sale_order_id"/>
+                            <field name="sale_line_id"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="customer_id"/>
+                        </group>
+                        <group string="Supplier and policy">
+                            <field name="supplier_id"/>
+                            <field name="purchase_order_id"/>
+                            <field name="mode"/>
+                            <field name="delivered_date"/>
+                            <field name="within_policy"/>
+                            <field name="policy_note"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Reason">
+                            <field name="reason_text" placeholder="Paste the customer's comment; AI classifies it"/>
+                            <field name="reason_code"/>
+                            <field name="fault"/>
+                        </group>
+                        <group string="Money">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="refund_amount"/>
+                            <field name="supplier_credit_amount"/>
+                            <field name="net_loss"/>
+                            <field name="credit_note_id"/>
+                            <field name="vendor_refund_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zivo_ds_rma_view_search" model="ir.ui.view">
+        <field name="name">zivo.ds.rma.search</field>
+        <field name="model">zivo.ds.rma</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="supplier_id"/>
+                <field name="product_id"/>
+                <filter name="open" string="Open" domain="[('state', 'not in', ('closed', 'rejected'))]"/>
+                <filter name="supplier_fault" string="Supplier at Fault" domain="[('fault', '=', 'supplier')]"/>
+                <separator/>
+                <filter name="g_reason" string="Reason" context="{'group_by': 'reason_code'}"/>
+                <filter name="g_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_rma" model="ir.actions.act_window">
+        <field name="name">Dropship Returns</field>
+        <field name="res_model">zivo.ds.rma</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No dropship returns</p>
+            <p>One return record links the customer refund, the supplier claim and both credit notes.</p>
+        </field>
+    </record>
+</odoo>

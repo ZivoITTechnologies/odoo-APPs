@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="zivoit_dropship_ai.Dashboard">
+        <div class="o_zivo_ds_dashboard o_action h-100 overflow-auto">
+            <div class="o_zivo_hero">
+                <div>
+                    <div class="o_zivo_eyebrow">ODOO 19  |  ZIVOIT DROPSHIP CONTROL TOWER AI</div>
+                    <h1>Control Tower</h1>
+                    <p>Last 30 days. Healthy orders flow on their own; only exceptions need you.</p>
+                </div>
+                <div class="o_zivo_hero_actions">
+                    <button class="btn o_zivo_btn_cyan" t-on-click="openCopilot"><i class="fa fa-magic me-1"/> Ask the Copilot</button>
+                    <button class="btn btn-outline-light" t-on-click="load"><i class="fa fa-refresh me-1"/> Refresh</button>
+                </div>
+            </div>
+            <t t-if="state.data">
+                <t t-set="k" t-value="state.data.kpis"/>
+                <div class="o_zivo_tiles">
+                    <div class="o_zivo_tile" t-on-click="() => this.open('zivo.ds.routing.decision', [], 'Sourcing Decisions')">
+                        <span class="o_zivo_label">Lines routed</span>
+                        <span class="o_zivo_value" t-esc="k.routed"/>
+                        <span class="o_zivo_sub"><t t-esc="k.dropship_share"/>% dropship · <t t-esc="k.own_share"/>% own stock</span>
+                    </div>
+                    <div class="o_zivo_tile">
+                        <span class="o_zivo_label">Landed margin</span>
+                        <span class="o_zivo_value"><t t-esc="k.landed_margin"/>%</span>
+                        <span class="o_zivo_sub">after freight and fees</span>
+                    </div>
+                    <div class="o_zivo_tile o_zivo_tile_alert" t-on-click="() => this.open('zivo.ds.exception', [['state', 'in', ['new', 'in_progress']]], 'Open Exceptions')">
+                        <span class="o_zivo_label">Open exceptions</span>
+                        <span class="o_zivo_value" t-esc="k.open_exceptions"/>
+                        <span class="o_zivo_sub"><t t-esc="k.high_exceptions"/> high severity</span>
+                    </div>
+                    <div class="o_zivo_tile" t-on-click="() => this.open('purchase.order', [['zivo_ds_is_dropship', '=', true], ['state', '=', 'purchase'], ['zivo_ds_dispatch_date', '=', false]], 'Dropship POs to ship')">
+                        <span class="o_zivo_label">POs to ship</span>
+                        <span class="o_zivo_value" t-esc="k.active_pos"/>
+                        <span class="o_zivo_sub"><t t-esc="k.at_risk"/> at risk or breached</span>
+                    </div>
+                    <div class="o_zivo_tile" t-on-click="() => this.open('zivo.ds.shipment', [['state', 'in', ['in_transit', 'out_for_delivery']]], 'In Transit')">
+                        <span class="o_zivo_label">In transit</span>
+                        <span class="o_zivo_value" t-esc="k.in_transit"/>
+                        <span class="o_zivo_sub"><t t-esc="k.delivered"/> delivered</span>
+                    </div>
+                    <div class="o_zivo_tile" t-on-click="() => this.open('zivo.ds.rma', [['state', 'not in', ['closed', 'rejected']]], 'Open Returns')">
+                        <span class="o_zivo_label">Open returns</span>
+                        <span class="o_zivo_value" t-esc="k.open_rmas"/>
+                        <span class="o_zivo_sub">net cost <t t-esc="state.data.currency_symbol"/> <t t-esc="k.rma_net_loss"/></span>
+                    </div>
+                </div>
+                <div class="o_zivo_grid">
+                    <div class="o_zivo_card">
+                        <h3>Exceptions by type</h3>
+                        <div t-if="!state.data.exceptions_by_type.length" class="o_zivo_empty">No open exceptions.</div>
+                        <t t-set="maxc" t-value="Math.max(1, ...state.data.exceptions_by_type.map((e) => e.count))"/>
+                        <div t-foreach="state.data.exceptions_by_type" t-as="e" t-key="e.type" class="o_zivo_bar_row" t-on-click="() => this.openException(e.type, e.label)">
+                            <span class="o_zivo_bar_label" t-esc="e.label"/>
+                            <span class="o_zivo_bar_track"><span class="o_zivo_bar_fill" t-attf-style="width: {{ Math.round(100 * e.count / maxc) }}%"/></span>
+                            <span class="o_zivo_bar_count" t-esc="e.count"/>
+                        </div>
+                    </div>
+                    <div class="o_zivo_card">
+                        <h3>At-risk purchase orders</h3>
+                        <div t-if="!state.data.at_risk_pos.length" class="o_zivo_empty">Nothing at risk.</div>
+                        <table t-else="" class="table table-sm o_zivo_table">
+                            <thead><tr><th>PO</th><th>Supplier</th><th>Dispatch by</th><th class="text-end">AI risk</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="state.data.at_risk_pos" t-as="p" t-key="p.id" t-on-click="() => this.openRecord('purchase.order', p.id)">
+                                    <td t-esc="p.name"/>
+                                    <td t-esc="p.supplier"/>
+                                    <td t-esc="p.deadline"/>
+                                    <td class="text-end"><span t-attf-class="o_zivo_pill {{ p.status == 'breached' ? 'o_zivo_bad' : 'o_zivo_warn' }}"><t t-esc="p.risk"/></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="o_zivo_card">
+                        <h3>Supplier scores</h3>
+                        <div t-if="!state.data.suppliers.length" class="o_zivo_empty">No dropship suppliers yet.</div>
+                        <div t-foreach="state.data.suppliers" t-as="s" t-key="s.id" class="o_zivo_supplier" t-on-click="() => this.openRecord('res.partner', s.id)">
+                            <span class="o_zivo_supplier_name" t-esc="s.name"/>
+                            <span class="o_zivo_supplier_exc" t-if="s.open_exceptions"><t t-esc="s.open_exceptions"/> open</span>
+                            <span t-attf-class="o_zivo_pill {{ scoreClass(s.score) }}" t-esc="s.score"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

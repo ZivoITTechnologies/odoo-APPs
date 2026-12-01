@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="demo_supplier_a" model="res.partner">
+        <field name="name">Deccan Electronics Wholesale</field>
+        <field name="is_company" eval="True"/>
+        <field name="zivo_ds_is_supplier" eval="True"/>
+        <field name="city">Hyderabad</field>
+        <field name="email">orders@deccan-electronics.example.com</field>
+        <field name="zivo_ds_score">91</field>
+        <field name="zivo_ds_transit_days">3</field>
+        <field name="zivo_ds_freight_per_order">60</field>
+        <field name="zivo_ds_return_mode">supplier_return</field>
+        <field name="zivo_ds_return_window_days">10</field>
+    </record>
+    <record id="demo_supplier_b" model="res.partner">
+        <field name="name">Konkan Home Supplies</field>
+        <field name="is_company" eval="True"/>
+        <field name="zivo_ds_is_supplier" eval="True"/>
+        <field name="city">Pune</field>
+        <field name="email">dispatch@konkan-home.example.com</field>
+        <field name="zivo_ds_score">74</field>
+        <field name="zivo_ds_transit_days">4</field>
+        <field name="zivo_ds_freight_per_unit">25</field>
+        <field name="zivo_ds_return_mode">returnless</field>
+        <field name="zivo_ds_restocking_fee_pct">5</field>
+    </record>
+    <record id="demo_supplier_c" model="res.partner">
+        <field name="name">Ganga Retail Distributors</field>
+        <field name="is_company" eval="True"/>
+        <field name="zivo_ds_is_supplier" eval="True"/>
+        <field name="city">Kanpur</field>
+        <field name="email">support@ganga-retail.example.com</field>
+        <field name="zivo_ds_score">58</field>
+        <field name="zivo_ds_transit_days">6</field>
+        <field name="zivo_ds_ack_sla_hours">12</field>
+        <field name="zivo_ds_dispatch_sla_hours">36</field>
+    </record>
+
+    <record id="demo_product_earbuds" model="product.product">
+        <field name="name">Wireless Earbuds Pro</field>
+        <field name="default_code">DS-EARBUDS</field>
+        <field name="type">consu</field>
+        <field name="list_price">2499</field>
+        <field name="standard_price">1350</field>
+        <field name="route_ids" eval="[(4, ref('stock_dropshipping.route_drop_shipping'))]"/>
+    </record>
+    <record id="demo_product_kettle" model="product.product">
+        <field name="name">Electric Kettle 1.5L</field>
+        <field name="default_code">DS-KETTLE</field>
+        <field name="type">consu</field>
+        <field name="list_price">1599</field>
+        <field name="standard_price">900</field>
+        <field name="route_ids" eval="[(4, ref('stock_dropshipping.route_drop_shipping'))]"/>
+    </record>
+
+    <record id="demo_seller_earbuds_a" model="product.supplierinfo">
+        <field name="partner_id" ref="demo_supplier_a"/>
+        <field name="product_tmpl_id" ref="demo_product_earbuds_product_template"/>
+        <field name="price">1380</field>
+        <field name="delay">1</field>
+    </record>
+    <record id="demo_seller_earbuds_c" model="product.supplierinfo">
+        <field name="partner_id" ref="demo_supplier_c"/>
+        <field name="product_tmpl_id" ref="demo_product_earbuds_product_template"/>
+        <field name="price">1290</field>
+        <field name="delay">2</field>
+    </record>
+    <record id="demo_seller_kettle_b" model="product.supplierinfo">
+        <field name="partner_id" ref="demo_supplier_b"/>
+        <field name="product_tmpl_id" ref="demo_product_kettle_product_template"/>
+        <field name="price">870</field>
+        <field name="delay">1</field>
+    </record>
+
+    <record id="demo_feed_earbuds_a" model="zivo.ds.feed.line">
+        <field name="partner_id" ref="demo_supplier_a"/>
+        <field name="product_id" ref="demo_product_earbuds"/>
+        <field name="qty_available">120</field>
+        <field name="cost">1380</field>
+        <field name="lead_days">1</field>
+    </record>
+    <record id="demo_feed_earbuds_c" model="zivo.ds.feed.line">
+        <field name="partner_id" ref="demo_supplier_c"/>
+        <field name="product_id" ref="demo_product_earbuds"/>
+        <field name="qty_available">8</field>
+        <field name="cost">1290</field>
+        <field name="lead_days">2</field>
+    </record>
+
+    <record id="demo_rule_fast" model="zivo.ds.routing.rule">
+        <field name="name">High-value orders: fastest supplier</field>
+        <field name="sequence">5</field>
+        <field name="min_amount">20000</field>
+        <field name="strategy">fastest</field>
+    </record>
+</odoo>

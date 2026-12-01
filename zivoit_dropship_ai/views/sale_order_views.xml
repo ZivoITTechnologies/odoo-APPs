@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_zivo_ds" model="ir.ui.view">
+        <field name="name">sale.order.form.zivo.ds</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm'][1]" position="before">
+                <button name="action_zivo_ds_check_sourcing" type="object" string="Check Sourcing" icon="fa-random"
+                        invisible="state not in ('draft', 'sent')" groups="sales_team.group_sale_salesman"/>
+                <button name="action_zivo_ds_approve_margin" type="object" string="Approve Low Margin" icon="fa-check-circle"
+                        invisible="state not in ('draft', 'sent') or zivo_ds_margin_approved"
+                        groups="zivoit_dropship_ai.group_zivo_ds_manager"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_zivo_ds_view_exceptions" type="object" class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="not zivo_ds_exception_count">
+                    <field name="zivo_ds_exception_count" widget="statinfo" string="DS Exceptions"/>
+                </button>
+                <button name="action_zivo_ds_view_shipments" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="not zivo_ds_shipment_count">
+                    <field name="zivo_ds_shipment_count" widget="statinfo" string="Packages"/>
+                </button>
+                <button name="action_zivo_ds_view_rma" type="object" class="oe_stat_button" icon="fa-undo"
+                        invisible="state != 'sale'">
+                    <field name="zivo_ds_rma_count" widget="statinfo" string="DS Returns"/>
+                </button>
+            </div>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="zivo_ds_source" optional="show" widget="badge" string="Source"
+                       decoration-success="zivo_ds_source == 'dropship'" decoration-info="zivo_ds_source == 'own_stock'"
+                       decoration-danger="zivo_ds_source in ('none', 'insufficient')"/>
+                <field name="zivo_ds_supplier_id" optional="show" string="DS Supplier"/>
+                <field name="zivo_ds_margin_pct" optional="show" string="Landed Margin %"
+                       decoration-danger="zivo_ds_source and zivo_ds_margin_pct &lt; 10"/>
+                <field name="zivo_ds_manual" optional="hide"/>
+            </xpath>
+            <xpath expr="//page[@name='other_information']" position="before">
+                <page string="Smart Sourcing" name="zivo_ds_sourcing" invisible="not zivo_ds_decision_ids">
+                    <group>
+                        <group>
+                            <field name="zivo_ds_landed_margin_pct"/>
+                            <field name="zivo_ds_has_dropship" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="zivo_ds_margin_approved" readonly="1"/>
+                            <field name="zivo_ds_margin_approved_by" invisible="not zivo_ds_margin_approved"/>
+                        </group>
+                    </group>
+                    <field name="zivo_ds_decision_ids" readonly="1">
+                        <list decoration-danger="not margin_ok">
+                            <field name="product_id" width="220px"/>
+                            <field name="source" widget="badge" decoration-success="source == 'dropship'" decoration-info="source == 'own_stock'" decoration-danger="source in ('none', 'insufficient')"/>
+                            <field name="partner_id" string="Supplier"/>
+                            <field name="landed_cost"/>
+                            <field name="margin_pct" string="Margin %"/>
+                            <field name="margin_ok" column_invisible="1"/>
+                            <field name="reason"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_sale_orders" model="ir.actions.act_window">
+        <field name="name">Dropship Sales Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('zivo_ds_has_dropship', '=', True)]</field>
+    </record>
+</odoo>

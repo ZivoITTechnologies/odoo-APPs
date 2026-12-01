@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_zivo_ds" name="Dropship Orders" inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_vendor_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_vendor_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/zivoit_dropship_ai/static/description/icon.png'"/>
+                <t t-set="title">Dropship Orders</t>
+                <t t-set="text">Acknowledge orders and upload tracking numbers</t>
+                <t t-set="url" t-value="'/my/dropship'"/>
+                <t t-set="placeholder_count" t-value="'zivo_ds_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs_zivo_ds" name="Dropship breadcrumbs" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'zivo_dropship'" t-attf-class="breadcrumb-item #{'active ' if not ds_order else ''}">
+                <a t-if="ds_order" href="/my/dropship">Dropship Orders</a>
+                <t t-else="">Dropship Orders</t>
+            </li>
+            <li t-if="page_name == 'zivo_dropship' and ds_order" class="breadcrumb-item active"><t t-out="ds_order.name"/></li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_dropship" name="My Dropship Orders">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Dropship Orders</t>
+            </t>
+            <div t-if="not orders" class="alert alert-info">There are no dropship orders in this view.</div>
+            <t t-if="orders" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Order</th>
+                        <th>Ship To</th>
+                        <th>Acknowledgement</th>
+                        <th>Dispatch By</th>
+                        <th class="text-end">Packages</th>
+                        <th class="text-end">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="orders" t-as="o">
+                        <td><a t-attf-href="/my/dropship/#{o.id}"><t t-out="o.name"/></a></td>
+                        <td><t t-out="o.dest_address_id.city or ''"/> <t t-out="o.dest_address_id.state_id.name or ''"/></td>
+                        <td>
+                            <span t-if="o.zivo_ds_ack_state == 'pending'" class="badge rounded-pill text-bg-warning">Awaiting your confirmation</span>
+                            <span t-elif="o.zivo_ds_ack_state == 'acknowledged'" class="badge rounded-pill text-bg-success">Acknowledged</span>
+                            <span t-elif="o.zivo_ds_ack_state == 'rejected'" class="badge rounded-pill text-bg-danger">Rejected</span>
+                        </td>
+                        <td><span t-field="o.zivo_ds_dispatch_deadline"/></td>
+                        <td class="text-end"><t t-out="len(o.zivo_ds_shipment_ids)"/></td>
+                        <td class="text-end"><span t-field="o.amount_total"/></td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_dropship_order" name="Dropship Order">
+        <t t-call="portal.portal_layout">
+            <div class="o_zivo_ds_portal row mt-3">
+                <div class="col-12">
+                    <div t-if="message == 'acknowledged'" class="alert alert-success">Thank you. The order is acknowledged.</div>
+                    <div t-if="message == 'rejected'" class="alert alert-warning">The order is rejected. Our team has been alerted.</div>
+                    <div t-if="message == 'tracking'" class="alert alert-success">Thank you. Tracking details were saved.</div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="mb-0">Dropship Order <t t-out="ds_order.name"/></h3>
+                        <span t-if="ds_order.zivo_ds_dispatch_deadline" class="badge rounded-pill text-bg-primary fs-6">Dispatch by <span t-field="ds_order.zivo_ds_dispatch_deadline"/></span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card mb-3">
+                        <div class="card-header fw-bold">Ship directly to</div>
+                        <div class="card-body">
+                            <div t-field="ds_order.dest_address_id" t-options="{'widget': 'contact', 'fields': ['name', 'address', 'phone'], 'no_marker': True}"/>
+                            <p class="text-muted small mt-2 mb-0">Please use the white-label packing slip. Do not include your prices or invoice in the box.</p>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header fw-bold">Items</div>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Product</th><th class="text-end">Qty</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="ds_order.order_line.filtered(lambda l: not l.display_type)" t-as="line">
+                                    <td><t t-out="line.product_id.display_name"/></td>
+                                    <td class="text-end"><t t-out="line.product_qty"/> <t t-out="line.product_uom_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card mb-3" t-if="ds_order.zivo_ds_ack_state == 'pending'">
+                        <div class="card-header fw-bold">1. Confirm the order</div>
+                        <div class="card-body">
+                            <form t-attf-action="/my/dropship/#{ds_order.id}/ack" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input t-if="access_token" type="hidden" name="access_token" t-att-value="access_token"/>
+                                <button type="submit" name="decision" value="accept" class="btn btn-primary me-2">Accept order</button>
+                                <input type="text" name="reason" class="form-control d-inline-block w-auto me-2" placeholder="Reason if rejecting"/>
+                                <button type="submit" name="decision" value="reject" class="btn btn-outline-danger">Reject</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card mb-3" t-if="ds_order.zivo_ds_ack_state != 'rejected'">
+                        <div class="card-header fw-bold">2. Add tracking and invoice</div>
+                        <div class="card-body">
+                            <form t-attf-action="/my/dropship/#{ds_order.id}/tracking" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input t-if="access_token" type="hidden" name="access_token" t-att-value="access_token"/>
+                                <div class="mb-2">
+                                    <label class="form-label">Carrier</label>
+                                    <select name="carrier" class="form-select">
+                                        <option t-foreach="carriers" t-as="c" t-att-value="c[0]"><t t-out="c[1]"/></option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Tracking number(s)</label>
+                                    <input type="text" name="tracking_ref" class="form-control" placeholder="One or more, separated by commas"/>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label">Expected delivery</label>
+                                    <input type="date" name="eta" class="form-control"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Invoice (PDF, optional)</label>
+                                    <input type="file" name="invoice" class="form-control" accept=".pdf,.png,.jpg,.jpeg"/>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save tracking</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card mb-3" t-if="ds_order.zivo_ds_shipment_ids">
+                        <div class="card-header fw-bold">Packages</div>
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Carrier</th><th>Tracking</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="ds_order.zivo_ds_shipment_ids" t-as="s">
+                                    <td><span t-field="s.carrier_name"/></td>
+                                    <td><t t-out="s.tracking_ref"/>
+                                        <span t-if="not s.is_valid" class="badge text-bg-danger ms-1">check number</span></td>
+                                    <td><span t-field="s.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

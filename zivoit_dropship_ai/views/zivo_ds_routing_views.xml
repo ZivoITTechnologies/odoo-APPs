@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zivo_ds_routing_rule_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.routing.rule.list</field>
+        <field name="model">zivo.ds.routing.rule</field>
+        <field name="arch" type="xml">
+            <list string="Sourcing Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="strategy"/>
+                <field name="own_stock_first"/>
+                <field name="require_feed_stock"/>
+                <field name="team_ids" widget="many2many_tags"/>
+                <field name="categ_ids" widget="many2many_tags"/>
+                <field name="state_ids" widget="many2many_tags" optional="hide"/>
+                <field name="decision_count" string="Decisions"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_routing_rule_view_form" model="ir.ui.view">
+        <field name="name">zivo.ds.routing.rule.form</field>
+        <field name="model">zivo.ds.routing.rule</field>
+        <field name="arch" type="xml">
+            <form string="Sourcing Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Electronics to South India"/></h1>
+                    </div>
+                    <group>
+                        <group string="When this rule applies">
+                            <field name="team_ids" widget="many2many_tags"/>
+                            <field name="categ_ids" widget="many2many_tags"/>
+                            <field name="state_ids" widget="many2many_tags"/>
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="How to choose">
+                            <field name="own_stock_first"/>
+                            <field name="require_feed_stock"/>
+                            <field name="strategy" widget="radio"/>
+                        </group>
+                    </group>
+                    <group string="Balanced strategy weights" invisible="strategy != 'balanced'">
+                        <group>
+                            <field name="w_cost"/>
+                            <field name="w_speed"/>
+                        </group>
+                        <group>
+                            <field name="w_score"/>
+                            <field name="w_region"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_routing_rule" model="ir.actions.act_window">
+        <field name="name">Sourcing Rules</field>
+        <field name="res_model">zivo.ds.routing.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first sourcing rule</p>
+            <p>Rules are checked from top to bottom. The first rule that matches the channel, category, region and order value decides how the supplier is chosen.</p>
+        </field>
+    </record>
+
+    <record id="zivo_ds_routing_decision_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.routing.decision.list</field>
+        <field name="model">zivo.ds.routing.decision</field>
+        <field name="arch" type="xml">
+            <list string="Sourcing Decisions" create="false" decoration-danger="not margin_ok" decoration-muted="source in ('none', 'insufficient')">
+                <field name="create_date" string="Date"/>
+                <field name="order_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="source" widget="badge" decoration-success="source == 'dropship'" decoration-info="source == 'own_stock'" decoration-danger="source in ('none', 'insufficient')"/>
+                <field name="partner_id"/>
+                <field name="strategy" optional="show"/>
+                <field name="landed_cost" sum="Total"/>
+                <field name="revenue" sum="Total" optional="show"/>
+                <field name="margin_pct" string="Margin %"/>
+                <field name="margin_ok"/>
+                <field name="rule_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_routing_decision_view_form" model="ir.ui.view">
+        <field name="name">zivo.ds.routing.decision.form</field>
+        <field name="model">zivo.ds.routing.decision</field>
+        <field name="arch" type="xml">
+            <form string="Sourcing Decision" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="product_id"/></h1>
+                        <h3><field name="order_id"/></h3>
+                    </div>
+                    <group>
+                        <group string="Decision">
+                            <field name="source"/>
+                            <field name="partner_id"/>
+                            <field name="rule_id"/>
+                            <field name="strategy"/>
+                            <field name="quantity"/>
+                        </group>
+                        <group string="Economics">
+                            <field name="revenue"/>
+                            <field name="landed_cost"/>
+                            <field name="margin_pct"/>
+                            <field name="margin_ok"/>
+                        </group>
+                    </group>
+                    <group string="Why">
+                        <field name="reason" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Suppliers compared">
+                        <field name="candidates_html" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="zivo_ds_routing_decision_view_search" model="ir.ui.view">
+        <field name="name">zivo.ds.routing.decision.search</field>
+        <field name="model">zivo.ds.routing.decision</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <filter name="dropship" string="Dropship" domain="[('source', '=', 'dropship')]"/>
+                <filter name="own" string="Own Stock" domain="[('source', '=', 'own_stock')]"/>
+                <filter name="low_margin" string="Below Margin" domain="[('margin_ok', '=', False)]"/>
+                <separator/>
+                <filter name="g_supplier" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                <filter name="g_source" string="Source" context="{'group_by': 'source'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="zivo_ds_routing_decision_view_graph" model="ir.ui.view">
+        <field name="name">zivo.ds.routing.decision.graph</field>
+        <field name="model">zivo.ds.routing.decision</field>
+        <field name="arch" type="xml">
+            <graph string="Sourcing" type="bar">
+                <field name="partner_id"/>
+                <field name="landed_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_routing_decision" model="ir.actions.act_window">
+        <field name="name">Sourcing Decisions</field>
+        <field name="res_model">zivo.ds.routing.decision</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <record id="zivo_ds_margin_policy_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.margin.policy.list</field>
+        <field name="model">zivo.ds.margin.policy</field>
+        <field name="arch" type="xml">
+            <list string="Margin Policies" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="categ_ids" widget="many2many_tags"/>
+                <field name="team_ids" widget="many2many_tags"/>
+                <field name="min_margin_pct"/>
+                <field name="channel_fee_pct"/>
+                <field name="payment_fee_pct"/>
+                <field name="action"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_margin_policy" model="ir.actions.act_window">
+        <field name="name">Margin Policies</field>
+        <field name="res_model">zivo.ds.margin.policy</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

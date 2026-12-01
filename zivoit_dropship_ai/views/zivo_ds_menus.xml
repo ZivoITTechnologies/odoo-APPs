@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_zivo_ds_dashboard" model="ir.actions.client">
+        <field name="name">Control Tower</field>
+        <field name="tag">zivo_ds_dashboard</field>
+    </record>
+
+    <menuitem id="menu_zivo_ds_root" name="DropShip AI" sequence="35"
+              web_icon="zivoit_dropship_ai,static/description/icon.png"
+              groups="zivoit_dropship_ai.group_zivo_ds_user"/>
+
+    <menuitem id="menu_zivo_ds_dashboard" name="Control Tower" parent="menu_zivo_ds_root" action="action_zivo_ds_dashboard" sequence="1"/>
+    <menuitem id="menu_zivo_ds_exceptions" name="Exceptions" parent="menu_zivo_ds_root" action="action_zivo_ds_exception" sequence="5"/>
+
+    <menuitem id="menu_zivo_ds_operations" name="Operations" parent="menu_zivo_ds_root" sequence="10"/>
+    <menuitem id="menu_zivo_ds_sale_orders" name="Dropship Sales Orders" parent="menu_zivo_ds_operations" action="action_zivo_ds_sale_orders" sequence="1"/>
+    <menuitem id="menu_zivo_ds_purchase_orders" name="Dropship Purchase Orders" parent="menu_zivo_ds_operations" action="action_zivo_ds_purchase_orders" sequence="2"/>
+    <menuitem id="menu_zivo_ds_shipments" name="Shipments" parent="menu_zivo_ds_operations" action="action_zivo_ds_shipment" sequence="3"/>
+    <menuitem id="menu_zivo_ds_rma" name="Returns (RMA)" parent="menu_zivo_ds_operations" action="action_zivo_ds_rma" sequence="4"/>
+    <menuitem id="menu_zivo_ds_decisions" name="Sourcing Decisions" parent="menu_zivo_ds_operations" action="action_zivo_ds_routing_decision" sequence="5"/>
+
+    <menuitem id="menu_zivo_ds_suppliers_root" name="Suppliers" parent="menu_zivo_ds_root" sequence="20"/>
+    <menuitem id="menu_zivo_ds_suppliers" name="Dropship Suppliers" parent="menu_zivo_ds_suppliers_root" action="action_zivo_ds_suppliers" sequence="1"/>
+    <menuitem id="menu_zivo_ds_feed" name="Supplier Stock Feed" parent="menu_zivo_ds_suppliers_root" action="action_zivo_ds_feed_line" sequence="2"/>
+    <menuitem id="menu_zivo_ds_feed_import" name="Import Supplier Feed" parent="menu_zivo_ds_suppliers_root" action="action_zivo_ds_feed_import" sequence="3"/>
+    <menuitem id="menu_zivo_ds_scorecards" name="Scorecards" parent="menu_zivo_ds_suppliers_root" action="action_zivo_ds_scorecard" sequence="4"/>
+
+    <menuitem id="menu_zivo_ds_ai" name="AI Assistants" parent="menu_zivo_ds_root" sequence="30"/>
+    <menuitem id="menu_zivo_ds_copilot" name="Control Tower Copilot" parent="menu_zivo_ds_ai" action="action_zivo_ds_copilot" sequence="1"/>
+    <menuitem id="menu_zivo_ds_email_reader" name="Read Supplier Email" parent="menu_zivo_ds_ai" action="action_zivo_ds_email_reader" sequence="2"/>
+
+    <menuitem id="menu_zivo_ds_config" name="Configuration" parent="menu_zivo_ds_root" sequence="90" groups="zivoit_dropship_ai.group_zivo_ds_manager"/>
+    <menuitem id="menu_zivo_ds_settings" name="Settings" parent="menu_zivo_ds_config" action="action_zivo_ds_config" sequence="1"/>
+    <menuitem id="menu_zivo_ds_rules" name="Sourcing Rules" parent="menu_zivo_ds_config" action="action_zivo_ds_routing_rule" sequence="2"/>
+    <menuitem id="menu_zivo_ds_margin" name="Margin Policies" parent="menu_zivo_ds_config" action="action_zivo_ds_margin_policy" sequence="3"/>
+</odoo>

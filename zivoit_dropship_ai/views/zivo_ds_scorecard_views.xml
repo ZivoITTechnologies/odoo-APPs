@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zivo_ds_scorecard_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.scorecard.list</field>
+        <field name="model">zivo.ds.scorecard</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Scorecards" create="false">
+                <field name="partner_id"/>
+                <field name="period_start"/>
+                <field name="po_count"/>
+                <field name="ack_on_time_pct"/>
+                <field name="dispatch_on_time_pct"/>
+                <field name="tracking_valid_pct"/>
+                <field name="avg_dispatch_hours" optional="show"/>
+                <field name="return_rate_pct"/>
+                <field name="bill_match_pct" optional="show"/>
+                <field name="score" widget="progressbar"/>
+                <field name="grade" widget="badge" decoration-success="grade == 'a'" decoration-info="grade == 'b'" decoration-warning="grade == 'c'" decoration-danger="grade == 'd'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_scorecard_view_graph" model="ir.ui.view">
+        <field name="name">zivo.ds.scorecard.graph</field>
+        <field name="model">zivo.ds.scorecard</field>
+        <field name="arch" type="xml">
+            <graph string="Supplier Score" type="bar">
+                <field name="partner_id"/>
+                <field name="score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="zivo_ds_scorecard_view_search" model="ir.ui.view">
+        <field name="name">zivo.ds.scorecard.search</field>
+        <field name="model">zivo.ds.scorecard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <filter name="g_partner" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                <filter name="g_period" string="Period" context="{'group_by': 'period_start:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_scorecard" model="ir.actions.act_window">
+        <field name="name">Supplier Scorecards</field>
+        <field name="res_model">zivo.ds.scorecard</field>
+        <field name="view_mode">list,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Scorecards are built every night</p>
+            <p>On-time acknowledgement, on-time dispatch, valid tracking, bill match and returns roll up into one 0-100 score that the sourcing engine uses.</p>
+        </field>
+    </record>
+
+    <record id="action_server_zivo_ds_scorecards" model="ir.actions.server">
+        <field name="name">Recompute This Month</field>
+        <field name="model_id" ref="model_zivo_ds_scorecard"/>
+        <field name="binding_model_id" ref="model_zivo_ds_scorecard"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">model._cron_zivo_ds_scorecards()</field>
+    </record>
+</odoo>

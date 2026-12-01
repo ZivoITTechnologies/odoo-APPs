@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_zivo_ds" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.zivo.ds</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="DropShip AI" string="DropShip AI" name="zivoit_dropship_ai" groups="zivoit_dropship_ai.group_zivo_ds_manager">
+                    <block title="Smart Sourcing Engine" name="zivo_ds_engine">
+                        <setting id="zivo_ds_enabled" help="Choose own stock or the best supplier automatically when a sales order is confirmed">
+                            <field name="zivo_ds_enabled"/>
+                            <div class="content-group" invisible="not zivo_ds_enabled">
+                                <div class="row mt16">
+                                    <label for="zivo_ds_default_strategy" class="col-lg-5 o_light_label"/>
+                                    <field name="zivo_ds_default_strategy"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="%(zivoit_dropship_ai.action_zivo_ds_routing_rule)d" type="action" string="Sourcing Rules" icon="oi-arrow-right" class="btn-link"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="zivo_ds_auto_confirm_po" help="Send dropship purchase orders to suppliers without manual confirmation">
+                            <field name="zivo_ds_auto_confirm_po"/>
+                        </setting>
+                    </block>
+                    <block title="Margin Guard" name="zivo_ds_margin">
+                        <setting id="zivo_ds_margin" help="Fallback floor when no margin policy matches the order line">
+                            <div class="row">
+                                <label for="zivo_ds_min_margin_pct" class="col-lg-5 o_light_label"/>
+                                <field name="zivo_ds_min_margin_pct"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="zivo_ds_margin_action" class="col-lg-5 o_light_label"/>
+                                <field name="zivo_ds_margin_action"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(zivoit_dropship_ai.action_zivo_ds_margin_policy)d" type="action" string="Margin Policies" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting id="zivo_ds_cost_spike" help="Raise an exception when a supplier feed raises a cost by more than this">
+                            <field name="zivo_ds_cost_spike_pct"/>
+                        </setting>
+                    </block>
+                    <block title="Shipments, Bills and GST" name="zivo_ds_after_sale">
+                        <setting id="zivo_ds_notify_customer" help="Email the customer for every package with a valid tracking number">
+                            <field name="zivo_ds_notify_customer"/>
+                        </setting>
+                        <setting id="zivo_ds_bill_match" help="Stop posting supplier bills that do not match the dropship PO and shipments">
+                            <field name="zivo_ds_block_bill_mismatch"/>
+                            <div class="row mt16">
+                                <label for="zivo_ds_bill_tolerance_pct" class="col-lg-5 o_light_label"/>
+                                <field name="zivo_ds_bill_tolerance_pct"/>
+                            </div>
+                        </setting>
+                        <setting id="zivo_ds_ewaybill" help="India: flag dropship transfers above this value that lack Bill-to/Ship-to GST data">
+                            <field name="zivo_ds_ewaybill_threshold"/>
+                        </setting>
+                    </block>
+                    <block title="AI Assistants" name="zivo_ds_ai">
+                        <setting id="zivo_ds_ai_provider" help="Every AI feature works offline with rules. Add a provider for smarter email reading and copilot answers.">
+                            <field name="zivo_ds_ai_provider"/>
+                            <div class="content-group" invisible="zivo_ds_ai_provider == 'none'">
+                                <div class="row mt16">
+                                    <label for="zivo_ds_ai_api_key" class="col-lg-4 o_light_label"/>
+                                    <field name="zivo_ds_ai_api_key" password="True"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="zivo_ds_ai_model" class="col-lg-4 o_light_label"/>
+                                    <field name="zivo_ds_ai_model" placeholder="Leave empty for the provider default"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_config" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'zivoit_dropship_ai', 'bin_size': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_zivo_ds_slip" model="ir.actions.report">
+        <field name="name">White-label Dropship Slip</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">zivoit_dropship_ai.report_zivo_ds_slip</field>
+        <field name="report_file">zivoit_dropship_ai.report_zivo_ds_slip</field>
+        <field name="print_report_name">'Dropship Slip - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_zivo_ds_slip_document">
+        <t t-call="web.external_layout">
+            <t t-set="ship_to" t-value="o._zivo_ds_ship_to()"/>
+            <t t-set="o" t-value="o.with_context(lang=ship_to.lang)"/>
+            <div class="page">
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <strong>Deliver to</strong>
+                        <div t-out="ship_to" t-options="{'widget': 'contact', 'fields': ['name', 'address', 'phone'], 'no_marker': True}"/>
+                    </div>
+                    <div class="col-6 text-end">
+                        <h4>Packing Slip</h4>
+                        <div>Order: <strong t-out="o.sale_id.client_order_ref or o.sale_id.name or o.origin"/></div>
+                        <div>Date: <span t-field="o.scheduled_date" t-options="{'widget': 'date'}"/></div>
+                    </div>
+                </div>
+                <table class="table table-sm">
+                    <thead><tr><th>Item</th><th class="text-end">Quantity</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.move_ids" t-as="m">
+                            <td><t t-out="m.sale_line_id.name or m.product_id.display_name"/></td>
+                            <td class="text-end"><t t-out="m.product_uom_qty"/> <t t-out="m.product_uom.name"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="o.zivo_ds_shipment_ids" class="mt-3">
+                    <strong>Tracking:</strong>
+                    <t t-foreach="o.zivo_ds_shipment_ids" t-as="s">
+                        <span class="me-3"><span t-field="s.carrier_name"/> <t t-out="s.tracking_ref"/></span>
+                    </t>
+                </div>
+                <p class="mt-4 text-muted">Thank you for your order. Questions? Contact <t t-out="o.company_id.email or o.company_id.name"/>.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_zivo_ds_slip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="zivoit_dropship_ai.report_zivo_ds_slip_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

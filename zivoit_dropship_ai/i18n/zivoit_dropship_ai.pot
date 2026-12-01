@@ -1,0 +1,3535 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* zivoit_dropship_ai
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 08:30+0000\n"
+"PO-Revision-Date: 2026-12-01 08:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_feed_import.py:0
+msgid " Unknown SKUs: %s"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "% dropship ·"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "% own stock"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_feed_import.py:0
+msgid "%(done)s line(s) imported."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_routing.py:0
+msgid "%(free)s units free in %(wh)s; own stock used first."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/purchase_order.py:0
+msgid "%(po)s has not been dispatched; it was due %(due)s."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/purchase_order.py:0
+msgid "%(po)s not acknowledged by %(supplier)s within the SLA."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+msgid ""
+"%(product)s: landed margin %(margin).1f%% is below the %(floor).1f%% floor."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/purchase_order.py:0
+msgid "%(ref)s was due on %(eta)s."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_shipment.py:0
+msgid "%(ref)s: %(msg)s."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_rma.py:0
+msgid "%(rma)s is outside the supplier policy: %(note)s"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_routing.py:0
+msgid ""
+"%(supplier)s chosen by \"%(strategy)s\": landed cost %(cost).2f, %(days)s "
+"days, score %(score).0f%(stock)s."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_feed.py:0
+msgid ""
+"%(supplier)s raised the cost of %(product)s from %(old).2f to %(new).2f."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/purchase_order.py:0
+msgid "%(supplier)s rejected %(po)s. %(reason)s"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/purchase_order.py:0
+msgid "%s was shipped without a tracking number."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.report,print_report_name:zivoit_dropship_ai.action_report_zivo_ds_slip
+msgid "'Dropship Slip - %s' % (object.name)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_routing_rule__max_amount
+msgid "0 = no limit."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_purchase_order__zivo_ds_delay_risk
+msgid "0 to 100, refreshed by the SLA Watchdog."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_partner__zivo_ds_score
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_users__zivo_ds_score
+msgid "0 to 100, updated by the monthly scorecard."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "1. Confirm the order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "2. Add tracking and invoice"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,body_html:zivoit_dropship_ai.mail_template_zivo_ds_supplier_reminder
+msgid ""
+"<div style=\"font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Supplier</t>,</p>\n"
+"    <p>Dropship order <strong t-out=\"object.name or ''\">P00001</strong> needs your attention.</p>\n"
+"    <ul>\n"
+"        <li>Acknowledge by: <strong t-out=\"object.zivo_ds_ack_deadline or ''\"/></li>\n"
+"        <li>Dispatch by: <strong t-out=\"object.zivo_ds_dispatch_deadline or ''\"/></li>\n"
+"    </ul>\n"
+"    <p>Please confirm the order and upload the tracking number in the supplier portal under <strong>My Account &gt; Dropship Orders</strong>, or through the API.</p>\n"
+"    <p>Regards,<br/><t t-out=\"object.company_id.name or ''\">Company</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,body_html:zivoit_dropship_ai.mail_template_zivo_ds_shipment
+msgid ""
+"<div style=\"font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1f2937; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.customer_id.name or ''\">Customer</t>,</p>\n"
+"    <p>Good news: a package from your order <strong t-out=\"object.sale_order_id.name or ''\">S00001</strong> has shipped.</p>\n"
+"    <table style=\"border-collapse: collapse; margin: 12px 0;\">\n"
+"        <tr><td style=\"padding: 4px 12px 4px 0; color: #6b7280;\">Carrier</td><td style=\"padding: 4px 0;\"><strong t-out=\"dict(object._fields['carrier_name'].selection).get(object.carrier_name) or ''\">Delhivery</strong></td></tr>\n"
+"        <tr><td style=\"padding: 4px 12px 4px 0; color: #6b7280;\">Tracking number</td><td style=\"padding: 4px 0;\"><strong t-out=\"object.tracking_ref or ''\">1234567890</strong></td></tr>\n"
+"        <tr t-if=\"object.eta\"><td style=\"padding: 4px 12px 4px 0; color: #6b7280;\">Expected delivery</td><td style=\"padding: 4px 0;\"><strong t-out=\"object.eta or ''\"/></td></tr>\n"
+"    </table>\n"
+"    <p t-if=\"object.tracking_url\">\n"
+"        <a t-att-href=\"object.tracking_url\" style=\"background-color: #0b1a3e; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; display: inline-block;\">Track your package</a>\n"
+"    </p>\n"
+"    <p>If your order ships in more than one package, you will get a separate email for each one.</p>\n"
+"    <p>Thank you,<br/><t t-out=\"object.company_id.name or ''\">Company</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "<strong>Deliver to</strong>"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_move_form_zivo_ds
+msgid "<strong>DropShip bill check: </strong>"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_move_form_zivo_ds
+msgid ""
+"<strong>DropShip bill check: </strong>price, quantity and tracking match the"
+" dropship order."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "<strong>Tracking:</strong>"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_scorecard__grade__a
+msgid "A"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_ai_api_key
+msgid "AI API Key"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "AI Assistants"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "AI Delay Risk"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_ai_model
+msgid "AI Model"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_ai_provider
+msgid "AI Provider"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_copilot__engine__llm
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__engine__llm
+msgid "AI provider"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "AI risk"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "AI: Classify Reason"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__source__api
+msgid "API"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Accept order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_ack_deadline
+msgid "Acknowledge By"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_ack_sla_hours
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_ack_sla_hours
+msgid "Acknowledge SLA (hours)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_home_zivo_ds
+msgid "Acknowledge orders and upload tracking numbers"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_ack_state__acknowledged
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+msgid "Acknowledged"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_ack_date
+msgid "Acknowledged On"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "Acknowledgement"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__ack_late
+msgid "Acknowledgement overdue"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__action
+msgid "Action"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_needaction
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_needaction
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,subject:zivoit_dropship_ai.mail_template_zivo_ds_supplier_reminder
+msgid ""
+"Action needed: {{ object.name }} dispatch due {{ "
+"object.zivo_ds_dispatch_deadline or '' }}"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__active
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__active
+msgid "Active"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_exception_decoration
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_state
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_type_icon
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__age_hours
+msgid "Age (hours)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_company__zivo_ds_margin_action__flag
+msgid "Allow and raise an exception"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_margin_policy__action__flag
+msgid "Allow and raise exception"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_shipment.py:0
+msgid "Already used on %s"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__answer_html
+msgid "Answer"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+msgid "Answered by:"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_config_settings__zivo_ds_ai_provider__anthropic
+msgid "Anthropic Claude"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+msgid "Apply to Order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+msgid "Approve Low Margin"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_rma.py:0
+msgid "Approve the return first."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_margin_approved_by
+msgid "Approved By"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__late
+msgid "Arrived too late"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+msgid "Ask"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+msgid ""
+"Ask in plain words, for example: \"which Delhivery orders are late?\", "
+"\"show invalid tracking numbers\", \"orders below margin\", \"rank my "
+"suppliers\"."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__question
+msgid "Ask the Control Tower"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Ask the Copilot"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+msgid "Ask the control tower..."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_sla_status__at_risk
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "At Risk"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "At-risk purchase orders"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_attachment_count
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_attachment_count
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_auto_confirm_po
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_auto_confirm_po
+msgid "Auto-confirm Dropship POs"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__avg_dispatch_hours
+msgid "Avg. Hours to Dispatch"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_ack_state__pending
+msgid "Awaiting Acknowledgement"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+msgid "Awaiting your confirmation"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_scorecard__grade__b
+msgid "B"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_company__zivo_ds_default_strategy__balanced
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__strategy__balanced
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_rule__strategy__balanced
+msgid "Balanced (cost, speed, score, region)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_form
+msgid "Balanced strategy weights"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_search
+msgid "Below Margin"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__margin
+msgid "Below margin floor"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_margin_action
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_margin_action
+msgid "Below-Margin Action"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_company__zivo_ds_default_strategy__best_score
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__strategy__best_score
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_rule__strategy__best_score
+msgid "Best supplier score"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__move_id
+msgid "Bill / Invoice"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_bill_tolerance_pct
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_bill_tolerance_pct
+msgid "Bill Price Tolerance (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_bill_to_id
+msgid "Bill To"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_picking_form_zivo_ds
+msgid "Bill-to / Ship-to (e-way bill)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_bill_to_gstin
+msgid "Bill-to GSTIN"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__bill_match_pct
+msgid "Bills Matched (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_margin_policy__action__block
+msgid "Block (manager approval)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_block_bill_mismatch
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_block_bill_mismatch
+msgid "Block Mismatched Vendor Bills"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_company__zivo_ds_margin_action__block
+msgid "Block confirmation (manager approval)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__bluedart
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__bluedart
+msgid "Blue Dart"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_sla_status__breached
+msgid "Breached"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_scorecard__grade__c
+msgid "C"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__file
+msgid "CSV or XLSX File"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__candidates_html
+msgid "Candidates"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__candidates_json
+msgid "Candidates (JSON)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__carrier_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__carrier_name
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__fault__carrier
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_search
+msgid "Carrier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__state__exception
+msgid "Carrier Exception"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__changed_mind
+msgid "Changed mind"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__channel_fee_pct
+msgid "Channel / Marketplace Fee (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_company__zivo_ds_default_strategy__cheapest
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__strategy__cheapest
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_rule__strategy__cheapest
+msgid "Cheapest landed cost"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+msgid "Check Sourcing"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid ""
+"Choose own stock or the best supplier automatically when a sales order is "
+"confirmed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__partner_id
+msgid "Chosen Supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_supplierinfo_id
+msgid "Chosen Vendor Line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Claim from Supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_import_view_form
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Close"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__state__closed
+msgid "Closed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_import_view_form
+msgid ""
+"Columns: <code>sku</code> (your internal reference), <code>qty</code>, and "
+"optionally <code>cost</code>, <code>lead_days</code>, "
+"<code>supplier_sku</code>. CSV (comma, semicolon or tab) or XLSX."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_email_reader__tracking_refs
+msgid "Comma separated"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__company_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__company_id
+msgid "Company"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_config
+msgid "Configuration"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "Confirmed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+#: model:ir.actions.client,name:zivoit_dropship_ai.action_zivo_ds_dashboard
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_dashboard
+msgid "Control Tower"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_copilot.py:0
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_copilot
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_copilot
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+msgid "Control Tower Copilot"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_routing_rule
+msgid "Create your first sourcing rule"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__create_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__create_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__customer_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__customer_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__customer_id
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__fault__customer
+msgid "Customer"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__reason_text
+msgid "Customer Comment"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Customer Credit"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__credit_note_id
+msgid "Customer Credit Note"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__customer_notified
+msgid "Customer Notified"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__refund_amount
+msgid "Customer Refund"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__state__refunded
+msgid "Customer Refunded"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__mode__supplier_return
+msgid "Customer returns to supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_scorecard__grade__d
+msgid "D"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__dhl
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__dhl
+msgid "DHL"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "DS Exceptions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+msgid "DS Returns"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+msgid "DS Supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__dtdc
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__dtdc
+msgid "DTDC"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__damaged
+msgid "Damaged in transit"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__stock_picking__zivo_ds_gst_status__missing
+msgid "Data missing"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__event_date
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_list
+msgid "Date"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "Date:"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_form
+msgid "Decision"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__decision_count
+msgid "Decision Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_list
+msgid "Decisions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_min_margin_pct
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_min_margin_pct
+msgid "Default Minimum Margin (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_default_strategy
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_default_strategy
+msgid "Default Sourcing Strategy"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__defective
+msgid "Defective / not working"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_delay_risk
+msgid "Delay Risk (AI)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__delhivery
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__delhivery
+msgid "Delhivery"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__state__delivered
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment_event__status__delivered
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_search
+msgid "Delivered"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__delivered_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__delivered_date
+msgid "Delivered On"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__state_ids
+msgid "Delivery States / Regions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__delivery_late
+msgid "Delivery overdue"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__description
+msgid "Description"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__description
+msgid "Details"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_dispatch_deadline
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "Dispatch By"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_dispatch_from_id
+msgid "Dispatch From"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_dispatch_sla_hours
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_dispatch_sla_hours
+msgid "Dispatch SLA (hours)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "Dispatch and AI risk"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Dispatch by"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__dispatch_late
+msgid "Dispatch overdue"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "Dispatched"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_dispatch_date
+msgid "Dispatched On"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_move__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_ai__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_dashboard__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__display_name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_shipment.py:0
+msgid "Does not match the %s format"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_sla_status__done
+msgid "Done"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_root
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "DropShip AI"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_ai
+msgid "DropShip AI Services"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.module.category,name:zivoit_dropship_ai.module_category_zivo_dropship
+#: model:res.groups.privilege,name:zivoit_dropship_ai.res_groups_privilege_zivo_dropship
+msgid "DropShip Control Tower"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_copilot
+msgid "DropShip Control Tower Copilot"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_dashboard
+msgid "DropShip Control Tower Dashboard"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/account_move.py:0
+msgid ""
+"DropShip bill check failed for %(bill)s:\n"
+"%(note)s\n"
+"\n"
+"Ask the supplier for a corrected bill, or a DropShip Manager can tick \"Override Match Check\"."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.server,name:zivoit_dropship_ai.ir_cron_zivo_ds_sla_watchdog_ir_actions_server
+msgid "DropShip: SLA Watchdog & AI delay risk"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,name:zivoit_dropship_ai.mail_template_zivo_ds_supplier_reminder
+msgid "DropShip: Supplier SLA reminder"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.server,name:zivoit_dropship_ai.ir_cron_zivo_ds_scorecards_ir_actions_server
+msgid "DropShip: Supplier scorecards"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,name:zivoit_dropship_ai.mail_template_zivo_ds_shipment
+msgid "DropShip: Your order has shipped"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__sale_order_line__zivo_ds_source__dropship
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__source__dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_move_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_search
+msgid "Dropship"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_picking_form_zivo_ds
+msgid "Dropship & GST"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "Dropship Control"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_exception
+msgid "Dropship Exception"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_margin_policy
+msgid "Dropship Margin Policy"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_bank_statement_line__zivo_ds_match_state
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_move__zivo_ds_match_state
+msgid "Dropship Match"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Dropship Order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_breadcrumbs_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_home_zivo_ds
+msgid "Dropship Orders"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_is_dropship
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__purchase_order_id
+msgid "Dropship PO"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__po_count
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "Dropship POs"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_purchase_orders
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_purchase_orders
+msgid "Dropship Purchase Orders"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_bank_statement_line__zivo_ds_rma_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_move__zivo_ds_rma_id
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Dropship Return"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_rma
+msgid "Dropship Return (RMA)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_rma
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_list
+msgid "Dropship Returns"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_sale_orders
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_sale_orders
+msgid "Dropship Sales Orders"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_shipment
+msgid "Dropship Shipment / Package"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_routing_decision
+msgid "Dropship Sourcing Decision"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_routing_rule
+msgid "Dropship Sourcing Rule"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_is_supplier
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_is_supplier
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_supplier_id
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Dropship Supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_scorecard
+msgid "Dropship Supplier Scorecard"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_suppliers
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_suppliers
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_res_partner_filter_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_supplier_view_list
+msgid "Dropship Suppliers"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_shipment_event
+msgid "Dropship Tracking Event"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__picking_id
+msgid "Dropship Transfer"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_search
+msgid "Dropship: Awaiting Acknowledgement"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_search
+msgid "Dropship: To Ship"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_ewaybill_by
+msgid "E-way Bill Generated By"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_ewaybill_no
+msgid "E-way Bill No."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_ewaybill_threshold
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_ewaybill_threshold
+msgid "E-way Bill Threshold"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_picking_form_zivo_ds
+msgid "E-way bill"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__eta
+msgid "ETA"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__ecom
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__ecom
+msgid "Ecom Express"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_form
+msgid "Economics"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:product.template,name:zivoit_dropship_ai.demo_product_kettle_product_template
+msgid "Electric Kettle 1.5L"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__source__email
+msgid "Email Reader (AI)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Email the customer for every package with a valid tracking number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_margin_policy__categ_ids
+msgid "Empty = all categories (sub-categories included)."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_margin_policy__team_ids
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_routing_rule__team_ids
+msgid "Empty = all channels."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_routing_rule__categ_ids
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_routing_rule__state_ids
+msgid "Empty = all."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__engine
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__engine
+msgid "Engine"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid ""
+"Every AI feature works offline with rules. Add a provider for smarter email "
+"reading and copilot answers."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment_event__status__exception
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Exception"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_exception
+msgid "Exception Queue"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_exceptions
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_list
+msgid "Exceptions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Exceptions by type"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__eta
+msgid "Expected Delivery"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Expected delivery"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Fallback floor when no margin policy matches the order line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_company__zivo_ds_default_strategy__fastest
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__strategy__fastest
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_rule__strategy__fastest
+msgid "Fastest lead time"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__fault
+msgid "Fault"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__fedex
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__fedex
+msgid "FedEx"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Feed Items"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__filename
+msgid "Filename"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_partner__zivo_ds_freight_per_order
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_users__zivo_ds_freight_per_order
+msgid "Flat freight added to every dropship order, in company currency."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_follower_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_follower_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_partner_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_partner_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__activity_type_icon
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_shipment.py:0
+msgid "Format OK for %s"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_partner__zivo_ds_freight_per_unit
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_users__zivo_ds_freight_per_unit
+msgid "Freight added per unit shipped, in company currency."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_freight_per_order
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_freight_per_order
+msgid "Freight per Order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_freight_per_unit
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_freight_per_unit
+msgid "Freight per Unit"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_email_reader.py:0
+msgid "From supplier email"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_source
+msgid "Fulfilment Source"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__gst_missing
+msgid "GST Bill-to/Ship-to data missing"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_gst_message
+msgid "GST Check"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_gst_status
+msgid "GST Readiness"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Generate API Key"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_config_settings__zivo_ds_ai_provider__gemini
+msgid "Google Gemini"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__grade
+msgid "Grade"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_has_dropship
+msgid "Has Dropship Lines"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__has_message
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__has_message
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_delay_risk_label__high
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__severity__high
+msgid "High"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_search
+msgid "High Severity"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__delay_risk
+msgid "High delay risk (AI)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_form
+msgid "How to choose"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_move__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_ai__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_dashboard__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__id
+msgid "ID"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_exception_icon
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__activity_exception_icon
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__message_needaction
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__message_needaction
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__message_has_error
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__message_has_sms_error
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__message_has_error
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__message_has_sms_error
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__message_has_error
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_import_view_form
+msgid "Import"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_feed_import.py:0
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_feed_import
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_feed_import
+msgid "Import Supplier Feed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_feed_import
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_import_view_form
+msgid "Import Supplier Stock Feed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_feed_line
+msgid ""
+"Import a CSV or XLSX from your supplier, or let them push stock through the "
+"API. Stock, cost and lead time feed the Smart Sourcing Engine."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__state__in_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__state__in_transit
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment_event__status__in_transit
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_search
+msgid "In Transit"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "In transit"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__indiapost
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__indiapost
+msgid "India Post"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid ""
+"India: flag dropship transfers above this value that lack Bill-to/Ship-to "
+"GST data"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment_event__status__info
+msgid "Info"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__sale_order_line__zivo_ds_source__insufficient
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__source__insufficient
+msgid "Insufficient Supplier Stock"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__partial_stock
+msgid "Insufficient supplier stock"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_search
+msgid "Invalid Tracking"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__tracking_invalid
+msgid "Invalid tracking number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Invoice (PDF, optional)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__invoice_ref
+msgid "Invoice Reference"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_is_follower
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_is_follower
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "Item"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Items"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__state__draft
+msgid "Label Created"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_landed_cost
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__landed_cost
+msgid "Landed Cost"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+msgid "Landed Margin %"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_landed_margin_pct
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_margin_pct
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__margin_pct
+msgid "Landed Margin (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Landed margin"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid ""
+"Last 30 days. Healthy orders flow on their own; only exceptions need you."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__synced_at
+msgid "Last Synced"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__write_uid
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__write_date
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_exception
+msgid ""
+"Late acknowledgements, missed dispatches, bad tracking numbers, low margins "
+"and bill mismatches appear here automatically."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__lead_days
+msgid "Lead Time (days)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Leave empty for the provider default"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_partner__zivo_ds_region_state_ids
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_users__zivo_ds_region_state_ids
+msgid "Leave empty if the supplier ships everywhere."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Lines routed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Linked documents"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__location
+msgid "Location"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_delay_risk_label__low
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__severity__low
+msgid "Low"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_margin_approved
+msgid "Low Margin Approved"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+msgid "Low landed margin approved by %s."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:res.groups,name:zivoit_dropship_ai.group_zivo_ds_manager
+msgid "Manager"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__source__manual
+msgid "Manual"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_manual
+msgid "Manual Route"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_list
+msgid "Margin %"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Margin Guard"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+msgid ""
+"Margin Guard stopped this confirmation:\n"
+"%(lines)s\n"
+"\n"
+"Re-route the line, change the price, or ask a DropShip Manager to approve the low margin."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__margin_ok
+msgid "Margin OK"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_margin_policy
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_margin
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_margin_policy_view_list
+msgid "Margin Policies"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Mark Delivered"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "Mark Dispatched"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Mark Resolved"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_bank_statement_line__zivo_ds_match_note
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_move__zivo_ds_match_note
+msgid "Match Details"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__account_move__zivo_ds_match_state__matched
+msgid "Matched"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__max_amount
+msgid "Max Order Amount"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_delay_risk_label__medium
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__severity__medium
+msgid "Medium"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_has_error
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_has_error
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__min_amount
+msgid "Min Order Amount"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__min_margin_pct
+msgid "Minimum Margin (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__account_move__zivo_ds_match_state__mismatch
+msgid "Mismatch"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__missing
+msgid "Missing item / parcel lost"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_shipment.py:0
+msgid "Missing tracking number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__mode
+msgid "Mode"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Money"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__my_activity_date_deadline
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_search
+msgid "My Exceptions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__name
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__name
+msgid "Name"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__net_loss
+msgid "Net Cost of Return"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_exception.py:0
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_rma.py:0
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__state__new
+msgid "New"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_date_deadline
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_summary
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_type_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__sale_order_line__zivo_ds_source__none
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__source__none
+msgid "No Supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_rma
+msgid "No dropship returns"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "No dropship suppliers yet."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "No open exceptions."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_exception
+msgid "No open exceptions. Every dropship order is on track."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_shipment
+msgid "No shipments yet"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__no_supplier
+msgid "No supplier available"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_partner__zivo_ds_return_mode__no_returns
+msgid "No supplier returns"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_feed_line
+msgid "No supplier stock yet"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_routing.py:0
+msgid "No vendor price line found for this product."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__account_move__zivo_ds_match_state__na
+msgid "Not a dropship bill"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__stock_picking__zivo_ds_gst_status__na
+msgid "Not applicable"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__not_as_described
+msgid "Not as described"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Nothing at risk."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_notify_customer
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_notify_customer
+msgid "Notify Customers on Shipment"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_needaction_counter
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_needaction_counter
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_has_error_counter
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_has_error_counter
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__message_needaction_counter
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__message_needaction_counter
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__message_has_error_counter
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__message_has_error_counter
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "ODOO 19  |  ZIVOIT DROPSHIP CONTROL TOWER AI"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_copilot__engine__rules
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__engine__rules
+msgid "Offline rules"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_config_settings__zivo_ds_ai_provider__none
+msgid "Offline rules only (no data leaves Odoo)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_sla_status__on_track
+msgid "On Track"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__ack_on_time_pct
+msgid "On-time Acknowledgement (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__dispatch_on_time_pct
+msgid "On-time Dispatch (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_scorecard
+msgid ""
+"On-time acknowledgement, on-time dispatch, valid tracking, bill match and "
+"returns roll up into one 0-100 score that the sourcing engine uses."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "One or more, separated by commas"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_rma
+msgid ""
+"One return record links the customer refund, the supplier claim and both "
+"credit notes."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+msgid "Only a DropShip Manager can approve a low margin."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.constraint,message:zivoit_dropship_ai.constraint_zivo_ds_feed_line_partner_product_uniq
+msgid "Only one feed line per supplier and product is allowed."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_routing_rule__require_feed_stock
+msgid "Only route to suppliers whose feed confirms enough stock."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_search
+msgid "Open"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Open Document"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_supplier_view_list
+msgid "Open Exceptions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_copilot_view_form
+msgid "Open Results"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Open exceptions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Open returns"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_config_settings__zivo_ds_ai_provider__openai
+msgid "OpenAI"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_operations
+msgid "Operations"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__sale_line_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__sale_line_id
+msgid "Order Line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__purchase_order_id
+msgid "Order Reference"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "Order:"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__other
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__other
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__other
+msgid "Other"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__state__out_for_delivery
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment_event__status__out_for_delivery
+msgid "Out for Delivery"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_line_view_search
+msgid "Out of Stock"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_bank_statement_line__zivo_ds_force_post
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_account_move__zivo_ds_force_post
+msgid "Override Match Check"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__sale_order_line__zivo_ds_source__own_stock
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_routing_decision__source__own_stock
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_search
+msgid "Own Stock"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__user_id
+msgid "Owner"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Ownership"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "PO"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "POs to ship"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Package"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__package_note
+msgid "Package Contents"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_shipment_ids
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_picking_form_zivo_ds
+msgid "Packages"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "Packages and tracking"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "Packing Slip"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__parsed
+msgid "Parsed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Parties"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+msgid ""
+"Paste a supplier email or dispatch note. DropShip AI finds the PO, the "
+"carrier, tracking numbers and whether the supplier accepted or shipped."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Paste the customer's comment; AI classifies it"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+msgid "Paste the supplier message here"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__payment_fee_pct
+msgid "Payment Gateway Fee (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_scorecard_view_search
+msgid "Period"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__period_end
+msgid "Period End"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__period_start
+msgid "Period Start"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid ""
+"Please use the white-label packing slip. Do not include your prices or "
+"invoice in the box."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__policy_note
+msgid "Policy Check"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__product_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__product_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__product_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__product_id
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_line_view_search
+msgid "Product"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__categ_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__categ_ids
+msgid "Product Categories"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__purchase_line_id
+msgid "Purchase Line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_purchase_order
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__purchase_order_id
+msgid "Purchase Order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__purchase_order_id
+msgid "Purchase Orders"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Qty"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__quantity
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "Quantity"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__name
+msgid "RMA"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid ""
+"Raise an exception when a supplier feed raises a cost by more than this"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Re-check Tracking"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+msgid "Read Again"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_email_reader.py:0
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_email_reader
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_email_reader
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+msgid "Read Supplier Email"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_email_reader
+msgid "Read Supplier Email (AI)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_email_reader_view_form
+msgid "Read with AI"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__stock_picking__zivo_ds_gst_status__ok
+msgid "Ready"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__reason_code
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__reason
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_search
+msgid "Reason"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Reason if rejecting"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.server,name:zivoit_dropship_ai.action_server_zivo_ds_scorecards
+msgid "Recompute This Month"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__name
+msgid "Reference"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Refresh"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Refund Customer"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_region_state_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_region_state_ids
+msgid "Regions Served"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Reject"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__purchase_order__zivo_ds_ack_state__rejected
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__state__rejected
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+msgid "Rejected"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_reject_reason
+msgid "Rejection Reason"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,description:zivoit_dropship_ai.mail_template_zivo_ds_supplier_reminder
+msgid "Reminder to a supplier about acknowledgement and dispatch deadlines"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Reopen"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__require_feed_stock
+msgid "Require Supplier Stock Feed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__resolution
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Resolution"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__state__resolved
+msgid "Resolved"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__activity_user_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_restocking_fee_pct
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_restocking_fee_pct
+msgid "Restocking Fee (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__result
+msgid "Result"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__result_count
+msgid "Result Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__result_domain
+msgid "Result Domain"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__result_model
+msgid "Result Model"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_copilot__result_title
+msgid "Result Title"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__quantity
+msgid "Return Qty"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__return_rate_pct
+msgid "Return Rate (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_return_window_days
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_return_window_days
+msgid "Return Window (days)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_rma.py:0
+msgid "Return quantity must be between 0 and the ordered quantity."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__mode__restock
+msgid "Return to our warehouse"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_partner__zivo_ds_return_mode__supplier_return
+msgid "Return to supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment_event__status__returned
+msgid "Returned"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__state__returned
+msgid "Returned to Origin"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__mode__returnless
+msgid "Returnless refund"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__res_partner__zivo_ds_return_mode__returnless
+msgid "Returnless refund (supplier credits us)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Returns"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_rma
+msgid "Returns (RMA)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__revenue
+msgid "Revenue"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_delay_risk_label
+msgid "Risk"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__rule_id
+msgid "Rule Applied"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_routing_rule
+msgid ""
+"Rules are checked from top to bottom. The first rule that matches the "
+"channel, category, region and order value decides how the supplier is "
+"chosen."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_sla_status
+msgid "SLA"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "SLA Breached"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__message_has_sms_error
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__message_has_sms_error
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__team_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__team_ids
+msgid "Sales Channels"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_sale_order
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__sale_order_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__sale_order_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__order_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__sale_order_id
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+msgid "Sales Order"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Save tracking"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__score
+msgid "Score (0-100)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_scorecards
+msgid "Scorecards"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_scorecard
+msgid "Scorecards are built every night"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_email_reader.py:0
+msgid "Select the dropship purchase order this message is about."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__stock_picking__zivo_ds_ewaybill_by__seller
+msgid "Seller (us)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Send dropship purchase orders to suppliers without manual confirmation"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,description:zivoit_dropship_ai.mail_template_zivo_ds_shipment
+msgid "Sent to the customer when a supplier adds a valid tracking number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_margin_policy__sequence
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Service levels"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_config
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_settings
+msgid "Settings"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__severity
+msgid "Severity"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__severity_rank
+msgid "Severity Rank"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+msgid "Ship To"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Ship directly to"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_ship_to_gstin
+msgid "Ship-to GSTIN / URP"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__shipment_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__shipment_id
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Shipment"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_shipment
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_shipment_ids
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_shipments
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_list
+msgid "Shipments"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Shipments, Bills and GST"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__shipped_date
+msgid "Shipped On"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__shiprocket
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__shiprocket
+msgid "Shiprocket"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__shree_maruti
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__shree_maruti
+msgid "Shree Maruti"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_sale_order_line__zivo_ds_manual
+msgid "Skip the engine for this line and keep the route set by hand."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+msgid "Smart Sourcing"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_enabled
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_enabled
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid "Smart Sourcing Engine"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__source
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__source
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_search
+msgid "Source"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_graph
+msgid "Sourcing"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_form
+msgid "Sourcing Decision"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_routing_decision
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_decision_ids
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_decisions
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_list
+msgid "Sourcing Decisions"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order_line__zivo_ds_reason
+msgid "Sourcing Reason"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_form
+msgid "Sourcing Rule"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_routing_rule
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_rules
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_list
+msgid "Sourcing Rules"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+msgid "Sourcing checked. %(n)s line(s) below the margin floor."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/sale_order.py:0
+msgid "Sourcing checked. All lines pass the margin floor."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__stale
+msgid "Stale (> 24h)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "Start"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__state
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__state
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__state
+msgid "State"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment_event__status
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_search
+msgid "Status"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__activity_state
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.res_config_settings_view_form_zivo_ds
+msgid ""
+"Stop posting supplier bills that do not match the dropship PO and shipments"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__strategy
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__strategy
+msgid "Strategy"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__suggested_action
+msgid "Suggested Action"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__summary_html
+msgid "Summary Html"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__supplier_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_import__partner_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__partner_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__supplier_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__partner_id
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__supplier_id
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__stock_picking__zivo_ds_ewaybill_by__supplier
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__fault__supplier
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_order_form_zivo_ds
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_line_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_scorecard_view_search
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_search
+msgid "Supplier"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Supplier API"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_api_key
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_api_key
+msgid "Supplier API Key"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "Supplier Acknowledged"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_purchase_order__zivo_ds_ack_state
+msgid "Supplier Acknowledgement"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__acknowledged
+msgid "Supplier Acknowledges"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__state__supplier_claimed
+msgid "Supplier Claimed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__cost
+msgid "Supplier Cost"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_company__zivo_ds_cost_spike_pct
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_config_settings__zivo_ds_cost_spike_pct
+msgid "Supplier Cost Spike Alert (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__supplier_credit_amount
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Supplier Credit"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__vendor_refund_id
+msgid "Supplier Credit Note"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__dispatched
+msgid "Supplier Dispatched"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__text
+msgid "Supplier Email / Message"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__source__portal
+msgid "Supplier Portal"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__rejected
+msgid "Supplier Rejects"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_return_mode
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_return_mode
+msgid "Supplier Return Policy"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__supplier_sku
+msgid "Supplier SKU"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.purchase_order_form_zivo_ds
+msgid "Supplier SLA"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_score
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_score
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_scorecard_view_graph
+msgid "Supplier Score"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_scorecard
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_scorecard_view_list
+msgid "Supplier Scorecards"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_feed_line__qty_available
+msgid "Supplier Stock"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.act_window,name:zivoit_dropship_ai.action_zivo_ds_feed_line
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_feed
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_feed_line_view_list
+msgid "Supplier Stock Feed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_zivo_ds_feed_line
+msgid "Supplier Stock Feed Line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "Supplier and policy"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_search
+msgid "Supplier at Fault"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__cost_spike
+msgid "Supplier cost spike"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_email_reader.py:0
+msgid "Supplier email read by DropShip AI:"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_email_reader.py:0
+msgid "Supplier invoice reference from email: %s"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.view_partner_form_zivo_ds
+msgid "Supplier profile"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__return_claim
+msgid "Supplier return claim"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "Supplier scores"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.ui.menu,name:zivoit_dropship_ai.menu_zivo_ds_suppliers_root
+msgid "Suppliers"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.actions.act_window,help:zivoit_dropship_ai.action_zivo_ds_shipment
+msgid ""
+"Suppliers add packages and tracking numbers from the portal, the API or an "
+"email. Each order can have many packages."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_form
+msgid "Suppliers compared"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/models/zivo_ds_routing.py:0
+msgid "Suppliers exist but none can fully supply %(qty)s units."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.report_zivo_ds_slip_document
+msgid "Thank you for your order. Questions? Contact"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Thank you. The order is acknowledged."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Thank you. Tracking details were saved."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_feed_import.py:0
+msgid "The file is empty."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_feed_import.py:0
+msgid "The file needs at least an \"sku\" (or default_code) and a \"qty\" column."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "The order is rejected. Our team has been alerted."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+msgid "There are no dropship orders in this view."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_my_dropship
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_purchase_order_view_list
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_list
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_list
+msgid "Total"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Tracking"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Tracking / AWB number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__event_ids
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Tracking Events"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__tracking_url
+msgid "Tracking Link"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__tracking_ref
+msgid "Tracking Number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_email_reader__tracking_refs
+msgid "Tracking Numbers"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__is_valid
+msgid "Tracking Valid"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__tracking_missing
+msgid "Tracking number missing"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "Tracking number(s)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model,name:zivoit_dropship_ai.model_stock_picking
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__picking_id
+msgid "Transfer"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__exception_type
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_search
+msgid "Type"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__activity_exception_decoration
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_transit_days
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_transit_days
+msgid "Typical Transit (days)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__ups
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__ups
+msgid "UPS"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__usps
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__usps
+msgid "USPS"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__fault__unknown
+msgid "Unknown"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__own_stock_first
+msgid "Use Own Stock First"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:res.groups,name:zivoit_dropship_ai.group_zivo_ds_user
+msgid "User"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_scorecard__tracking_valid_pct
+msgid "Valid Tracking (%)"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__validation_message
+msgid "Validation"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_shipment_view_form
+msgid "Validation and dates"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_decision__supplierinfo_id
+msgid "Vendor Price Line"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_exception__exception_type__bill_mismatch
+msgid "Vendor bill mismatch"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_exception__website_message_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__website_message_ids
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_shipment__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_exception__website_message_ids
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_rma__website_message_ids
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__w_cost
+msgid "Weight: Cost"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__w_region
+msgid "Weight: Same Region"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__w_speed
+msgid "Weight: Speed"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_routing_rule__w_score
+msgid "Weight: Supplier Score"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "What happened"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_rma_view_form
+msgid "What is returned"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_exception_view_form
+msgid "What was done to fix it"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_form
+msgid "When this rule applies"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.actions.report,name:zivoit_dropship_ai.action_report_zivo_ds_slip
+msgid "White-label Dropship Slip"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_decision_view_form
+msgid "Why"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:product.template,name:zivoit_dropship_ai.demo_product_earbuds_product_template
+msgid "Wireless Earbuds Pro"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_zivo_ds_rma__within_policy
+msgid "Within Supplier Policy"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_rma__reason_code__wrong_item
+msgid "Wrong item sent"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_email_reader__carrier_name__xpressbees
+#: model:ir.model.fields.selection,name:zivoit_dropship_ai.selection__zivo_ds_shipment__carrier_name__xpressbees
+msgid "Xpressbees"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_zivo_ds_shipment__supplier_id
+msgid "You can find a vendor by its Name, TIN, Email or Internal Reference."
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:mail.template,subject:zivoit_dropship_ai.mail_template_zivo_ds_shipment
+msgid "Your order {{ object.sale_order_id.name or '' }} is on its way"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_exception_count
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_exception_count
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_exception_count
+msgid "Zivo Ds Exception Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_partner__zivo_ds_feed_line_count
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_res_users__zivo_ds_feed_line_count
+msgid "Zivo Ds Feed Line Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_rma_count
+msgid "Zivo Ds Rma Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_sale_order__zivo_ds_shipment_count
+#: model:ir.model.fields,field_description:zivoit_dropship_ai.field_stock_picking__zivo_ds_shipment_count
+msgid "Zivo Ds Shipment Count"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "after freight and fees"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "at risk or breached"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.portal_dropship_order
+msgid "check number"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "delivered"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model_terms:ir.ui.view,arch_db:zivoit_dropship_ai.zivo_ds_routing_rule_view_form
+msgid "e.g. Electronics to South India"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#: model:ir.model.fields,help:zivoit_dropship_ai.field_res_config_settings__zivo_ds_ai_model
+msgid "e.g. gpt-4o-mini, claude-sonnet-4-5, gemini-2.0-flash"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "high severity"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "net cost"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-javascript
+#: code:addons/zivoit_dropship_ai/static/src/dashboard/dashboard.xml:0
+msgid "open"
+msgstr ""
+
+#. module: zivoit_dropship_ai
+#. odoo-python
+#: code:addons/zivoit_dropship_ai/wizard/zivo_ds_feed_import.py:0
+msgid "openpyxl is required to read .xlsx files."
+msgstr ""

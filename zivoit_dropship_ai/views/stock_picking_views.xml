@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_zivo_ds" model="ir.ui.view">
+        <field name="name">stock.picking.form.zivo.ds</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_zivo_ds_view_shipments" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="not is_dropship">
+                    <field name="zivo_ds_shipment_count" widget="statinfo" string="Packages"/>
+                </button>
+            </div>
+            <xpath expr="//page[@name='extra']" position="before">
+                <page string="Dropship &amp; GST" name="zivo_ds_gst" invisible="not is_dropship">
+                    <field name="is_dropship" invisible="1"/>
+                    <group>
+                        <group string="Bill-to / Ship-to (e-way bill)">
+                            <field name="zivo_ds_gst_status" widget="badge" decoration-success="zivo_ds_gst_status == 'ok'" decoration-danger="zivo_ds_gst_status == 'missing'"/>
+                            <field name="zivo_ds_gst_message"/>
+                            <field name="zivo_ds_bill_to_id"/>
+                            <field name="zivo_ds_bill_to_gstin"/>
+                            <field name="zivo_ds_ship_to_gstin"/>
+                            <field name="zivo_ds_dispatch_from_id"/>
+                        </group>
+                        <group string="E-way bill">
+                            <field name="zivo_ds_ewaybill_by"/>
+                            <field name="zivo_ds_ewaybill_no"/>
+                        </group>
+                    </group>
+                    <separator string="Packages"/>
+                    <field name="zivo_ds_shipment_ids" context="{'default_picking_id': id}">
+                        <list editable="bottom">
+                            <field name="carrier_name"/>
+                            <field name="tracking_ref"/>
+                            <field name="eta"/>
+                            <field name="is_valid" readonly="1"/>
+                            <field name="validation_message" readonly="1"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

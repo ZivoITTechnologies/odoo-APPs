@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zivo_ds_feed_import_view_form" model="ir.ui.view">
+        <field name="name">zivo.ds.feed.import.form</field>
+        <field name="model">zivo.ds.feed.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Supplier Stock Feed">
+                <p class="text-muted">Columns: <code>sku</code> (your internal reference), <code>qty</code>, and optionally <code>cost</code>, <code>lead_days</code>, <code>supplier_sku</code>. CSV (comma, semicolon or tab) or XLSX.</p>
+                <group>
+                    <field name="partner_id"/>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <div invisible="not result" class="alert alert-info" role="status"><field name="result" nolabel="1"/></div>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_zivo_ds_feed_import" model="ir.actions.act_window">
+        <field name="name">Import Supplier Feed</field>
+        <field name="res_model">zivo.ds.feed.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

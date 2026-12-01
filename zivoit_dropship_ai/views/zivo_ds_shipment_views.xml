@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zivo_ds_shipment_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.shipment.list</field>
+        <field name="model">zivo.ds.shipment</field>
+        <field name="arch" type="xml">
+            <list string="Shipments" decoration-danger="not is_valid and tracking_ref">
+                <field name="tracking_ref"/>
+                <field name="carrier_name"/>
+                <field name="sale_order_id"/>
+                <field name="purchase_order_id"/>
+                <field name="supplier_id"/>
+                <field name="customer_id" optional="show"/>
+                <field name="is_valid" widget="boolean"/>
+                <field name="validation_message" optional="show"/>
+                <field name="eta"/>
+                <field name="source" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'delivered'" decoration-info="state in ('in_transit', 'out_for_delivery')" decoration-danger="state in ('exception', 'returned')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_shipment_view_form" model="ir.ui.view">
+        <field name="name">zivo.ds.shipment.form</field>
+        <field name="model">zivo.ds.shipment</field>
+        <field name="arch" type="xml">
+            <form string="Shipment">
+                <header>
+                    <button name="action_mark_delivered" type="object" string="Mark Delivered" class="btn-primary" invisible="state == 'delivered'"/>
+                    <button name="action_revalidate" type="object" string="Re-check Tracking"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="draft,in_transit,out_for_delivery,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <div class="oe_title">
+                        <label for="tracking_ref"/>
+                        <h1><field name="tracking_ref" placeholder="Tracking / AWB number"/></h1>
+                        <field name="tracking_url" widget="url" invisible="not tracking_url" readonly="1"/>
+                    </div>
+                    <group>
+                        <group string="Package">
+                            <field name="carrier_name"/>
+                            <field name="picking_id" domain="[('picking_type_code', '=', 'dropship')]"/>
+                            <field name="package_note"/>
+                            <field name="source"/>
+                        </group>
+                        <group string="Validation and dates">
+                            <field name="is_valid"/>
+                            <field name="validation_message"/>
+                            <field name="shipped_date"/>
+                            <field name="eta"/>
+                            <field name="delivered_date"/>
+                            <field name="customer_notified"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Order">
+                            <field name="sale_order_id"/>
+                            <field name="purchase_order_id"/>
+                        </group>
+                        <group string="Parties">
+                            <field name="customer_id"/>
+                            <field name="supplier_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tracking Events" name="events">
+                            <field name="event_ids">
+                                <list editable="top">
+                                    <field name="event_date"/>
+                                    <field name="status"/>
+                                    <field name="location"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zivo_ds_shipment_view_search" model="ir.ui.view">
+        <field name="name">zivo.ds.shipment.search</field>
+        <field name="model">zivo.ds.shipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tracking_ref"/>
+                <field name="sale_order_id"/>
+                <field name="purchase_order_id"/>
+                <field name="supplier_id"/>
+                <filter name="transit" string="In Transit" domain="[('state', 'in', ('in_transit', 'out_for_delivery'))]"/>
+                <filter name="invalid" string="Invalid Tracking" domain="[('is_valid', '=', False), ('tracking_ref', '!=', False)]"/>
+                <filter name="delivered" string="Delivered" domain="[('state', '=', 'delivered')]"/>
+                <separator/>
+                <filter name="g_carrier" string="Carrier" context="{'group_by': 'carrier_name'}"/>
+                <filter name="g_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_shipment" model="ir.actions.act_window">
+        <field name="name">Shipments</field>
+        <field name="res_model">zivo.ds.shipment</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No shipments yet</p>
+            <p>Suppliers add packages and tracking numbers from the portal, the API or an email. Each order can have many packages.</p>
+        </field>
+    </record>
+</odoo>

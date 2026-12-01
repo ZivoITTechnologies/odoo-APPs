@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zivo_ds_exception_view_list" model="ir.ui.view">
+        <field name="name">zivo.ds.exception.list</field>
+        <field name="model">zivo.ds.exception</field>
+        <field name="arch" type="xml">
+            <list string="Exceptions" decoration-muted="state in ('resolved', 'cancelled')">
+                <field name="name"/>
+                <field name="exception_type"/>
+                <field name="severity" widget="badge" decoration-danger="severity == 'high'" decoration-warning="severity == 'medium'" decoration-info="severity == 'low'"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="purchase_order_id" optional="show"/>
+                <field name="supplier_id" optional="show"/>
+                <field name="customer_id" optional="hide"/>
+                <field name="description" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="age_hours" optional="show"/>
+                <field name="deadline" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'resolved'" decoration-info="state == 'new'" decoration-warning="state == 'in_progress'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_exception_view_kanban" model="ir.ui.view">
+        <field name="name">zivo.ds.exception.kanban</field>
+        <field name="model">zivo.ds.exception</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_zivo_ds_kanban" quick_create="false">
+                <field name="severity"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="severity" widget="badge" decoration-danger="severity == 'high'" decoration-warning="severity == 'medium'" decoration-info="severity == 'low'"/>
+                        </div>
+                        <field name="exception_type" class="fw-semibold"/>
+                        <field name="description" class="text-muted small"/>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span><field name="purchase_order_id"/> <field name="sale_order_id"/></span>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="zivo_ds_exception_view_form" model="ir.ui.view">
+        <field name="name">zivo.ds.exception.form</field>
+        <field name="model">zivo.ds.exception</field>
+        <field name="arch" type="xml">
+            <form string="Exception">
+                <header>
+                    <button name="action_start" type="object" string="Start" class="btn-primary" invisible="state != 'new'"/>
+                    <button name="action_resolve" type="object" string="Mark Resolved" class="btn-primary" invisible="state not in ('new', 'in_progress')"/>
+                    <button name="action_open_document" type="object" string="Open Document"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('new', 'in_progress')"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state not in ('resolved', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,in_progress,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h3><field name="exception_type"/></h3>
+                    </div>
+                    <group>
+                        <group string="What happened">
+                            <field name="severity" widget="radio" options="{'horizontal': true}"/>
+                            <field name="description"/>
+                            <field name="suggested_action" class="text-primary"/>
+                        </group>
+                        <group string="Ownership">
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="deadline"/>
+                            <field name="age_hours"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Linked documents">
+                        <group>
+                            <field name="sale_order_id"/>
+                            <field name="purchase_order_id"/>
+                            <field name="picking_id"/>
+                        </group>
+                        <group>
+                            <field name="shipment_id"/>
+                            <field name="move_id"/>
+                            <field name="product_id"/>
+                            <field name="supplier_id"/>
+                            <field name="customer_id"/>
+                        </group>
+                    </group>
+                    <group string="Resolution">
+                        <field name="resolution" nolabel="1" colspan="2" placeholder="What was done to fix it"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zivo_ds_exception_view_search" model="ir.ui.view">
+        <field name="name">zivo.ds.exception.search</field>
+        <field name="model">zivo.ds.exception</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="purchase_order_id"/>
+                <field name="supplier_id"/>
+                <field name="customer_id"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('new', 'in_progress'))]"/>
+                <filter name="mine" string="My Exceptions" domain="[('user_id', '=', uid)]"/>
+                <filter name="high" string="High Severity" domain="[('severity', '=', 'high')]"/>
+                <separator/>
+                <filter name="g_type" string="Type" context="{'group_by': 'exception_type'}"/>
+                <filter name="g_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/>
+                <filter name="g_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_exception" model="ir.actions.act_window">
+        <field name="name">Exception Queue</field>
+        <field name="res_model">zivo.ds.exception</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No open exceptions. Every dropship order is on track.</p>
+            <p>Late acknowledgements, missed dispatches, bad tracking numbers, low margins and bill mismatches appear here automatically.</p>
+        </field>
+    </record>
+</odoo>

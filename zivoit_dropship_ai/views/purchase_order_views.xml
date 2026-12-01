@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_zivo_ds" model="ir.ui.view">
+        <field name="name">purchase.order.form.zivo.ds</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_zivo_ds_acknowledge" type="object" string="Supplier Acknowledged" class="btn-secondary"
+                        invisible="not zivo_ds_is_dropship or zivo_ds_ack_state != 'pending'"/>
+                <button name="action_zivo_ds_mark_dispatched" type="object" string="Mark Dispatched" class="btn-secondary"
+                        invisible="not zivo_ds_is_dropship or state != 'purchase' or zivo_ds_dispatch_date"/>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <widget name="web_ribbon" title="SLA Breached" bg_color="text-bg-danger" invisible="zivo_ds_sla_status != 'breached'"/>
+                <widget name="web_ribbon" title="At Risk" bg_color="text-bg-warning" invisible="zivo_ds_sla_status != 'at_risk'"/>
+            </xpath>
+            <xpath expr="//page[@name='purchase_delivery_invoice']" position="before">
+                <page string="Dropship Control" name="zivo_ds_control" invisible="not zivo_ds_is_dropship">
+                    <group>
+                        <group string="Supplier SLA">
+                            <field name="zivo_ds_is_dropship" invisible="1"/>
+                            <field name="zivo_ds_sla_status" widget="badge" decoration-success="zivo_ds_sla_status in ('on_track', 'done')" decoration-warning="zivo_ds_sla_status == 'at_risk'" decoration-danger="zivo_ds_sla_status == 'breached'"/>
+                            <field name="zivo_ds_ack_state"/>
+                            <field name="zivo_ds_ack_deadline"/>
+                            <field name="zivo_ds_ack_date"/>
+                            <field name="zivo_ds_reject_reason" invisible="zivo_ds_ack_state != 'rejected'"/>
+                        </group>
+                        <group string="Dispatch and AI risk">
+                            <field name="zivo_ds_dispatch_deadline"/>
+                            <field name="zivo_ds_dispatch_date"/>
+                            <field name="zivo_ds_delay_risk" widget="progressbar"/>
+                            <field name="zivo_ds_delay_risk_label"/>
+                        </group>
+                    </group>
+                    <separator string="Packages and tracking"/>
+                    <field name="zivo_ds_shipment_ids" readonly="1">
+                        <list>
+                            <field name="tracking_ref"/>
+                            <field name="carrier_name"/>
+                            <field name="is_valid"/>
+                            <field name="validation_message"/>
+                            <field name="eta"/>
+                            <field name="source"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="zivo_ds_purchase_order_view_list" model="ir.ui.view">
+        <field name="name">purchase.order.list.zivo.ds</field>
+        <field name="model">purchase.order</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list string="Dropship POs" create="false" decoration-danger="zivo_ds_sla_status == 'breached'" decoration-warning="zivo_ds_sla_status == 'at_risk'">
+                <field name="name"/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="origin" string="Sales Order"/>
+                <field name="date_approve" string="Confirmed"/>
+                <field name="zivo_ds_ack_state" string="Acknowledgement"/>
+                <field name="zivo_ds_dispatch_deadline" string="Dispatch By"/>
+                <field name="zivo_ds_dispatch_date" string="Dispatched" optional="show"/>
+                <field name="zivo_ds_delay_risk" widget="progressbar" string="AI Delay Risk"/>
+                <field name="zivo_ds_sla_status" widget="badge" decoration-success="zivo_ds_sla_status in ('on_track', 'done')" decoration-warning="zivo_ds_sla_status == 'at_risk'" decoration-danger="zivo_ds_sla_status == 'breached'"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zivo_ds_purchase_order_view_search" model="ir.ui.view">
+        <field name="name">purchase.order.search.zivo.ds</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="zivo_ds_dropship" string="Dropship" domain="[('zivo_ds_is_dropship', '=', True)]"/>
+                <filter name="zivo_ds_to_ship" string="Dropship: To Ship" domain="[('zivo_ds_is_dropship', '=', True), ('state', '=', 'purchase'), ('zivo_ds_dispatch_date', '=', False)]"/>
+                <filter name="zivo_ds_pending_ack" string="Dropship: Awaiting Acknowledgement" domain="[('zivo_ds_ack_state', '=', 'pending')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_zivo_ds_purchase_orders" model="ir.actions.act_window">
+        <field name="name">Dropship Purchase Orders</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('zivo_ds_is_dropship', '=', True)]</field>
+        <field name="context">{'search_default_zivo_ds_to_ship': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('zivo_ds_purchase_order_view_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('purchase.purchase_order_form')})]"/>
+    </record>
+</odoo>

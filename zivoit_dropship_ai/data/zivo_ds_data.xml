@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="routing_rule_default" model="zivo.ds.routing.rule">
+        <field name="name">Default: own stock first, then balanced supplier choice</field>
+        <field name="sequence">100</field>
+        <field name="strategy">balanced</field>
+        <field name="own_stock_first" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="margin_policy_default" model="zivo.ds.margin.policy">
+        <field name="name">Default margin floor</field>
+        <field name="sequence">100</field>
+        <field name="min_margin_pct">10</field>
+        <field name="payment_fee_pct">2</field>
+        <field name="action">block</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
