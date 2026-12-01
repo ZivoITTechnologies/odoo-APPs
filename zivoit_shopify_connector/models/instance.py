@@ -101,6 +101,15 @@ class ZivoShopifyInstance(models.Model):
     custom_item_product_id = fields.Many2one("product.product", required=True, default=lambda s: s._default_product("product_custom"))
     tip_product_id = fields.Many2one("product.product", required=True, default=lambda s: s._default_product("product_tip"))
     adjustment_product_id = fields.Many2one("product.product", required=True, default=lambda s: s._default_product("product_adjustment"))
+    gift_card_product_id = fields.Many2one(
+        "product.product", string="Gift Card Product", default=lambda s: s._default_product("product_gift_card"),
+        help="Gift cards sold on Shopify. Give it a liability income account: the money is owed until the card is used.",
+    )
+    gift_card_journal_id = fields.Many2one(
+        "account.journal", string="Gift Card Redemptions", check_company=True, domain="[('type', 'in', ('bank', 'cash'))]",
+        help="Journal for orders paid with Shopify gift cards. Empty: those amounts stay open on the invoice for review.",
+    )
+    import_order_tags = fields.Boolean(string="Shopify Tags as Order Tags", default=True)
 
     # Product settings
     sync_translations = fields.Boolean(string="Sync Translations", help="Keep product text in step with Shopify's store languages.")

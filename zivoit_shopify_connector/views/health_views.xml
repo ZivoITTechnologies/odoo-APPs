@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_skip_list" model="ir.ui.view">
+        <field name="name">zivo.shopify.order.skip.list</field>
+        <field name="model">zivo.shopify.order.skip</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <header><button name="action_import_now" string="Import Now" type="object"/></header>
+                <field name="name"/>
+                <field name="instance_id"/>
+                <field name="reason"/>
+                <field name="permanent" string="Not Retried"/>
+                <field name="last_seen_at"/>
+                <button name="action_import_now" string="Import Now" type="object" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_order_skips" model="ir.actions.act_window">
+        <field name="name">Orders Not Imported</field>
+        <field name="res_model">zivo.shopify.order.skip</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Every Shopify order is in Odoo</p><p>Orders left out by your import rules are listed here with the reason.</p></field>
+    </record>
+    <record id="view_health_list" model="ir.ui.view">
+        <field name="name">zivo.shopify.health.list</field>
+        <field name="model">zivo.shopify.health</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="status == 'error'" decoration-warning="status == 'warning'">
+                <field name="instance_id"/>
+                <field name="area"/>
+                <field name="status" widget="badge" decoration-success="status == 'ok'" decoration-warning="status == 'warning'" decoration-danger="status == 'error'"/>
+                <field name="message"/>
+                <field name="fix"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_health" model="ir.actions.act_window">
+        <field name="name">Store Health</field>
+        <field name="res_model">zivo.shopify.health</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_store': 1}</field>
+    </record>
+    <record id="view_health_search" model="ir.ui.view">
+        <field name="name">zivo.shopify.health.search</field>
+        <field name="model">zivo.shopify.health</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="area"/>
+                <filter name="problems" string="Problems" domain="[('status', '!=', 'ok')]"/>
+                <filter name="group_store" string="Store" context="{'group_by': 'instance_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

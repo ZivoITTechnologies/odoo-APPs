@@ -53,3 +53,7 @@ access_zivo_shopify_language_user,zivo.shopify.language user,model_zivo_shopify_
 access_zivo_shopify_language_manager,zivo.shopify.language manager,model_zivo_shopify_language,zivoit_shopify_connector.group_manager,1,1,1,1
 access_zivo_shopify_collection_user,zivo.shopify.collection user,model_zivo_shopify_collection,zivoit_shopify_connector.group_user,1,0,0,0
 access_zivo_shopify_collection_manager,zivo.shopify.collection manager,model_zivo_shopify_collection,zivoit_shopify_connector.group_manager,1,1,1,1
+access_zivo_shopify_health_user,zivo.shopify.health user,model_zivo_shopify_health,zivoit_shopify_connector.group_user,1,0,0,0
+access_zivo_shopify_health_manager,zivo.shopify.health manager,model_zivo_shopify_health,zivoit_shopify_connector.group_manager,1,1,1,1
+access_zivo_shopify_order_skip_user,zivo.shopify.order.skip user,model_zivo_shopify_order_skip,zivoit_shopify_connector.group_user,1,0,0,0
+access_zivo_shopify_order_skip_manager,zivo.shopify.order.skip manager,model_zivo_shopify_order_skip,zivoit_shopify_connector.group_manager,1,1,1,1

@@ -144,4 +144,16 @@
         <field name="global" eval="True"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_zivo_shopify_health_company" model="ir.rule">
+        <field name="name">zivo.shopify.health multi-company</field>
+        <field name="model_id" ref="model_zivo_shopify_health"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_zivo_shopify_order_skip_company" model="ir.rule">
+        <field name="name">zivo.shopify.order.skip multi-company</field>
+        <field name="model_id" ref="model_zivo_shopify_order_skip"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

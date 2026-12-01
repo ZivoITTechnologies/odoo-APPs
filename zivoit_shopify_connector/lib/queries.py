@@ -209,7 +209,7 @@ query ZivoOrderLines($id: ID!, $cursor: String) {
   order(id: $id) {
     lineItems(first: 50, after: $cursor) {
       nodes {
-        id name title sku quantity currentQuantity requiresShipping taxable
+        id name title sku quantity currentQuantity requiresShipping taxable isGiftCard
         originalUnitPriceSet %(money)s
         totalDiscountSet %(money)s
         taxLines { title rate priceSet %(money)s }
@@ -570,6 +570,19 @@ mutation ZivoCollectionCreate($collection: CollectionCreateInput!) {
     userErrors { field message }
   }
 }"""
+
+ACCESS_SCOPES = """
+query ZivoAccessScopes {
+  currentAppInstallation { accessScopes { handle } }
+}"""
+
+ORDER_AUDIT = """
+query ZivoOrderAudit($query: String, $cursor: String) {
+  orders(first: 250, after: $cursor, query: $query, sortKey: CREATED_AT) {
+    nodes { id name }
+    %s
+  }
+}""" % PAGE_INFO
 
 ALL_DOCUMENTS = {
     name: value for name, value in globals().items()

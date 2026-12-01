@@ -11,6 +11,7 @@
                 <field name="company_id" groups="base.group_multi_company"/>
                 <field name="shop_plan"/>
                 <field name="state" widget="badge" decoration-success="state == 'connected'" decoration-danger="state in ('error', 'uninstalled')"/>
+                <field name="health_state" widget="badge" decoration-success="health_state == 'ok'" decoration-warning="health_state == 'warning'" decoration-danger="health_state == 'error'"/>
                 <field name="last_connected_at"/>
             </list>
         </field>
@@ -23,6 +24,7 @@
             <form string="Shopify Store">
                 <header>
                     <button name="action_test_connection" string="Test Connection" type="object" class="btn-primary"/>
+                    <button name="action_health_check" string="Health Check" type="object" invisible="state == 'draft'"/>
                     <button name="action_register_webhooks" string="Sync Webhooks" type="object" invisible="state != 'connected'"/>
                     <button name="action_import_products" string="Import Products" type="object" invisible="state != 'connected'"/>
                     <button name="action_import_orders" string="Import Orders" type="object" invisible="state != 'connected'"/>
@@ -41,6 +43,9 @@
                         <button name="action_open_jobs" type="object" class="oe_stat_button" icon="fa-tasks">
                             <field name="pending_job_count" widget="statinfo" string="In Queue"/>
                         </button>
+                        <button name="action_open_skips" type="object" class="oe_stat_button" icon="fa-filter">
+                            <field name="skip_count" widget="statinfo" string="Not Imported"/>
+                        </button>
                         <button name="action_open_failed_jobs" type="object" class="oe_stat_button" icon="fa-exclamation-circle">
                             <field name="failed_job_count" widget="statinfo" string="Failed"/>
                         </button>
@@ -49,6 +54,9 @@
                         <label for="name"/>
                         <h1><field name="name" placeholder="My Online Store"/></h1>
                         <field name="shop_url" widget="url" readonly="1" invisible="not shop_url"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="health_state != 'error'">
+                        <strong>Some checks need action.</strong> Open the Health tab for the fix of each one.
                     </div>
                     <notebook>
                         <page string="Connection" name="connection">
@@ -100,6 +108,7 @@
                                     <field name="team_id"/>
                                     <field name="user_id"/>
                                     <field name="auto_create_taxes"/>
+                                    <field name="import_order_tags"/>
                                     <field name="company_mode" widget="radio"/>
                                 </group>
                                 <group string="Technical Products">
@@ -107,6 +116,7 @@
                                     <field name="custom_item_product_id"/>
                                     <field name="tip_product_id"/>
                                     <field name="adjustment_product_id"/>
+                                    <field name="gift_card_product_id"/>
                                 </group>
                             </group>
                             <separator string="Workflows"/>
@@ -234,6 +244,7 @@
                                     <field name="payout_journal_id"/>
                                     <field name="fee_account_id"/>
                                     <field name="adjustment_account_id"/>
+                                    <field name="gift_card_journal_id"/>
                                 </group>
                             </group>
                             <button name="action_setup_accounting" string="Create Journal and Accounts" type="object" class="btn-secondary me-2"/>
@@ -246,18 +257,24 @@
                                     <field name="auto_import_products" widget="boolean_toggle"/>
                                     <field name="auto_import_checkouts" widget="boolean_toggle"/>
                                     <field name="auto_import_payouts" widget="boolean_toggle"/>
+                                    <field name="auto_audit_orders" widget="boolean_toggle"/>
+                                    <field name="audit_days" invisible="not auto_audit_orders"/>
                                 </group>
                                 <group string="Last Sync">
                                     <field name="last_order_sync"/>
                                     <field name="last_product_sync"/>
                                     <field name="last_customer_sync"/>
                                     <field name="last_checkout_sync"/>
+                                    <field name="last_audit_at"/>
+                                    <field name="last_audit_checked"/>
+                                    <field name="last_audit_missing"/>
                                 </group>
                             </group>
                             <div class="mb-3">
                                 <button name="action_import_markets" string="Import Markets" type="object" class="btn-secondary me-2"/>
                                 <button name="action_import_segments" string="Import Segments" type="object" class="btn-secondary me-2"/>
-                                <button name="action_import_checkouts" string="Import Checkouts" type="object" class="btn-secondary"/>
+                                <button name="action_import_checkouts" string="Import Checkouts" type="object" class="btn-secondary me-2"/>
+                                <button name="action_audit_orders" string="Run Missing-Order Audit" type="object" class="btn-secondary"/>
                             </div>
                             <separator string="Webhooks"/>
                             <field name="webhook_ids">
@@ -267,6 +284,23 @@
                                     <field name="remote_gid"/>
                                     <field name="received_count"/>
                                     <field name="last_received_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Health" name="health">
+                            <group>
+                                <group>
+                                    <field name="health_state" widget="badge" decoration-success="health_state == 'ok'" decoration-warning="health_state == 'warning'" decoration-danger="health_state == 'error'"/>
+                                    <field name="health_checked_at"/>
+                                </group>
+                            </group>
+                            <button name="action_health_check" string="Run Health Check" type="object" class="btn-primary mb-2"/>
+                            <field name="health_ids" readonly="1">
+                                <list decoration-danger="status == 'error'" decoration-warning="status == 'warning'">
+                                    <field name="area" width="140px"/>
+                                    <field name="status" width="110px" widget="badge" decoration-success="status == 'ok'" decoration-warning="status == 'warning'" decoration-danger="status == 'error'"/>
+                                    <field name="message"/>
+                                    <field name="fix"/>
                                 </list>
                             </field>
                         </page>

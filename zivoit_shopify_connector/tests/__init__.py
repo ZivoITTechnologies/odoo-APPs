@@ -5,3 +5,4 @@ from . import test_orders
 from . import test_after_sale
 from . import test_ai_queue_security
 from . import test_collections_languages
+from . import test_health_upgrades

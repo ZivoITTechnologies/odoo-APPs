@@ -13,3 +13,4 @@ from . import payout
 from . import commerce
 from . import ai_features
 from . import dashboard
+from . import health

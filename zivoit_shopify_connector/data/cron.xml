@@ -64,6 +64,22 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <record id="cron_audit_orders" model="ir.cron">
+        <field name="name">Shopify: Missing-Order Audit</field>
+        <field name="model_id" ref="model_zivo_shopify_instance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_audit_orders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="cron_health_check" model="ir.cron">
+        <field name="name">Shopify: Store Health Check</field>
+        <field name="model_id" ref="model_zivo_shopify_instance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_health_check()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
     <record id="cron_cleanup" model="ir.cron">
         <field name="name">Shopify: Clean Old Jobs</field>
         <field name="model_id" ref="model_zivo_shopify_job"/>

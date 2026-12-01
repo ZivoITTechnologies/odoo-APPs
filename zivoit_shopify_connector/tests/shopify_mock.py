@@ -22,6 +22,13 @@ if _path and os.path.exists(_path):
     except ImportError:
         SCHEMA = None
 
+# The next quarterly API version, to prove the queries keep working after an upgrade.
+NEXT_SCHEMA = None
+_next = os.environ.get("ZIVO_SHOPIFY_SCHEMA_NEXT")
+if SCHEMA is not None and _next and os.path.exists(_next):
+    with open(_next) as handle:
+        NEXT_SCHEMA = build_client_schema(json.load(handle)["data"])
+    NEXT_SCHEMA._validation_errors = []
 
 
 def estimate_cost(schema, document):
@@ -140,10 +147,11 @@ def make_product(gid, title, variants, options=None, status="ACTIVE", metafields
     }
 
 
-def make_line(gid, variant_gid, qty=2, price=100.0, sku="SKU-1", discount=0.0, tax_rate=0.18, tax=36.0, current=None, name="Blue Tee"):
+def make_line(gid, variant_gid, qty=2, price=100.0, sku="SKU-1", discount=0.0, tax_rate=0.18, tax=36.0, current=None, name="Blue Tee", gift_card=False):
     return {
         "id": f"gid://shopify/LineItem/{gid}", "name": name, "title": name, "sku": sku, "quantity": qty,
-        "currentQuantity": qty if current is None else current, "requiresShipping": True, "taxable": True,
+        "currentQuantity": qty if current is None else current, "requiresShipping": not gift_card, "taxable": not gift_card,
+        "isGiftCard": gift_card,
         "originalUnitPriceSet": money(price), "totalDiscountSet": money(discount),
         "taxLines": [{"title": "GST", "rate": tax_rate, "priceSet": money(tax)}] if tax_rate else [],
         "variant": {"id": f"gid://shopify/ProductVariant/{variant_gid}"} if variant_gid else None,
@@ -226,6 +234,11 @@ class ShopifyMock:
         self.token_requests = 0
         self.bad_token = None
         self.collections = []
+        self.scopes = [
+            "write_products", "write_inventory", "read_locations", "write_orders", "read_all_orders", "write_customers",
+            "write_merchant_managed_fulfillment_orders", "write_assigned_fulfillment_orders", "write_returns", "write_order_edits",
+            "read_shopify_payments_payouts", "read_markets", "write_publications", "write_translations", "read_locales",
+        ]
         self.locales = [{"locale": "en", "name": "English", "primary": True, "published": True}]
         self.translations = {}
         self.outdated = set()
@@ -383,6 +396,12 @@ class ShopifyMock:
         if order and order["returns"]["nodes"]:
             order = {**order, "returnStatus": "RETURN_REQUESTED"}
         return {"order": order}
+
+    def op_ZivoAccessScopes(self, _v):
+        return {"currentAppInstallation": {"accessScopes": [{"handle": scope} for scope in self.scopes]}}
+
+    def op_ZivoOrderAudit(self, v):
+        return {"orders": nodes([{"id": order["id"], "name": order["name"]} for order in self.orders.values()])}
 
     def op_ZivoOrderLines(self, v):
         return {"order": {"lineItems": self.orders[v["id"]]["lineItems"]}}

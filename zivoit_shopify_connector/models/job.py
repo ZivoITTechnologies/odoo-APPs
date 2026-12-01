@@ -29,6 +29,7 @@ JOB_TYPES = [
     ("import_collections", "Import Collections"),
     ("import_translations", "Import Translations"),
     ("export_translations", "Export Translations"),
+    ("audit_orders", "Missing-Order Audit"),
     ("import_customers", "Import Customers (page)"),
     ("import_customer", "Import Customer"),
     ("export_customer", "Export Customer"),

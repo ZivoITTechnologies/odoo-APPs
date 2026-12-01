@@ -68,6 +68,11 @@ class ZivoShopifySetupWizard(models.TransientModel):
         if self.import_markets:
             instance.action_import_markets()
             done.append(self.env._("Market import queued"))
+        instance._run_health_check()
+        problems = instance.health_ids.filtered(lambda h: h.status != "ok")
+        done.append(self.env._("Health check: %s item(s) to review", len(problems)) if problems else self.env._("Health check: all clear"))
+        for line in problems:
+            done.append(f"  - {line.area}: {line.message}")
         self.write({"step": "done", "summary": "\n".join(done)})
         return self._reopen()
 

@@ -35,6 +35,7 @@ class ZivoShopifyTransaction(models.Model):
     currency_id = fields.Many2one(related="order_id.currency_id")
     fee = fields.Float(digits=(16, 4))
     payment_id = fields.Many2one("account.payment", ondelete="set null", index=True)
+    gift_card_flagged = fields.Boolean(readonly=True)
 
     _gid_unique = models.Constraint("UNIQUE(order_id, shopify_gid)", "Transaction already imported.")
 
@@ -61,6 +62,12 @@ class SaleOrder(models.Model):
     zivo_risk_hold = fields.Boolean(string="On Risk Hold", copy=False, tracking=True)
     zivo_routing_note = fields.Char(string="Routing Decision", copy=False, readonly=True)
     zivo_market_id = fields.Many2one("zivo.shopify.market", string="Market", copy=False, readonly=True)
+    zivo_discount_codes = fields.Char(string="Discount Codes", copy=False, readonly=True)
+    zivo_po_number = fields.Char(string="Customer PO", copy=False, readonly=True)
+    zivo_gift_card_open = fields.Float(
+        string="Gift Card Amount to Review", copy=False, readonly=True,
+        help="Paid with a Shopify gift card while no gift card journal is set on the store.",
+    )
 
     _zivo_gid_unique = models.Constraint("UNIQUE(zivo_instance_id, zivo_shopify_gid)", "This Shopify order was already imported.")
 
@@ -137,6 +144,8 @@ class SaleOrder(models.Model):
     @api.model
     def _zivo_line_product(self, instance, line):
         Variant = self.env["zivo.shopify.variant"]
+        if line.get("isGiftCard"):
+            return instance.gift_card_product_id or self.env.ref("zivoit_shopify_connector.product_gift_card")
         gid = (line.get("variant") or {}).get("id")
         if not gid:
             return instance.custom_item_product_id
@@ -320,6 +329,7 @@ class SaleOrder(models.Model):
             vals["name"] = f"{instance.order_prefix or ''}{node['name'].lstrip('#')}"
         order = self.with_company(instance.company_id).with_context(mail_create_nosubscribe=True).create(vals)
         order._zivo_check_total(node)
+        order._zivo_apply_tags(node)
         if instance.routing_allow_split and "best partial" in (note or ""):
             Routing = self.env["zivo.shopify.routing.rule"]
             used = Routing._zivo_split_lines(instance, order, Routing._zivo_candidates(instance))
@@ -336,8 +346,22 @@ class SaleOrder(models.Model):
             "zivo_sales_channel": node.get("sourceName"),
             "zivo_gateways": ", ".join(node.get("paymentGatewayNames") or []),
             "zivo_tags": ", ".join(node.get("tags") or []),
+            "zivo_discount_codes": ", ".join(node.get("discountCodes") or []) or False,
+            "zivo_po_number": node.get("poNumber") or False,
             "zivo_updated_at": parse_dt(node.get("updatedAt")),
         }
+
+    def _zivo_apply_tags(self, node):
+        """Mirror Shopify order tags as Odoo order tags, keeping tags added in Odoo."""
+        Tag = self.env["crm.tag"]
+        for order in self.filtered(lambda o: o.zivo_instance_id.import_order_tags):
+            tags = Tag
+            for name in node.get("tags") or []:
+                name = name.strip()[:64]
+                if name:
+                    tags |= Tag.search([("name", "=ilike", name)], limit=1) or Tag.create({"name": name})
+            if tags - order.tag_ids:
+                order.tag_ids = [Command.link(tag.id) for tag in tags - order.tag_ids]
 
     def _zivo_check_total(self, node):
         """Absorb rounding, and report anything larger than the store tolerance."""
@@ -497,6 +521,18 @@ class SaleOrder(models.Model):
                 continue
             if not record:
                 record = Transaction.create(self._zivo_transaction_vals(data))
+            journal = workflow.payment_journal_id
+            if (data.get("gateway") or "").lower() == "gift_card":
+                # Gift card money was collected when the card was sold; it never reaches a payout.
+                journal = self.zivo_instance_id.gift_card_journal_id
+                if not journal:
+                    if not record.gift_card_flagged:
+                        record.gift_card_flagged = True
+                        self.zivo_gift_card_open += record.amount
+                        self.message_post(body=self.env._(
+                            "%(amount)s %(currency)s was paid with a Shopify gift card. Set a gift card journal on the "
+                            "store to register it automatically.", amount=record.amount, currency=self.currency_id.name))
+                    continue
             invoices = self.invoice_ids.filtered(
                 lambda m: m.state == "posted" and m.move_type == "out_invoice" and m.payment_state in ("not_paid", "partial", "in_payment"))
             lines = invoices.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable" and not l.reconciled)
@@ -508,7 +544,7 @@ class SaleOrder(models.Model):
             wizard = self.env["account.payment.register"].with_context(
                 active_model="account.move.line", active_ids=lines.ids,
             ).create({
-                "journal_id": workflow.payment_journal_id.id,
+                "journal_id": journal.id,
                 "amount": amount,
                 "currency_id": self.currency_id.id,
                 "payment_date": (parse_dt(data.get("processedAt")) or fields.Datetime.now()).date(),
@@ -537,6 +573,7 @@ class SaleOrder(models.Model):
     def _zivo_refresh(self, node):
         self.ensure_one()
         self.write(self._zivo_header_vals(node))
+        self._zivo_apply_tags(node)
         if node.get("cancelledAt"):
             self._zivo_apply_cancel(node)
             return
@@ -759,4 +796,5 @@ class ZivoShopifyInstanceOrders(models.Model):
         if not node:
             return "Order no longer exists on Shopify"
         order, status = self.env["sale.order"].with_company(self.company_id)._zivo_import_order(self, node)
+        self.env["zivo.shopify.order.skip"]._record(self, node, order, status)
         return f"{order.name or node['name']}: {status}"

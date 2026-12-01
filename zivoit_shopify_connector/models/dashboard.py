@@ -121,6 +121,8 @@ class ZivoShopifyDashboard(models.AbstractModel):
         rising = Forecast.search([("instance_id", "in", ids), ("trend_percent", ">=", 40), ("risk", "in", ("ok", "warning"))], limit=2, order="trend_percent desc")
         for row in rising:
             insights.append({"kind": "success", "title": f"{row.product_id.display_name} demand up {row.trend_percent:.0f}%", "detail": "Compared with the previous 14 days."})
+        for store in instances.filtered(lambda s: s.health_state == "error"):
+            insights.insert(0, {"kind": "danger", "title": f"{store.name}: setup needs action", "detail": "Open the store's Health tab for the fix."})
         if not insights:
             insights.append({"kind": "success", "title": "All clear", "detail": "No stock, risk or sync issue needs attention."})
         return insights[:7]

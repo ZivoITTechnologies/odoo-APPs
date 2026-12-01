@@ -27,6 +27,9 @@
                             <field name="zivo_sales_channel"/>
                             <field name="zivo_gateways"/>
                             <field name="zivo_tags"/>
+                            <field name="zivo_discount_codes" invisible="not zivo_discount_codes"/>
+                            <field name="zivo_po_number" invisible="not zivo_po_number"/>
+                            <field name="zivo_gift_card_open" invisible="zivo_gift_card_open == 0"/>
                             <field name="zivo_market_id"/>
                             <field name="zivo_routing_note"/>
                             <field name="zivo_amount_mismatch" invisible="zivo_amount_mismatch == 0"/>

@@ -1,6 +1,6 @@
 {
     "name": "Shopify Odoo Connector AI | Two-Way Sync, Payouts, Smart Routing | ZivoIT",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Sales/Sales",
     "summary": "AI-enabled Shopify connector on GraphQL: products, stock, orders, fulfilment, refunds, "
                "returns, payouts, markets, webhooks, smart warehouse routing and a live dashboard.",
@@ -29,6 +29,7 @@
         "views/finance_views.xml",
         "views/config_views.xml",
         "views/ai_views.xml",
+        "views/health_views.xml",
         "views/menus.xml",
     ],
     "assets": {
