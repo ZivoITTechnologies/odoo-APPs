@@ -2,7 +2,7 @@
 # Part of ZivoIT Technologies. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Event Connect AI: Headless Events API, WordPress, Private Events and Equipment Booking',
-    'version': '19.0.2.0.0',
+    'version': '19.0.2.0.1',
     'summary': 'AI-powered Odoo Events: AI event writer, natural-language search, booking approval assistant, '
                'survey insights, document assistant and security alerts (OpenAI, Claude, Gemini or Ollama). '
                'Headless REST API with signed webhooks for WordPress, IP-restricted and invitation-only events, '

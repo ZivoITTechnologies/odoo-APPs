@@ -59,10 +59,10 @@
                         </group>
                     </group>
                     <div class="alert alert-info" role="alert">
-                        Every delivery is a JSON <code>POST</code> signed with
-                        <code>X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</code> and carries
-                        <code>X-Zivo-Topic</code>, <code>X-Zivo-Delivery</code> and <code>X-Zivo-Timestamp</code> headers.
-                        Failed deliveries are retried automatically (1, 5, 15, 60, 240 minutes…).
+                        Odoo notifies this address automatically whenever an event, registration or booking changes, so your
+                        website refreshes within seconds. Each notification is digitally signed with the <b>Signing Secret</b>,
+                        so your website can confirm it really came from Odoo. Failed notifications are retried automatically.
+                        Use <b>Send Test Ping</b> to check the connection.
                     </div>
                 </sheet>
                 <chatter/>

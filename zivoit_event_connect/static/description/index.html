@@ -32,7 +32,7 @@
     One app that closes the gaps found in almost every Odoo Events project for associations, universities, corporates,
     chambers of commerce and event agencies: <b>the public website runs on WordPress</b>, <b>some events must stay private</b>,
     <b>equipment has to be reserved and approved</b>, <b>event files need version control</b>, <b>auditors ask for a change log</b>
-    and <b>long forms must be finished later</b>. It depends only on free Community apps (Events, Website Events, Surveys),
+    and <b>long forms must be finished later</b>. It is built entirely on free Odoo Community apps (Events, Website, Surveys and their standard dependencies),
     so no Enterprise Documents, Approvals or Appointments licence is required.
   </p>
 </div>
@@ -40,7 +40,7 @@
 <!-- ============================== SECTION 01 ============================== -->
 <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#1f6feb;">SECTION 01</div>
 <h2 style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#0b1f4b;font-weight:800;font-size:28px;margin:4px 0 14px;">Why this app: the fit-gap</h2>
-<p style="color:#1f2937;">Built from a real 40-user Odoo Events tender and a review of the Odoo App Store. Standard Odoo covers a lot, but these are the gaps clients keep paying custom development for.</p>
+<p style="color:#1f2937;">Designed around requirements we see repeatedly in Odoo Events implementations, and checked against what the Odoo App Store already offers. Standard Odoo covers a lot; these are the gaps organisations usually pay custom development to close.</p>
 <div class="table-responsive">
 <table class="table table-bordered" style="font-size:14px;color:#1f2937;">
   <thead>
@@ -58,12 +58,12 @@
     <tr><td><b>Equipment booking</b> by time slot, without pricing, with approval</td><td>Appointments (Enterprise): people and rooms, no quantity-based approval</td><td>Separate booking apps, often built around prices and e-commerce</td><td style="background-color:#e7f6ec;color:#14532d;"><b>Included:</b> quantity-aware slot engine, consecutive slot picker, approvers, activities, calendar and portal</td></tr>
     <tr><td><b>A folder per event</b> with version history</td><td>Documents (Enterprise): no event folder, no version list</td><td>Not available</td><td style="background-color:#e7f6ec;color:#14532d;"><b>Included:</b> event folder with sub-folders, locked versions, restore and a download log</td></tr>
     <tr><td><b>Audit log</b> with old and new values</td><td>Chatter tracking on some fields only</td><td>Generic audit apps</td><td style="background-color:#e7f6ec;color:#14532d;"><b>Included:</b> read-only log with user, IP address, and old and new values for events, bookings, documents, invitations and the API</td></tr>
-    <tr><td><b>Save and continue later</b> for surveys, including anonymous respondents</td><td>Resume works only in the same browser</td><td>Designed for internal users</td><td style="background-color:#e7f6ec;color:#14532d;"><b>Included:</b> saves without blocking on required questions, resume link, short resume code and "email me the link"</td></tr>
+    <tr><td><b>Save and continue later</b> for surveys, including anonymous respondents</td><td>Resume works only in the same browser</td><td>Designed for internal users</td><td style="background-color:#e7f6ec;color:#14532d;"><b>Included:</b> saves without blocking on required questions, resume link, short resume code and an "Email me the link" option</td></tr>
     <tr><td><b>AI assistance</b> for event teams</td><td>Odoo AI app (Enterprise only)</td><td>Single-purpose AI writers</td><td style="background-color:#e7f6ec;color:#14532d;"><b>Included:</b> six AI assistants on Community, with your choice of provider</td></tr>
   </tbody>
 </table>
 </div>
-<p style="font-size:13px;color:#4b5563;">Outgoing e-mail servers such as Amazon SES, Email Marketing, Contacts and data migration are handled by standard Odoo and are intentionally not duplicated.</p>
+<p style="font-size:13px;color:#4b5563;">Outgoing email servers such as Amazon SES, Email Marketing, Contacts and data migration are handled by standard Odoo and are intentionally not duplicated.</p>
 
 <!-- ============================== SECTION 02: AI ============================== -->
 <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#1f6feb;margin-top:44px;">SECTION 02</div>
@@ -87,7 +87,7 @@
     </tr>
   </thead>
   <tbody>
-    <tr><td><b style="color:#0b1f4b;">1. AI Event Writer</b></td><td>Turns a few bullet points into a subtitle, website description, SEO title and meta description, a personal invitation e-mail and a social media post, in any language and tone. It never invents prices, speakers or facts.</td><td>Marketing</td></tr>
+    <tr><td><b style="color:#0b1f4b;">1. AI Event Writer</b></td><td>Turns a few bullet points into a subtitle, website description, SEO title and meta description, a personal invitation email and a social media post, in any language and tone. It never invents prices, speakers or facts.</td><td>Marketing</td></tr>
     <tr><td><b style="color:#0b1f4b;">2. Natural-language search</b></td><td>A visitor types "HR workshops in Hyderabad next month" and gets matching events. The API converts the sentence into department, date, city, tag and type filters, and falls back to keyword search when AI is off.</td><td>Website visitors</td></tr>
     <tr><td><b style="color:#0b1f4b;">3. Booking approval assistant</b></td><td>Calculates the facts first (free units, competing requests, weekly usage, requester history, linked event), then recommends approve, approve fewer units, reschedule or reject, with alternatives. It never approves more units than are free, and an AI error never blocks a booking.</td><td>Approvers</td></tr>
     <tr><td><b style="color:#0b1f4b;">4. Survey insights</b></td><td>Produces an executive summary, a sentiment split, themes with example quotes and recommendations from free-text answers. Anonymous answers can be excluded, and one click reminds respondents who saved a survey but never came back.</td><td>Managers</td></tr>
@@ -99,10 +99,10 @@
 
 <img src="screenshots/ai_01_writer_result.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;margin-top:8px;" alt="AI Event Writer results"/>
 <p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">AI Event Writer: website description, subtitle and SEO tags generated from a short brief.</p>
-<img src="screenshots/ai_01b_writer_invite.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="AI invitation e-mail"/>
-<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">A personal invitation e-mail, ready to apply to the event.</p>
-<img src="screenshots/ai_10_search_api.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="AI natural-language search API"/>
-<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Natural-language search: the API shows how the sentence was interpreted and returns the matching events.</p>
+<img src="screenshots/ai_01b_writer_invite.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="AI invitation email"/>
+<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">A personal invitation email, ready to apply to the event.</p>
+<img src="screenshots/ai_10_search_showcase.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="AI natural-language event search"/>
+<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Natural-language search: a visitor asks in plain English, AI picks the right filters and the matching events appear on your website.</p>
 <img src="screenshots/ai_02_booking_assistant.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="AI booking approval assistant"/>
 <p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Booking approval assistant: recommendation, confidence, reasoning and alternatives. The approver decides.</p>
 <img src="screenshots/ai_03_booking_list.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="AI recommendations in the approval list"/>
@@ -123,45 +123,23 @@
 <!-- ============================== SECTION 03: HEADLESS ============================== -->
 <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#1f6feb;margin-top:44px;">SECTION 03</div>
 <h2 style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#0b1f4b;font-weight:800;font-size:28px;margin:4px 0 14px;">Headless Events API and WordPress webhooks</h2>
-<div class="row">
-  <div class="col-md-6">
-    <ul style="color:#1f2937;line-height:1.8;">
-      <li>API clients with keys, allowed website origins (CORS), department and website scope, and usage counters</li>
-      <li>Filters for department, tag, event type, date range, keyword, upcoming or past events and recent changes, with sorting and pagination</li>
-      <li>Event details by ID or SEO-friendly slug, including tickets, seats and both local and UTC dates</li>
-      <li>Website registrations through the API, respecting seats and tickets</li>
-      <li>iCal calendar feed for Outlook, Google Calendar and Apple Calendar</li>
-      <li>Webhooks when events are created, updated, published, unpublished or deleted, and for registrations and bookings</li>
-      <li>HMAC-SHA256 signatures, timestamps, delivery IDs, automatic retries (after 1, 5, 15, 60 and 240 minutes), a delivery log and a test ping button</li>
-    </ul>
-  </div>
-  <div class="col-md-6">
-<pre style="background-color:#0b1f4b;color:#e2e8f0;border-radius:10px;padding:16px;font-size:12.5px;line-height:1.55;font-family:Consolas,Menlo,'Courier New',monospace;">curl -H "X-API-Key: zec_..." \
-  "https://erp.example.com/api/zivo/v1/events?department=hr&amp;limit=10"
-
-GET  /api/zivo/v1/ping
-GET  /api/zivo/v1/events
-GET  /api/zivo/v1/events/&lt;id or slug&gt;
-GET  /api/zivo/v1/search?query=...      (AI)
-POST /api/zivo/v1/events/&lt;id&gt;/registrations
-GET  /api/zivo/v1/departments
-GET  /api/zivo/v1/tags
-GET  /api/zivo/v1/calendar.ics
-
-Webhook headers:
-X-Zivo-Topic: event.updated
-X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</pre>
-  </div>
+<p style="color:#1f2937;">Connect any website to Odoo securely with an API key per website, an allowed-address list and a scope (departments, website, restricted or unpublished events). Usage is counted for every client.</p>
+<div class="row g-3" style="margin-bottom:18px;">
+<div class="col-md-4"><div style="border:1px solid #d5deef;border-top:4px solid #1f6feb;border-radius:10px;padding:16px;height:100%;background-color:#ffffff;"><b style="color:#0b1f4b;">List and filter events</b><br/><span style="font-size:14px;color:#1f2937;">By department, tag, event type, date range, keyword, upcoming or past, with sorting and pages.</span></div></div>
+<div class="col-md-4"><div style="border:1px solid #d5deef;border-top:4px solid #1f6feb;border-radius:10px;padding:16px;height:100%;background-color:#ffffff;"><b style="color:#0b1f4b;">Event details</b><br/><span style="font-size:14px;color:#1f2937;">Full description, tickets, seats and local times, by ID or by a search-friendly web address.</span></div></div>
+<div class="col-md-4"><div style="border:1px solid #d5deef;border-top:4px solid #1f6feb;border-radius:10px;padding:16px;height:100%;background-color:#ffffff;"><b style="color:#0b1f4b;">AI search</b><br/><span style="font-size:14px;color:#1f2937;">Visitors ask in plain English; AI converts the question into the right filters.</span></div></div>
+<div class="col-md-4"><div style="border:1px solid #d5deef;border-top:4px solid #1f6feb;border-radius:10px;padding:16px;height:100%;background-color:#ffffff;"><b style="color:#0b1f4b;">Online registration</b><br/><span style="font-size:14px;color:#1f2937;">Your website registers attendees directly in Odoo, respecting seats and tickets.</span></div></div>
+<div class="col-md-4"><div style="border:1px solid #d5deef;border-top:4px solid #1f6feb;border-radius:10px;padding:16px;height:100%;background-color:#ffffff;"><b style="color:#0b1f4b;">Calendar feed</b><br/><span style="font-size:14px;color:#1f2937;">Visitors subscribe in Outlook, Google Calendar or Apple Calendar.</span></div></div>
+<div class="col-md-4"><div style="border:1px solid #d5deef;border-top:4px solid #1f6feb;border-radius:10px;padding:16px;height:100%;background-color:#ffffff;"><b style="color:#0b1f4b;">Instant website refresh</b><br/><span style="font-size:14px;color:#1f2937;">Signed notifications with automatic retries and a delivery log update your website within seconds.</span></div></div>
 </div>
 <div style="background-color:#f5f8ff;border:1px solid #d5deef;border-radius:10px;padding:16px 20px;margin:10px 0 22px;color:#1f2937;">
-  <b style="color:#0b1f4b;">WordPress plugin included</b> (<code>static/wordpress/zivoit-event-connect.zip</code>): a settings page, the
-  <code>[zivo_events limit="6" department="hr"]</code> and <code>[zivo_event id="12"]</code> shortcodes, and a signed webhook
-  receiver that refreshes the website cache as soon as an event changes in Odoo.
+  <b style="color:#0b1f4b;">WordPress plugin included:</b> install it, paste your API key, and place an event list or a single event on any
+  page with a simple shortcode. The plugin also receives Odoo's signed notifications and refreshes the page as soon as an event changes.
 </div>
 <img src="screenshots/03_api_client.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="API client"/>
-<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">API client with key, allowed origins and scope.</p>
+<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">API client: key, allowed website addresses, scope and step-by-step connection guide.</p>
 <img src="screenshots/04_webhook.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Webhook configuration"/>
-<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Webhook configuration with signing secret, topics and retry settings.</p>
+<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Website notifications: signed, retried automatically and testable with one click.</p>
 <img src="screenshots/05_webhook_deliveries.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Webhook delivery log"/>
 <p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Delivery log with status, attempts and response codes.</p>
 
@@ -177,7 +155,7 @@ X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</pre>
 <img src="screenshots/01_event_access_tab.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Event access rules"/>
 <p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Access rule, headless API settings and invitations on the event form.</p>
 <img src="screenshots/18_invite_wizard.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Invite contacts"/>
-<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Invite contacts, whole departments or extra e-mail addresses in one step.</p>
+<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Invite contacts, whole departments or extra email addresses in one step.</p>
 <img src="screenshots/14_private_event.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Private event page"/>
 <p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">What visitors without access see.</p>
 <img src="screenshots/02_event_list.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Events with departments and access rules"/>
@@ -188,9 +166,9 @@ X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</pre>
 <h2 style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#0b1f4b;font-weight:800;font-size:28px;margin:4px 0 14px;">Equipment booking with time slots and approvals</h2>
 <ul style="color:#1f2937;line-height:1.8;">
   <li>Projectors, microphones, laptops, cameras, booths and vehicles, each with quantity, location, time zone, opening days and hours, slot length, minimum notice, booking horizon and a maximum number of slots</li>
-  <li>A self-service <b>/equipment</b> page for employees and portal users: pick a date, select consecutive slots, the quantity, the event and the purpose. <b>No prices and no shopping cart.</b></li>
+  <li>A self-service equipment booking page for employees and portal users: pick a date, select consecutive slots, the quantity, the event and the purpose. <b>No prices and no shopping cart.</b></li>
   <li>An availability engine based on peak usage, so a unit is never double-booked</li>
-  <li>Approvers per item, the department manager or an approver group, with to-do activities, e-mail notifications, rejection reasons and a "returned" status. Items that need no approval are confirmed instantly.</li>
+  <li>Approvers per item, the department manager or an approver group, with to-do activities, email notifications, rejection reasons and a "returned" status. Items that need no approval are confirmed instantly.</li>
   <li>Smart suggestions on the booking page when an item is fully booked: similar equipment that is free on the same day</li>
   <li>Calendar, list and pivot reports, with bookings linked to events</li>
 </ul>
@@ -226,23 +204,23 @@ X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</pre>
 <ul style="color:#1f2937;line-height:1.8;">
   <li>One checkbox per survey; works with one-page, page-per-section and page-per-question layouts</li>
   <li>Saves the current page <b>without blocking on required questions</b> and reopens exactly where the respondent stopped</li>
-  <li>A personal resume link, a short resume code (for example ABCD-1234), an "Email me the link" button and a public <code>/survey-resume</code> page, with a configurable validity period</li>
+  <li>A personal resume link, a short resume code (for example ABCD-1234), an "Email me the link" button and a public resume page, with a configurable validity period</li>
   <li>A "Saved for later" counter on each survey, so you can follow up on unfinished answers</li>
 </ul>
 <img src="screenshots/16_survey_save_later.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Save and continue later button"/>
 <p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">The "Save and continue later" button on a survey page.</p>
 <img src="screenshots/16b_survey_saved.jpg" class="img-fluid" style="border-radius:10px;border:1px solid #e5e7eb;" alt="Resume code page"/>
-<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Confirmation page with resume code, personal link and e-mail option.</p>
+<p style="font-size:13px;color:#4b5563;margin:6px 0 22px;">Confirmation page with resume code, personal link and email option.</p>
 
 <!-- ============================== SECTION 08: SETUP ============================== -->
 <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#1f6feb;margin-top:44px;">SECTION 08</div>
 <h2 style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#0b1f4b;font-weight:800;font-size:28px;margin:4px 0 14px;">Set up in a few minutes</h2>
 <ol style="color:#1f2937;line-height:1.9;">
-  <li>Install <b>ZivoIT Event Connect AI</b>. It depends on Events, Website Events and Surveys.</li>
+  <li>Install <b>ZivoIT Event Connect AI</b>. It uses the standard Events, Website and Surveys apps.</li>
   <li>Go to <i>Events / Configuration / Event Connect / Departments</i> and create your departments and members.</li>
   <li>Under <i>Headless API Clients</i>, create a client and copy its key and allowed origin.</li>
-  <li>Under <i>Webhooks</i>, enter your website URL (for example <code>/wp-json/zivo/v1/webhook</code>) and secret, then click <b>Send Test Ping</b>.</li>
-  <li>Under <i>Equipment Booking / Configuration / Equipment</i>, add items, opening hours and approvers. Employees book from <code>/equipment</code>.</li>
+  <li>Under <i>Webhooks</i>, enter your website address and signing secret, then click <b>Send Test Ping</b>.</li>
+  <li>Under <i>Equipment Booking / Configuration / Equipment</i>, add items, opening hours and approvers. Employees then book from the website or portal.</li>
   <li>On any survey, tick <b>Save and Continue Later</b>.</li>
   <li>In <i>Settings / Events / Event Connect AI</i>, choose a provider, paste your key, click <b>Test Connection</b> and select the AI features you want.</li>
 </ol>
@@ -258,9 +236,9 @@ X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</pre>
 <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:#1f6feb;margin-top:36px;">SECTION 09</div>
 <h2 style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#0b1f4b;font-weight:800;font-size:28px;margin:4px 0 14px;">Frequently asked questions</h2>
 <p style="color:#1f2937;"><b style="color:#0b1f4b;">Does it need Odoo Enterprise?</b><br/>No. It runs on Community and Enterprise, on Odoo.sh and on-premise.</p>
-<p style="color:#1f2937;"><b style="color:#0b1f4b;">Does the AI send our data to a third party?</b><br/>Only when a user clicks an AI action, or when you enable an automatic option, and only to the provider you configure. To keep everything in-house, use an on-premise OpenAI-compatible model such as Ollama. AI is off until you enable it. Survey analysis sends only question titles and answer text, never the respondent's name or e-mail address, and anonymous answers can be excluded completely.</p>
+<p style="color:#1f2937;"><b style="color:#0b1f4b;">Does the AI send our data to a third party?</b><br/>Only when a user clicks an AI action, or when you enable an automatic option, and only to the provider you configure. To keep everything in-house, use an on-premise OpenAI-compatible model such as Ollama. AI is off until you enable it. Survey analysis sends only question titles and answer text, never the respondent's name or email address, and anonymous answers can be excluded completely.</p>
 <p style="color:#1f2937;"><b style="color:#0b1f4b;">Who pays for AI usage?</b><br/>You use your own provider account. The AI usage log shows the tokens used per feature and per user.</p>
-<p style="color:#1f2937;"><b style="color:#0b1f4b;">Is the IP restriction reliable behind a proxy?</b><br/>Yes. When Odoo runs with <code>proxy_mode = True</code>, the real visitor IP address is used.</p>
+<p style="color:#1f2937;"><b style="color:#0b1f4b;">Is the IP restriction reliable behind a proxy?</b><br/>Yes. When Odoo is configured in proxy mode, as is standard behind a load balancer, the real visitor IP address is used.</p>
 <p style="color:#1f2937;"><b style="color:#0b1f4b;">Can I use the API without WordPress?</b><br/>Yes. Any website, mobile app, Next.js or Webflow site, or automation tool such as n8n or Make can use the JSON API and webhooks.</p>
 <p style="color:#1f2937;"><b style="color:#0b1f4b;">Is there a charge for booking equipment?</b><br/>No. Equipment booking is intentionally free of prices; it is an internal reservation and approval workflow.</p>
 
@@ -269,11 +247,12 @@ X-Zivo-Signature: sha256=HMAC(secret, timestamp + "." + body)</pre>
   <div style="margin-bottom:10px;"><img src="zivo_logo.png" alt="ZIVO IT" style="height:80px;width:auto;display:block;"/></div>
   <h2 style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;font-weight:800;font-size:28px;margin:6px 0 8px;">Let's Talk</h2>
   <p style="color:#e2e8f0;font-size:15px;max-width:780px;">
-    We are an official Odoo Partner. Need help with installation, WordPress integration, AI setup, data migration from your
-    booking tool or e-mail platform, or a custom extension? Our team is ready to help.
+    ZivoIT Technologies is an official Odoo Partner. Our consultants can install and configure Event Connect AI, connect your
+    WordPress website, set up your AI provider, migrate data from your current booking or email platform, and build extensions
+    tailored to your organisation. Contact us for a personalised demonstration.
   </p>
   <p style="font-size:15px;margin:0;color:#e2e8f0;">
-    E-mail: <a href="mailto:info@zivoit.com" style="color:#7dd3fc;">info@zivoit.com</a>
+    Email: <a href="mailto:info@zivoit.com" style="color:#7dd3fc;">info@zivoit.com</a>
     &nbsp;|&nbsp; Website: <a href="https://www.zivoit.com" style="color:#7dd3fc;">www.zivoit.com</a>
     &nbsp;|&nbsp; Phone: +91 98665 71616
   </p>

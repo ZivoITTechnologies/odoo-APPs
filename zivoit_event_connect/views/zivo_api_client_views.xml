@@ -55,16 +55,14 @@
                             <field name="last_ip"/>
                         </group>
                     </group>
-                    <separator string="Quick start"/>
+                    <separator string="How to connect your website"/>
                     <div class="alert alert-info" role="alert">
-                        <p class="mb-1"><b>List upcoming events</b></p>
-                        <code>curl -H "X-API-Key: &lt;key&gt;" https://your-odoo/api/zivo/v1/events?department=hr&amp;limit=10</code>
-                        <p class="mt-2 mb-1"><b>Endpoints</b>:
-                            <code>/ping</code>, <code>/events</code>, <code>/events/&lt;id|slug&gt;</code>,
-                            <code>POST /events/&lt;id&gt;/registrations</code>, <code>/departments</code>,
-                            <code>/tags</code>, <code>/calendar.ics</code></p>
-                        <p class="mb-0">A ready-made WordPress plugin is shipped in
-                            <code>zivoit_event_connect/static/wordpress/zivoit-event-connect.zip</code>.</p>
+                        <ol class="mb-0 ps-3">
+                            <li>Copy the <b>API Key</b> above into your website. For WordPress, install the ZivoIT Event Connect plugin included with this module and paste the key in its settings.</li>
+                            <li>Add your website address under <b>Allowed CORS Origins</b> if events are loaded directly in the browser.</li>
+                            <li>Choose the <b>Scope</b>: restricted or unpublished events, registrations and departments.</li>
+                            <li>Your website can now list events, show event details, search in plain language, accept registrations and subscribe to the calendar feed.</li>
+                        </ol>
                     </div>
                     <field name="note" placeholder="Internal notes…"/>
                 </sheet>
