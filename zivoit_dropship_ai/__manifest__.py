@@ -26,7 +26,7 @@ Run dropshipping by exception inside Odoo 19:
     'category': 'Inventory/Purchase',
     'author': 'ZivoIT Technologies',
     'maintainer': 'ZivoIT Technologies',
-    'company': 'Shrisampadha Private Limited (Trade Name: Zivo IT Technologies)',
+    'company': 'Shrisampadha Private Limited (Trade Name: ZivoIT Technologies)',
     'website': 'https://www.zivoit.com',
     'support': 'info@zivoit.com',
     'license': 'OPL-1',

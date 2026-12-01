@@ -3,10 +3,13 @@
     <t t-name="zivoit_dropship_ai.Dashboard">
         <div class="o_zivo_ds_dashboard o_action h-100 overflow-auto">
             <div class="o_zivo_hero">
-                <div>
+                <div class="o_zivo_hero_brand">
+                    <img src="/zivoit_dropship_ai/static/src/img/zivoit_logo.png" alt="ZivoIT" class="o_zivo_logo"/>
+                    <div>
                     <div class="o_zivo_eyebrow">ODOO 19  |  ZIVOIT DROPSHIP CONTROL TOWER AI</div>
                     <h1>Control Tower</h1>
                     <p>Last 30 days. Healthy orders flow on their own; only exceptions need you.</p>
+                    </div>
                 </div>
                 <div class="o_zivo_hero_actions">
                     <button class="btn o_zivo_btn_cyan" t-on-click="openCopilot"><i class="fa fa-magic me-1"/> Ask the Copilot</button>

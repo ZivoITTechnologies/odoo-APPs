@@ -23,6 +23,8 @@ $zivo-muted: #5b6676;
         h1 { color: #ffffff; font-size: 28px; font-weight: 700; margin: 4px 0; }
         p { color: #c9d6ec; margin: 0; }
         .o_zivo_eyebrow { letter-spacing: .16em; font-size: 11.5px; font-weight: 600; color: #5fd0ef; }
+        .o_zivo_hero_brand { display: flex; align-items: center; gap: 26px; }
+        .o_zivo_logo { height: 74px; width: auto; padding-right: 26px; border-right: 1px solid rgba(255,255,255,.18); }
         .o_zivo_hero_actions { display: flex; gap: 8px; }
         .o_zivo_btn_cyan { background-color: $zivo-cyan; border-color: $zivo-cyan; color: #ffffff; font-weight: 600;
             &:hover { background-color: $zivo-blue; border-color: $zivo-blue; color: #ffffff; } }
