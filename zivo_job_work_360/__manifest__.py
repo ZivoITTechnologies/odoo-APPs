@@ -3,7 +3,7 @@
 # License OPL-1 (https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps).
 {
     'name': 'Job Work 360 - Outsourced Manufacturing & Job Work Control Tower',
-    'version': '19.0.1.3.0',
+    'version': '19.0.1.4.0',
     'summary': 'Outsourced manufacturing and job work control: material custody at job workers, aging, scrap and '
                'yield, reconciliation with reason codes and approvals, vendor portal, job costing, vendor bill '
                'control and India ITC-04',

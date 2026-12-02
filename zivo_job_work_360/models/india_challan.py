@@ -134,6 +134,14 @@ class ZivoJobWorkChallan(models.Model):
     def _jw_in_load_demo(self):
         """Demo: challans for job work dispatches done before the pack was installed."""
         try:
+            for xmlid, gstin, state_xmlid in (('demo_partner_vendor_a', '27AABCA1234F1Z5', 'base.state_in_mh'),
+                                              ('demo_partner_vendor_b', '33AACCB5678G1Z2', 'base.state_in_tn'),
+                                              ('demo_partner_vendor_c', '24AADCP9012H1Z8', 'base.state_in_gj')):
+                partner = self.env.ref('zivo_job_work_360.%s' % xmlid, raise_if_not_found=False)
+                if partner and not partner.vat:
+                    state = self.env.ref(state_xmlid, raise_if_not_found=False)
+                    partner.write({'vat': gstin, 'country_id': self.env.ref('base.in').id,
+                                   'state_id': state.id if state else False})
             hsn = {'SB-100-M': '87089900', 'SB-100-H': '87089900', 'BR-25': '74072110'}
             products = self.env['product.product'].search([('default_code', 'in', list(hsn))])
             for product in products:
