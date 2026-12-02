@@ -3,9 +3,10 @@
 # License OPL-1 (https://www.odoo.com/documentation/19.0/legal/licenses.html#odoo-apps).
 {
     'name': 'Job Work 360 - Outsourced Manufacturing & Job Work Control Tower',
-    'version': '19.0.1.2.0',
-    'summary': 'Material custody, vendor execution, production reporting, scrap/yield, quality, costing, '
-               'reconciliation and compliance for outsourced manufacturing (subcontracting / job work)',
+    'version': '19.0.1.3.0',
+    'summary': 'Outsourced manufacturing and job work control: material custody at job workers, aging, scrap and '
+               'yield, reconciliation with reason codes and approvals, vendor portal, job costing, vendor bill '
+               'control and India ITC-04',
     'description': """
 Job Work 360 for Odoo 19
 ========================
@@ -34,6 +35,7 @@ Financial & compliance control
     'author': 'ZivoIT Technologies',
     'maintainer': 'ZivoIT Technologies',
     'support': 'info@zivoit.com',
+    'website': 'https://www.zivoit.com',
     'license': 'OPL-1',
     'price': 199.0,
     'currency': 'USD',
