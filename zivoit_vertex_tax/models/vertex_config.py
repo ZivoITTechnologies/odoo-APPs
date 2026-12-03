@@ -8,6 +8,7 @@ import requests
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.misc import format_amount
 
 from . import vertex_simulator
 
@@ -61,7 +62,7 @@ class VertexConfig(models.Model):
              "calling Vertex. Use it to configure and test the full flow before your "
              "Vertex credentials are ready. Simulated rates are illustrative only.")
     deployment = fields.Selection([
-        ('cloud_verx', 'O Series Cloud (VERX IDP - recommended)'),
+        ('cloud_verx', 'O Series Cloud (VERX IDP)'),
         ('cloud_legacy', 'O Series Cloud (Legacy IDP)'),
         ('ondemand', 'O Series On-Demand'),
         ('onprem', 'O Series On-Premise'),
@@ -258,7 +259,7 @@ class VertexConfig(models.Model):
                 result = vertex_simulator.simulate_address_lookup(payload or {})
             else:
                 result = {'data': {'status': 'OK'}, 'meta': {'app': 'ZivoIT Vertex Simulator'}}
-            rec._log(operation, method, 'simulator:%s' % endpoint, payload, result, 200,
+            rec._log(operation, method, url, payload, result, 200,
                      False, start, res_model, res_id)
             return result
 
@@ -356,8 +357,11 @@ class VertexConfig(models.Model):
         except UserError as exc:
             self.write({'state': 'error', 'last_test_message': str(exc)})
             return self._notify(_("Connection failed"), str(exc), 'danger')
-        msg = _("Connection successful. Test quotation of 100.00 returned %(tax)s tax%(sim)s.",
-                tax=total, sim=_(" (simulation mode)") if self.use_simulator else '')
+        currency = self.company_id.currency_id
+        msg = _("Connection successful. A test quotation of %(base)s returned %(tax)s tax%(sim)s.",
+                base=format_amount(self.env, 100.0, currency),
+                tax=format_amount(self.env, float(total or 0.0), currency),
+                sim=_(" (simulation mode)") if self.use_simulator else '')
         self.write({'state': 'connected', 'last_test_message': msg})
         return self._notify(_("Vertex O Series"), msg, 'success')
 

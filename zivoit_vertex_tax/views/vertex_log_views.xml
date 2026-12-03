@@ -11,7 +11,7 @@
                 <field name="method"/>
                 <field name="document_name" string="Document"/>
                 <field name="status_code"/>
-                <field name="duration_ms"/>
+                <field name="duration_ms" optional="hide"/>
                 <field name="simulated" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                 <field name="state" widget="badge" decoration-success="state == 'success'" decoration-danger="state == 'error'"/>
@@ -41,7 +41,7 @@
                         <group>
                             <field name="create_date" string="Date"/>
                             <field name="status_code"/>
-                            <field name="duration_ms"/>
+                            <field name="duration_ms" invisible="simulated"/>
                             <field name="document_name" string="Document"/>
                             <field name="res_model" invisible="1"/>
                             <field name="res_id" invisible="1"/>

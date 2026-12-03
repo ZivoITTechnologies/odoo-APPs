@@ -35,7 +35,6 @@
                             <field name="log_count" widget="statinfo" string="API Logs"/>
                         </button>
                     </div>
-                    <widget name="web_ribbon" title="Simulation" bg_color="text-bg-warning" invisible="not use_simulator"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_title">
                         <label for="name"/>
@@ -43,8 +42,8 @@
                     </div>
                     <div class="alert alert-warning" role="alert" invisible="not use_simulator">
                         <strong>Simulation Mode is ON.</strong> Requests are answered by the built-in
-                        offline simulator with illustrative rates. Switch it off and enter your
-                        Vertex O Series credentials to calculate real tax.
+                        offline simulator with illustrative rates. Enter your Vertex O Series
+                        credentials and switch it off to calculate live tax.
                     </div>
                     <div class="alert alert-info" role="status" invisible="not last_test_message">
                         <field name="last_test_message" nolabel="1"/>

@@ -42,7 +42,7 @@ class AccountMove(models.Model):
     def _vertex_document_number(self):
         if self.name and self.name != '/':
             return self.name
-        return 'DRAFT-%s' % (self.id or 'NEW')
+        return False
 
     def _vertex_document_date(self):
         return self.invoice_date or self.date or fields.Date.context_today(self)

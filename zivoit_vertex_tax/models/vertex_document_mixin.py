@@ -142,18 +142,22 @@ class VertexDocumentMixin(models.AbstractModel):
             line_items.append(line_vals)
         if not line_items:
             raise UserError(_("%s has no taxable lines to send to Vertex.", self.display_name))
+        document_number = self._vertex_document_number()
         payload = {
             'saleMessageType': message_type,
             'transactionType': 'SALE',
-            'documentNumber': (self._vertex_document_number() or '')[:40] or 'DRAFT-%s' % self.id,
+        }
+        if document_number:
+            payload['documentNumber'] = document_number[:40]
+        if transaction_id:
+            payload['transactionId'] = transaction_id
+        payload.update({
             'documentDate': fields.Date.to_string(self._vertex_document_date()),
             'currency': {'isoCurrencyCodeAlpha': currency.name},
             'seller': seller,
             'customer': customer,
             'lineItems': line_items,
-        }
-        if transaction_id:
-            payload['transactionId'] = transaction_id
+        })
         return payload
 
     # ---- main entry point ---------------------------------------------------------

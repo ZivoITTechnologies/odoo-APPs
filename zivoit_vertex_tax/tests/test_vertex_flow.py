@@ -232,6 +232,21 @@ class TestVertexFlow(VertexCommon):
         action = self.config.action_test_connection()
         self.assertEqual(self.config.state, 'connected')
         self.assertEqual(action['params']['type'], 'success')
+        self.assertIn('9.50', self.config.last_test_message)
+
+    def test_simulated_log_uses_real_endpoint(self):
+        order = self._create_order(self.customer_ca)
+        order.action_vertex_compute()
+        log = self.env['vertex.log'].search([('res_model', '=', 'sale.order'), ('res_id', '=', order.id)])
+        self.assertEqual(log.url, 'https://calcconnect.vertexsmb.com/vertex-ws/v2/supplies')
+        self.assertTrue(log.simulated)
+
+    def test_draft_invoice_has_no_fake_number(self):
+        move = self._create_invoice(self.customer_ca)
+        payload = move._vertex_prepare_payload(self.config, 'QUOTATION')
+        self.assertNotIn('documentNumber', payload)
+        order = self._create_order(self.customer_ca)
+        self.assertEqual(order._vertex_prepare_payload(self.config, 'QUOTATION')['documentNumber'], order.name)
 
     def test_one_active_connection_per_company(self):
         with self.assertRaises(ValidationError):
