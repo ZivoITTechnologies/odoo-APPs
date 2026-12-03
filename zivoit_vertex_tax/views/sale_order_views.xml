@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_vertex" model="ir.ui.view">
+        <field name="name">sale.order.form.vertex</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="is_vertex" invisible="1"/>
+                <button name="action_vertex_compute" type="object" string="Compute Vertex Tax"
+                        icon="fa-calculator" invisible="not is_vertex or state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_vertex_view_logs" type="object" class="oe_stat_button"
+                        icon="fa-exchange" invisible="not vertex_log_count">
+                    <field name="vertex_log_count" widget="statinfo" string="Vertex Calls"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="alert alert-warning mb-2" role="alert"
+                     invisible="not is_vertex or vertex_status != 'outdated' or state not in ('draft', 'sent')">
+                    Lines changed since the last Vertex calculation. Click <b>Compute Vertex Tax</b> to refresh.
+                </div>
+                <div class="alert alert-danger mb-2" role="alert" invisible="vertex_status != 'error'">
+                    <field name="vertex_message" nolabel="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Vertex Tax" name="vertex_tax" invisible="not is_vertex and vertex_status == 'none'">
+                    <group>
+                        <group>
+                            <field name="vertex_status" widget="badge"
+                                   decoration-success="vertex_status in ('done', 'committed')"
+                                   decoration-warning="vertex_status == 'outdated'"
+                                   decoration-danger="vertex_status == 'error'"/>
+                            <field name="vertex_last_calc"/>
+                        </group>
+                        <group>
+                            <field name="vertex_total_tax"/>
+                            <field name="vertex_tax_difference" invisible="not vertex_tax_difference"/>
+                        </group>
+                    </group>
+                    <field name="vertex_tax_line_ids" readonly="1">
+                        <list>
+                            <field name="line_number"/>
+                            <field name="line_description" optional="hide"/>
+                            <field name="jurisdiction_type"/>
+                            <field name="jurisdiction"/>
+                            <field name="imposition" optional="show"/>
+                            <field name="tax_result"/>
+                            <field name="rate"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="taxable_amount"/>
+                            <field name="tax_amount" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_tree_vertex" model="ir.ui.view">
+        <field name="name">sale.order.list.vertex</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total" position="before">
+                <field name="vertex_status" optional="show" widget="badge"
+                       decoration-success="vertex_status in ('done', 'committed')"
+                       decoration-warning="vertex_status == 'outdated'"
+                       decoration-danger="vertex_status == 'error'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_vertex_bulk_compute_sale" model="ir.actions.act_window">
+        <field name="name">Recompute Vertex Tax</field>
+        <field name="res_model">vertex.bulk.compute</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

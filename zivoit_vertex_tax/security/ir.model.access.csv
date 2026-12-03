@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vertex_config_manager,vertex.config manager,model_vertex_config,account.group_account_manager,1,1,1,1
+access_vertex_config_invoice,vertex.config invoice user,model_vertex_config,account.group_account_invoice,1,0,0,0
+access_vertex_config_salesman,vertex.config salesman,model_vertex_config,sales_team.group_sale_salesman,1,0,0,0
+access_vertex_log_manager,vertex.log manager,model_vertex_log,account.group_account_manager,1,1,1,1
+access_vertex_log_invoice,vertex.log invoice user,model_vertex_log,account.group_account_invoice,1,0,0,0
+access_vertex_log_salesman,vertex.log salesman,model_vertex_log,sales_team.group_sale_salesman,1,0,0,0
+access_vertex_tax_line_manager,vertex.tax.line manager,model_vertex_tax_line,account.group_account_manager,1,1,1,1
+access_vertex_tax_line_invoice,vertex.tax.line invoice user,model_vertex_tax_line,account.group_account_invoice,1,0,0,0
+access_vertex_tax_line_salesman,vertex.tax.line salesman,model_vertex_tax_line,sales_team.group_sale_salesman,1,0,0,0
+access_vertex_bulk_compute_invoice,vertex.bulk.compute invoice,model_vertex_bulk_compute,account.group_account_invoice,1,1,1,1
+access_vertex_bulk_compute_salesman,vertex.bulk.compute salesman,model_vertex_bulk_compute,sales_team.group_sale_salesman,1,1,1,1

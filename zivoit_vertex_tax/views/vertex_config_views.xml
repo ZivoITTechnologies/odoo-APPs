@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vertex_config_view_list" model="ir.ui.view">
+        <field name="name">vertex.config.list</field>
+        <field name="model">vertex.config</field>
+        <field name="arch" type="xml">
+            <list string="Vertex Connections">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="deployment"/>
+                <field name="company_code"/>
+                <field name="use_simulator" widget="boolean_toggle" readonly="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'" decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="vertex_config_view_form" model="ir.ui.view">
+        <field name="name">vertex.config.form</field>
+        <field name="model">vertex.config</field>
+        <field name="arch" type="xml">
+            <form string="Vertex Connection">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            class="btn-primary" icon="fa-plug"/>
+                    <button name="action_reset_token" type="object" string="Clear Token"
+                            invisible="use_simulator" groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="API Logs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Simulation" bg_color="text-bg-warning" invisible="not use_simulator"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Vertex O Series Cloud - Production"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not use_simulator">
+                        <strong>Simulation Mode is ON.</strong> Requests are answered by the built-in
+                        offline simulator with illustrative rates. Switch it off and enter your
+                        Vertex O Series credentials to calculate real tax.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not last_test_message">
+                        <field name="last_test_message" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Vertex Account">
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="use_simulator" widget="boolean_toggle"/>
+                            <field name="deployment"/>
+                            <field name="company_code" required="not use_simulator"/>
+                            <field name="division_code"/>
+                            <field name="department_code"/>
+                        </group>
+                        <group string="OAuth 2.0 Credentials">
+                            <field name="client_id" required="not use_simulator" password="True"/>
+                            <field name="client_secret" required="not use_simulator" password="True"/>
+                            <field name="audience" invisible="deployment != 'cloud_verx'"/>
+                            <field name="timeout"/>
+                        </group>
+                    </group>
+                    <group string="Endpoints">
+                        <field name="auth_url" required="not use_simulator" widget="url"/>
+                        <field name="base_url" required="not use_simulator" widget="url"/>
+                    </group>
+                    <notebook>
+                        <page string="Tax Calculation" name="behaviour">
+                            <group>
+                                <group string="Documents">
+                                    <field name="calc_on_sale"/>
+                                    <field name="calc_on_invoice"/>
+                                    <field name="delete_on_cancel"/>
+                                    <field name="apply_to_all"/>
+                                    <field name="allowed_country_ids" widget="many2many_tags"/>
+                                </group>
+                                <group string="Taxes">
+                                    <field name="replace_taxes"/>
+                                    <field name="tax_account_id" options="{'no_create': True}"/>
+                                    <field name="tax_group_id" options="{'no_create': True}"/>
+                                    <field name="rate_mode" widget="radio"/>
+                                    <field name="default_product_class" placeholder="e.g. GENERAL"/>
+                                    <field name="error_mode" widget="radio"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Logging" name="logging">
+                            <group>
+                                <group>
+                                    <field name="log_level" widget="radio"/>
+                                    <field name="log_retention_days"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Setup Guide" name="guide">
+                            <div class="p-3">
+                                <h4>Connect Odoo to Vertex O Series in 5 steps</h4>
+                                <ol>
+                                    <li>In Vertex O Series Cloud open <b>Settings &gt; Security &amp; Credentials</b>
+                                        (On-Demand / On-Premise: <b>System &gt; Security &gt; API Credentials</b>)
+                                        and create a client credential. Copy the Client ID and Client Secret.</li>
+                                    <li>Select your deployment above, paste the credentials and your Vertex Company Code.
+                                        Adjust the URLs for On-Demand / On-Premise servers.</li>
+                                    <li>Switch off <b>Simulation Mode</b> and click <b>Test Connection</b>.
+                                        New Vertex credentials can take up to 15 minutes to activate.</li>
+                                    <li>Tick <b>Use Vertex Tax</b> on the fiscal position used for your US customers
+                                        (or enable <b>Apply to All Customers</b>).</li>
+                                    <li>Map Vertex product classes on products or product categories, then create a quotation.</li>
+                                </ol>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_vertex_config" model="ir.actions.act_window">
+        <field name="name">Vertex Connections</field>
+        <field name="res_model">vertex.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect Odoo to Vertex O Series</p>
+            <p>Create a connection, enter your OAuth credentials and test it. Simulation Mode lets you try everything first.</p>
+        </field>
+    </record>
+</odoo>

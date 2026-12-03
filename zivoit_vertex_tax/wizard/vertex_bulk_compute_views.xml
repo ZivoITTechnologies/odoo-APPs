@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vertex_bulk_compute_view_form" model="ir.ui.view">
+        <field name="name">vertex.bulk.compute.form</field>
+        <field name="model">vertex.bulk.compute</field>
+        <field name="arch" type="xml">
+            <form string="Recompute Vertex Tax">
+                <div class="alert alert-success" role="status" invisible="not result_message">
+                    <field name="result_message" nolabel="1"/>
+                </div>
+                <group invisible="result_message">
+                    <field name="res_model"/>
+                    <field name="res_ids" invisible="1"/>
+                    <field name="document_count" string="Selected"/>
+                    <field name="eligible_count" string="Eligible (draft, Vertex)"/>
+                    <field name="stop_on_error"/>
+                </group>
+                <footer>
+                    <button name="action_compute" type="object" string="Recompute" class="btn-primary"
+                            invisible="result_message"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_vertex" model="ir.ui.view">
+        <field name="name">res.partner.form.vertex</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Vertex Tax" name="vertex_tax" groups="account.group_account_invoice,sales_team.group_sale_salesman">
+                    <group>
+                        <group string="Address Cleansing">
+                            <field name="vertex_address_validated" widget="boolean_toggle"/>
+                            <field name="vertex_tax_area_id"/>
+                            <field name="vertex_validation_date"/>
+                            <div colspan="2">
+                                <button name="action_vertex_validate_address" type="object"
+                                        string="Validate Address with Vertex" icon="fa-map-marker"
+                                        class="btn-secondary"/>
+                            </div>
+                        </group>
+                        <group string="Customer &amp; Exemption">
+                            <field name="vertex_customer_code" placeholder="Defaults to reference / ODOO-ID"/>
+                            <field name="vertex_tax_exempt" widget="boolean_toggle"/>
+                            <field name="vertex_exemption_certificate" invisible="not vertex_tax_exempt"/>
+                            <field name="vertex_exempt_reason" invisible="not vertex_tax_exempt"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

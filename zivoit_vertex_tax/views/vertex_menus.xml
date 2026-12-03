@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_vertex_root" name="Vertex Tax" sequence="46"
+              web_icon="zivoit_vertex_tax,static/description/icon.png"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_vertex_operations" name="Operations" parent="menu_vertex_root" sequence="10"/>
+    <menuitem id="menu_vertex_quotations" name="Quotations &amp; Orders" parent="menu_vertex_operations"
+              action="sale.action_quotations_with_onboarding" sequence="10"/>
+    <menuitem id="menu_vertex_invoices" name="Customer Invoices" parent="menu_vertex_operations"
+              action="account.action_move_out_invoice_type" sequence="20"/>
+    <menuitem id="menu_vertex_reporting" name="Reporting" parent="menu_vertex_root" sequence="20"/>
+    <menuitem id="menu_vertex_tax_lines" name="Tax by Jurisdiction" parent="menu_vertex_reporting"
+              action="action_vertex_tax_line" sequence="10"/>
+    <menuitem id="menu_vertex_logs" name="API Logs" parent="menu_vertex_reporting"
+              action="action_vertex_log" sequence="20"/>
+    <menuitem id="menu_vertex_config" name="Configuration" parent="menu_vertex_root" sequence="90"
+              groups="account.group_account_manager"/>
+    <menuitem id="menu_vertex_connections" name="Vertex Connections" parent="menu_vertex_config"
+              action="action_vertex_config" sequence="10"/>
+    <menuitem id="menu_vertex_taxes" name="Vertex Taxes" parent="menu_vertex_config"
+              action="action_vertex_taxes" sequence="20"/>
+    <menuitem id="menu_vertex_fiscal_positions" name="Fiscal Positions" parent="menu_vertex_config"
+              action="account.action_account_fiscal_position_form" sequence="30"/>
+    <!-- also reachable from Accounting > Configuration -->
+    <menuitem id="menu_account_vertex_connections" name="Vertex Connections"
+              parent="account.account_account_menu" action="action_vertex_config" sequence="90"/>
+</odoo>

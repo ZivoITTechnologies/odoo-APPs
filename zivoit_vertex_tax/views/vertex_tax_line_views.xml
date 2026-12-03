@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vertex_tax_line_view_list" model="ir.ui.view">
+        <field name="name">vertex.tax.line.list</field>
+        <field name="model">vertex.tax.line</field>
+        <field name="arch" type="xml">
+            <list string="Vertex Tax Details" create="0" edit="0">
+                <field name="sale_order_id" optional="show"/>
+                <field name="move_id" optional="show"/>
+                <field name="line_number"/>
+                <field name="line_description"/>
+                <field name="jurisdiction_type"/>
+                <field name="jurisdiction"/>
+                <field name="imposition" optional="show"/>
+                <field name="tax_result" optional="show"/>
+                <field name="rate"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="taxable_amount" sum="Taxable"/>
+                <field name="tax_amount" sum="Total Tax"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="vertex_tax_line_view_search" model="ir.ui.view">
+        <field name="name">vertex.tax.line.search</field>
+        <field name="model">vertex.tax.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="jurisdiction"/>
+                <field name="move_id"/>
+                <field name="sale_order_id"/>
+                <filter name="invoices" string="Invoices" domain="[('move_id', '!=', False)]"/>
+                <filter name="orders" string="Sales Orders" domain="[('sale_order_id', '!=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Jurisdiction Level" context="{'group_by': 'jurisdiction_type'}"/>
+                    <filter name="group_jurisdiction" string="Jurisdiction" context="{'group_by': 'jurisdiction'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="vertex_tax_line_view_pivot" model="ir.ui.view">
+        <field name="name">vertex.tax.line.pivot</field>
+        <field name="model">vertex.tax.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Vertex Tax by Jurisdiction">
+                <field name="jurisdiction_type" type="row"/>
+                <field name="jurisdiction" type="row"/>
+                <field name="taxable_amount" type="measure"/>
+                <field name="tax_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_vertex_tax_line" model="ir.actions.act_window">
+        <field name="name">Tax by Jurisdiction</field>
+        <field name="res_model">vertex.tax.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_invoices': 1}</field>
+    </record>
+</odoo>

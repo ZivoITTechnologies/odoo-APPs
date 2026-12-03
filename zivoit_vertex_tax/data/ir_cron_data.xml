@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_vertex_purge_logs" model="ir.cron">
+        <field name="name">Vertex: Purge Old API Logs</field>
+        <field name="model_id" ref="model_vertex_config"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_purge_logs()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
