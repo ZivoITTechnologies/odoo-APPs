@@ -52,11 +52,37 @@
                         <field name="error_message" nolabel="1"/>
                     </div>
                     <notebook>
+                        <page string="Summary" name="summary">
+                            <group>
+                                <group string="Document" invisible="operation not in ('calculate', 'delete')">
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="summary_message_type" invisible="not summary_message_type"/>
+                                    <field name="summary_document" invisible="not summary_document"/>
+                                    <field name="summary_transaction" invisible="not summary_transaction"/>
+                                    <field name="summary_customer" invisible="not summary_customer"/>
+                                    <field name="summary_line_count" invisible="not summary_line_count"/>
+                                    <field name="summary_subtotal" invisible="not summary_line_count"/>
+                                </group>
+                                <group string="Tax Result" invisible="operation != 'calculate'">
+                                    <field name="summary_total_tax"/>
+                                    <field name="summary_jurisdictions" invisible="not summary_jurisdictions"/>
+                                </group>
+                                <group string="Addresses" invisible="operation not in ('calculate', 'address')">
+                                    <field name="summary_origin" invisible="not summary_origin"/>
+                                    <field name="summary_destination" invisible="not summary_destination"/>
+                                    <field name="summary_tax_area" invisible="not summary_tax_area"/>
+                                </group>
+                            </group>
+                            <p class="text-muted small mb-0">
+                                The exact data exchanged with Vertex is available in the Request and Response tabs
+                                for troubleshooting with your tax team.
+                            </p>
+                        </page>
                         <page string="Request" name="request">
-                            <field name="request_body" widget="code" options="{'mode': 'javascript'}" nolabel="1"/>
+                            <field name="request_body" nolabel="1" readonly="1" class="font-monospace small text-break"/>
                         </page>
                         <page string="Response" name="response">
-                            <field name="response_body" widget="code" options="{'mode': 'javascript'}" nolabel="1"/>
+                            <field name="response_body" nolabel="1" readonly="1" class="font-monospace small text-break"/>
                         </page>
                     </notebook>
                 </sheet>

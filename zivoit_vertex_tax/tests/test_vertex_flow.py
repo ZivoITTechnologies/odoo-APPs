@@ -240,6 +240,12 @@ class TestVertexFlow(VertexCommon):
         log = self.env['vertex.log'].search([('res_model', '=', 'sale.order'), ('res_id', '=', order.id)])
         self.assertEqual(log.url, 'https://calcconnect.vertexsmb.com/vertex-ws/v2/supplies')
         self.assertTrue(log.simulated)
+        self.assertEqual(log.summary_message_type, 'QUOTATION')
+        self.assertEqual(log.summary_document, order.name)
+        self.assertEqual(log.summary_line_count, 2)
+        self.assertAlmostEqual(log.summary_total_tax, 19.0)
+        self.assertIn('Los Angeles', log.summary_destination)
+        self.assertIn('(State)', log.summary_jurisdictions)
 
     def test_draft_invoice_has_no_fake_number(self):
         move = self._create_invoice(self.customer_ca)
