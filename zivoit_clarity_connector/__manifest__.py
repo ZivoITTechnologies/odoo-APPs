@@ -2,7 +2,7 @@
 # Part of Zivo IT Technologies. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Broadcom Clarity PPM Connector | Clarity ⇄ Odoo Projects, Tasks & Timesheets',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'Two-way Broadcom Clarity (Clarity PPM / CA PPM) integration for Odoo 19: sync projects, '
                'WBS tasks, assignments, resources and timesheets through the Clarity REST API, '
                'with API-key auth, incremental sync, custom attribute mapping and real-time webhook.',
