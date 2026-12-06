@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_clarity_instance_user,clarity.instance user,model_clarity_instance,group_clarity_user,1,0,0,0
+access_clarity_instance_manager,clarity.instance manager,model_clarity_instance,group_clarity_manager,1,1,1,1
+access_clarity_sync_log_user,clarity.sync.log user,model_clarity_sync_log,group_clarity_user,1,0,0,0
+access_clarity_sync_log_manager,clarity.sync.log manager,model_clarity_sync_log,group_clarity_manager,1,1,1,1
+access_clarity_field_map_user,clarity.field.map user,model_clarity_field_map,group_clarity_user,1,0,0,0
+access_clarity_field_map_manager,clarity.field.map manager,model_clarity_field_map,group_clarity_manager,1,1,1,1
+access_clarity_sync_wizard_manager,clarity.sync.wizard manager,model_clarity_sync_wizard,group_clarity_manager,1,1,1,1

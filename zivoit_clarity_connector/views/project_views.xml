@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================ Project ============================ -->
+    <record id="project_form_clarity" model="ir.ui.view">
+        <field name="name">project.project.form.clarity</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_clarity_sync" type="object" string="Sync with Clarity"
+                        invisible="not clarity_instance_id"
+                        groups="zivoit_clarity_connector.group_clarity_manager"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Clarity PPM" name="clarity" groups="zivoit_clarity_connector.group_clarity_user">
+                    <group>
+                        <group string="Link">
+                            <field name="clarity_instance_id" options="{'no_create': True}"/>
+                            <field name="clarity_code"/>
+                            <field name="clarity_id"/>
+                            <field name="clarity_push"/>
+                            <field name="clarity_sync_tasks"/>
+                            <field name="clarity_sync_state" widget="badge"
+                                   decoration-success="clarity_sync_state == 'synced'"
+                                   decoration-warning="clarity_sync_state == 'pending'"
+                                   decoration-danger="clarity_sync_state == 'error'"/>
+                        </group>
+                        <group string="Clarity Status">
+                            <field name="clarity_status"/>
+                            <field name="clarity_stage"/>
+                            <field name="clarity_manager_name"/>
+                            <field name="clarity_percent_complete" widget="progressbar"/>
+                            <field name="clarity_is_active"/>
+                            <field name="clarity_last_sync"/>
+                            <field name="clarity_dirty"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="not clarity_error">
+                        <field name="clarity_error"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_list_clarity" model="ir.ui.view">
+        <field name="name">project.project.list.clarity</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="clarity_code" optional="show" string="Clarity ID"
+                       groups="zivoit_clarity_connector.group_clarity_user"/>
+                <field name="clarity_stage" optional="hide" groups="zivoit_clarity_connector.group_clarity_user"/>
+                <field name="clarity_percent_complete" widget="progressbar" optional="show" string="Clarity %"
+                       groups="zivoit_clarity_connector.group_clarity_user"/>
+                <field name="clarity_sync_state" widget="badge" optional="show" string="Clarity Sync"
+                       decoration-success="clarity_sync_state == 'synced'"
+                       decoration-warning="clarity_sync_state == 'pending'"
+                       decoration-danger="clarity_sync_state == 'error'"
+                       groups="zivoit_clarity_connector.group_clarity_user"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="project_search_clarity" model="ir.ui.view">
+        <field name="name">project.project.search.clarity</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="clarity_code"/>
+                <filter name="clarity_linked" string="Linked to Clarity" domain="[('clarity_id', '!=', False)]"/>
+                <filter name="clarity_pending" string="Clarity: changed in Odoo" domain="[('clarity_dirty', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_clarity_projects" model="ir.actions.act_window">
+        <field name="name">Clarity Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="project.view_project"/>
+        <field name="domain">['|', ('clarity_id', '!=', False), ('clarity_push', '=', True)]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="action_server_project_clarity_sync" model="ir.actions.server">
+        <field name="name">Sync with Clarity</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="group_ids" eval="[(4, ref('zivoit_clarity_connector.group_clarity_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_clarity_sync()</field>
+    </record>
+
+    <!-- ============================== Task ============================== -->
+    <record id="task_form_clarity" model="ir.ui.view">
+        <field name="name">project.task.form.clarity</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Clarity PPM" name="clarity" invisible="not clarity_id and not clarity_instance_id"
+                      groups="zivoit_clarity_connector.group_clarity_user">
+                    <group>
+                        <group>
+                            <field name="clarity_instance_id" readonly="1"/>
+                            <field name="clarity_code"/>
+                            <field name="clarity_id"/>
+                            <field name="clarity_status"/>
+                            <field name="clarity_is_milestone"/>
+                            <field name="clarity_open_for_te"/>
+                        </group>
+                        <group>
+                            <field name="clarity_start_date"/>
+                            <field name="clarity_finish_date"/>
+                            <field name="clarity_percent_complete" widget="progressbar"/>
+                            <field name="clarity_dirty"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="not clarity_error">
+                        <field name="clarity_error"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="task_list_clarity" model="ir.ui.view">
+        <field name="name">project.task.list.clarity</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_task_view_tree_base"/>
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="clarity_code" optional="hide" string="Clarity Code"
+                       groups="zivoit_clarity_connector.group_clarity_user"/>
+            </field>
+            <field name="name" position="after">
+                <field name="clarity_percent_complete" widget="progressbar" optional="hide" string="Clarity %"
+                       groups="zivoit_clarity_connector.group_clarity_user"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="action_clarity_tasks" model="ir.actions.act_window">
+        <field name="name">Clarity Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('clarity_id', '!=', False)]</field>
+        <field name="context">{'group_by': 'project_id'}</field>
+    </record>
+
+    <!-- ============================ Employee ============================ -->
+    <record id="employee_form_clarity" model="ir.ui.view">
+        <field name="name">hr.employee.form.clarity</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Clarity PPM" name="clarity" groups="zivoit_clarity_connector.group_clarity_user">
+                    <group>
+                        <field name="clarity_instance_id"/>
+                        <field name="clarity_resource_id"/>
+                        <field name="clarity_unique_name"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_clarity_employees" model="ir.actions.act_window">
+        <field name="name">Clarity Resources</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('clarity_resource_id', '!=', False)]</field>
+    </record>
+
+    <!-- =========================== Timesheets =========================== -->
+    <record id="timesheet_list_clarity" model="ir.ui.view">
+        <field name="name">account.analytic.line.list.clarity</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="unit_amount" position="after">
+                <field name="clarity_export_state" widget="badge" optional="show" readonly="1"
+                       decoration-success="clarity_export_state in ('exported', 'imported')"
+                       decoration-warning="clarity_export_state == 'pending'"
+                       decoration-danger="clarity_export_state == 'error'"
+                       groups="zivoit_clarity_connector.group_clarity_user"/>
+                <field name="clarity_error" optional="hide" readonly="1" groups="zivoit_clarity_connector.group_clarity_user"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="timesheet_search_clarity" model="ir.ui.view">
+        <field name="name">account.analytic.line.search.clarity</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="clarity_to_export" string="Clarity: to export"
+                        domain="[('clarity_export_state', 'in', ('pending', 'error')), ('project_id.clarity_id', '!=', False)]"/>
+                <filter name="clarity_error" string="Clarity: errors" domain="[('clarity_export_state', '=', 'error')]"/>
+                <filter name="clarity_imported" string="Imported from Clarity" domain="[('clarity_origin', '=', 'clarity')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_clarity_timesheets" model="ir.actions.act_window">
+        <field name="name">Clarity Timesheets</field>
+        <field name="res_model">account.analytic.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="domain">[('project_id.clarity_id', '!=', False)]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_server_timesheet_clarity_export" model="ir.actions.server">
+        <field name="name">Export to Clarity</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="binding_model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="group_ids" eval="[(4, ref('zivoit_clarity_connector.group_clarity_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_clarity_export()</field>
+    </record>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="clarity_sync_log_view_list" model="ir.ui.view">
+        <field name="name">clarity.sync.log.list</field>
+        <field name="model">clarity.sync.log</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="state == 'failed'" decoration-warning="state == 'warning'">
+                <field name="create_date" string="Date"/>
+                <field name="instance_id"/>
+                <field name="operation"/>
+                <field name="created" sum="Total"/>
+                <field name="updated" sum="Total"/>
+                <field name="skipped" optional="show"/>
+                <field name="failed" sum="Total"/>
+                <field name="api_calls" optional="show"/>
+                <field name="duration" optional="show"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-success="state == 'success'"
+                       decoration-warning="state == 'warning'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clarity_sync_log_view_form" model="ir.ui.view">
+        <field name="name">clarity.sync.log.form</field>
+        <field name="model">clarity.sync.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="operation"/></h1>
+                        <field name="state" widget="badge" decoration-success="state == 'success'"
+                               decoration-warning="state == 'warning'" decoration-danger="state == 'failed'"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="instance_id"/>
+                            <field name="create_date" string="Date"/>
+                            <field name="user_id"/>
+                            <field name="duration"/>
+                            <field name="api_calls"/>
+                        </group>
+                        <group>
+                            <field name="created"/>
+                            <field name="updated"/>
+                            <field name="skipped"/>
+                            <field name="failed"/>
+                        </group>
+                    </group>
+                    <label for="message" string="Details"/>
+                    <field name="message" class="font-monospace"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="clarity_sync_log_view_search" model="ir.ui.view">
+        <field name="name">clarity.sync.log.search</field>
+        <field name="model">clarity.sync.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="instance_id"/>
+                <field name="operation"/>
+                <field name="message"/>
+                <filter name="issues" string="Issues" domain="[('state', 'in', ('failed', 'warning'))]"/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '>=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_clarity_sync_log" model="ir.actions.act_window">
+        <field name="name">Sync Logs</field>
+        <field name="res_model">clarity.sync.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_clarity_field_map" model="ir.actions.act_window">
+        <field name="name">Attribute Mapping</field>
+        <field name="res_model">clarity.field.map</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="clarity_field_map_view_list" model="ir.ui.view">
+        <field name="name">clarity.field.map.list</field>
+        <field name="model">clarity.field.map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="instance_id"/>
+                <field name="object_type"/>
+                <field name="model_name" column_invisible="True"/>
+                <field name="clarity_attribute"/>
+                <field name="odoo_field_id" options="{'no_create': True}"/>
+                <field name="direction"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+</odoo>

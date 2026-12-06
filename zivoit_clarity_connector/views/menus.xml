@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_clarity_root" name="Clarity PPM" sequence="55"
+              web_icon="zivoit_clarity_connector,static/description/icon.png"
+              groups="zivoit_clarity_connector.group_clarity_user"/>
+
+    <menuitem id="menu_clarity_dashboard" name="Dashboard" parent="menu_clarity_root"
+              action="action_clarity_dashboard" sequence="1"/>
+
+    <menuitem id="menu_clarity_data" name="Synced Data" parent="menu_clarity_root" sequence="10"/>
+    <menuitem id="menu_clarity_projects" name="Projects" parent="menu_clarity_data"
+              action="action_clarity_projects" sequence="1"/>
+    <menuitem id="menu_clarity_tasks" name="Tasks" parent="menu_clarity_data"
+              action="action_clarity_tasks" sequence="2"/>
+    <menuitem id="menu_clarity_resources" name="Resources" parent="menu_clarity_data"
+              action="action_clarity_employees" sequence="3"/>
+    <menuitem id="menu_clarity_timesheets" name="Timesheets" parent="menu_clarity_data"
+              action="action_clarity_timesheets" sequence="4"/>
+
+    <menuitem id="menu_clarity_logs" name="Sync Logs" parent="menu_clarity_root"
+              action="action_clarity_sync_log" sequence="20"/>
+
+    <menuitem id="menu_clarity_config" name="Configuration" parent="menu_clarity_root" sequence="90"
+              groups="zivoit_clarity_connector.group_clarity_manager"/>
+    <menuitem id="menu_clarity_instances" name="Connections" parent="menu_clarity_config"
+              action="action_clarity_instance" sequence="1"/>
+    <menuitem id="menu_clarity_field_map" name="Attribute Mapping" parent="menu_clarity_config"
+              action="action_clarity_field_map" sequence="2"/>
+</odoo>

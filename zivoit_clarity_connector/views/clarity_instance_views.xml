@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================= Dashboard (kanban) ======================= -->
+    <record id="clarity_instance_view_kanban" model="ir.ui.view">
+        <field name="name">clarity.instance.kanban</field>
+        <field name="model">clarity.instance</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" create="1">
+                <field name="state"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card" class="p-0">
+                        <div class="p-3 border-bottom" style="background:linear-gradient(90deg,#0b2545,#13315c);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <field name="name" class="fs-4 fw-bold text-white"/>
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'connected'"
+                                       decoration-danger="state == 'error'"
+                                       decoration-muted="state == 'draft'"/>
+                            </div>
+                            <field name="base_url" class="small" style="color:#9fc5ff;"/>
+                        </div>
+                        <div class="row g-0 text-center py-3">
+                            <div class="col-3 border-end">
+                                <a name="action_view_projects" type="object" class="text-decoration-none">
+                                    <div class="fs-3 fw-bold" style="color:#1d6fd8;"><field name="project_count"/></div>
+                                    <div class="small text-muted">Projects</div>
+                                </a>
+                            </div>
+                            <div class="col-3 border-end">
+                                <a name="action_view_tasks" type="object" class="text-decoration-none">
+                                    <div class="fs-3 fw-bold" style="color:#1d6fd8;"><field name="task_count"/></div>
+                                    <div class="small text-muted">Tasks</div>
+                                </a>
+                            </div>
+                            <div class="col-3 border-end">
+                                <a name="action_view_employees" type="object" class="text-decoration-none">
+                                    <div class="fs-3 fw-bold" style="color:#1d6fd8;"><field name="employee_count"/></div>
+                                    <div class="small text-muted">Resources</div>
+                                </a>
+                            </div>
+                            <div class="col-3">
+                                <a name="action_view_timesheets" type="object" class="text-decoration-none">
+                                    <div class="fs-3 fw-bold" style="color:#e0892b;"><field name="pending_timesheet_count"/></div>
+                                    <div class="small text-muted">Timesheets to export</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center px-3 pb-3">
+                            <span class="small text-muted">Last sync: <field name="last_sync" widget="relative_time"/></span>
+                            <span>
+                                <a name="action_view_logs" type="object" role="button" class="btn btn-sm btn-link">
+                                    Logs <field name="error_log_count" class="badge text-bg-danger ms-1"/>
+                                </a>
+                                <button name="action_sync_now" type="object" class="btn btn-sm btn-primary"
+                                        groups="zivoit_clarity_connector.group_clarity_manager">Sync Now</button>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="clarity_instance_view_list" model="ir.ui.view">
+        <field name="name">clarity.instance.list</field>
+        <field name="model">clarity.instance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="base_url"/>
+                <field name="auth_type"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="timesheet_mode"/>
+                <field name="last_sync"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clarity_instance_view_form" model="ir.ui.view">
+        <field name="name">clarity.instance.form</field>
+        <field name="model">clarity.instance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            class="btn-secondary" groups="zivoit_clarity_connector.group_clarity_manager"/>
+                    <button name="action_sync_now" type="object" string="Sync Now" class="btn-primary"
+                            groups="zivoit_clarity_connector.group_clarity_manager"/>
+                    <button name="action_open_sync_wizard" type="object" string="Selective Sync…"
+                            groups="zivoit_clarity_connector.group_clarity_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="state != 'error'">
+                    <strong>Last error: </strong><field name="last_error" class="d-inline"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_projects" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <field name="project_count" widget="statinfo" string="Projects"/>
+                        </button>
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                        <button name="action_view_employees" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="employee_count" widget="statinfo" string="Resources"/>
+                        </button>
+                        <button name="action_view_timesheets" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="pending_timesheet_count" widget="statinfo" string="To Export"/>
+                        </button>
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="error_log_count" widget="statinfo" string="Issues"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Clarity Production"/></h1>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="base_url" placeholder="https://cppm1234.ondemand.ca.com"/>
+                            <field name="url_context"/>
+                            <field name="auth_type" widget="radio"/>
+                            <field name="client_id" invisible="auth_type != 'api_key'" required="auth_type == 'api_key'"/>
+                            <field name="api_key" password="True" invisible="auth_type != 'api_key'"/>
+                            <field name="username" invisible="auth_type != 'basic'"/>
+                            <field name="password" password="True" invisible="auth_type != 'basic'"/>
+                        </group>
+                        <group string="Runtime">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="auto_sync"/>
+                            <field name="last_sync"/>
+                            <field name="clarity_project_count"/>
+                            <field name="verify_ssl"/>
+                            <field name="timeout"/>
+                            <field name="page_size"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="What to Synchronise" name="scope">
+                            <group>
+                                <group string="Resources ➜ Employees">
+                                    <field name="sync_resources"/>
+                                    <field name="resource_match" invisible="not sync_resources"/>
+                                    <field name="auto_create_employees" invisible="not sync_resources"/>
+                                </group>
+                                <group string="Projects / Investments">
+                                    <field name="sync_projects"/>
+                                    <field name="project_filter" invisible="not sync_projects"/>
+                                    <field name="archive_inactive" invisible="not sync_projects"/>
+                                    <field name="export_projects"/>
+                                </group>
+                                <group string="Tasks / WBS">
+                                    <field name="sync_tasks"/>
+                                    <field name="sync_assignments" invisible="not sync_tasks"/>
+                                    <field name="close_completed_tasks" invisible="not sync_tasks"/>
+                                    <field name="export_tasks"/>
+                                </group>
+                                <group string="Timesheets">
+                                    <field name="timesheet_mode"/>
+                                    <field name="actuals_unit" invisible="timesheet_mode == 'none'"/>
+                                    <field name="timesheet_days_back" invisible="timesheet_mode == 'none'"/>
+                                    <field name="submit_timesheets" invisible="timesheet_mode not in ('export', 'both')"/>
+                                    <field name="import_timesheet_status" invisible="timesheet_mode not in ('import', 'both')"/>
+                                </group>
+                                <group string="Conflicts">
+                                    <field name="conflict_policy" widget="radio"/>
+                                </group>
+                                <group string="Watermarks" groups="base.group_no_one">
+                                    <field name="last_resource_sync"/>
+                                    <field name="last_project_sync"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Custom Attribute Mapping" name="mapping">
+                            <field name="field_map_ids" context="{'default_instance_id': id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="object_type"/>
+                                    <field name="model_name" column_invisible="True"/>
+                                    <field name="clarity_attribute" placeholder="e.g. z_cost_center"/>
+                                    <field name="odoo_field_id" options="{'no_create': True}"/>
+                                    <field name="direction"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                            <div class="text-muted small">
+                                Map any standard or Clarity Studio custom attribute (API attribute ID) to an Odoo field.
+                                Lookups are converted automatically (ID ➜ selection key, display value ➜ text / many2one).
+                            </div>
+                        </page>
+                        <page string="Real-time Webhook" name="webhook" groups="zivoit_clarity_connector.group_clarity_manager">
+                            <group>
+                                <field name="webhook_url" widget="CopyClipboardChar"/>
+                                <field name="webhook_token" widget="CopyClipboardChar"/>
+                            </group>
+                            <button name="action_regenerate_token" type="object" string="Regenerate Token"
+                                    class="btn-link" confirm="Existing Clarity processes will stop working until updated. Continue?"/>
+                            <div class="alert alert-info mt-3" role="alert">
+                                From a Clarity process, GEL script or Clarity AI Agent action, send
+                                <code>POST {webhook_url}</code> with header <code>X-Clarity-Token</code> and body
+                                <code>{"object": "project", "id": "&lt;project _internalId&gt;"}</code> to push a project and its
+                                tasks to Odoo instantly, or <code>{"object": "all"}</code> to run a full sync.
+                            </div>
+                        </page>
+                        <page string="Setup Guide" name="help">
+                            <ol class="mt-2">
+                                <li>In Clarity: <b>Administration ➜ General Settings ➜ API ➜ Clients</b>, create a client (e.g. <code>odoo_connector</code>) and enable API keys.</li>
+                                <li>Log in as the integration user, open your profile menu ➜ <b>API Keys</b>, generate a key for that client and copy it.</li>
+                                <li>Fill <b>Clarity URL</b>, <b>API Client ID</b> and <b>API Key</b> above and press <b>Test Connection</b>.</li>
+                                <li>Choose what to synchronise, press <b>Sync Now</b>. The hourly scheduled action keeps both systems aligned.</li>
+                                <li>Make sure the integration user has <i>API – Access</i> plus view/edit rights on Projects, Resources and Timesheets.</li>
+                            </ol>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="clarity_instance_view_search" model="ir.ui.view">
+        <field name="name">clarity.instance.search</field>
+        <field name="model">clarity.instance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="base_url"/>
+                <filter name="error" string="In Error" domain="[('state', '=', 'error')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_clarity_dashboard" model="ir.actions.act_window">
+        <field name="name">Clarity Dashboard</field>
+        <field name="res_model">clarity.instance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect Odoo to Broadcom Clarity</p>
+            <p>Create a connection with your Clarity URL, API client and API key, then press <b>Test Connection</b>.</p>
+        </field>
+    </record>
+
+    <record id="action_clarity_instance" model="ir.actions.act_window">
+        <field name="name">Connections</field>
+        <field name="res_model">clarity.instance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ============================ Wizard ============================ -->
+    <record id="clarity_sync_wizard_view_form" model="ir.ui.view">
+        <field name="name">clarity.sync.wizard.form</field>
+        <field name="model">clarity.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="instance_id" readonly="1"/>
+                </group>
+                <group>
+                    <group string="Clarity ➜ Odoo">
+                        <field name="do_resources"/>
+                        <field name="do_projects"/>
+                        <field name="do_tasks"/>
+                        <field name="do_import_timesheets"/>
+                    </group>
+                    <group string="Odoo ➜ Clarity">
+                        <field name="do_export_projects"/>
+                        <field name="do_export_tasks"/>
+                        <field name="do_export_timesheets"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="full_resync"/>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Run Synchronisation" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
