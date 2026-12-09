@@ -363,7 +363,7 @@ class MyobBackend(models.Model):
             self.write({'state': 'error', 'last_error': str(exc)})
             raise UserError(_('Connection failed: %s', exc)) from exc
         self.write({'state': 'connected', 'last_error': False})
-        return self._notify(_('Connection OK — company file "%s".', info.get('Name') or self.company_file_id.name))
+        return self._notify(_('Connection OK: company file "%s".', info.get('Name') or self.company_file_id.name))
 
     def _notify(self, message, kind='success'):
         return {

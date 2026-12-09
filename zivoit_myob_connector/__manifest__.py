@@ -2,9 +2,9 @@
 # Part of Zivo IT Technologies. See LICENSE file for full copyright and licensing details.
 {
     'name': 'MYOB Odoo Connector | MYOB Business AccountRight Integration | Two-Way Sync',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Accounting/Accounting',
-    'summary': 'Two-way MYOB Business / AccountRight ⇄ Odoo connector: customers, '
+    'summary': 'Two-way MYOB Business / AccountRight and Odoo connector: customers, '
                'suppliers, items, invoices, bills, payments, chart of accounts and '
                'tax codes with OAuth 2.0, granular scopes, scheduled sync and sync logs. '
                'MYOB integration, MYOB sync, AccountRight connector, MYOB accounting.',
