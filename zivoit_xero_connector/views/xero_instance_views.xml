@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== List ===================== -->
+    <record id="view_xero_instance_list" model="ir.ui.view">
+        <field name="name">xero.instance.list</field>
+        <field name="model">xero.instance</field>
+        <field name="arch" type="xml">
+            <list string="Xero Connections">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="tenant_name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="auto_sync" widget="boolean_toggle"/>
+                <field name="last_sync_at"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'" decoration-warning="state == 'select_tenant'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ===================== Kanban (dashboard) ===================== -->
+    <record id="view_xero_instance_kanban" model="ir.ui.view">
+        <field name="name">xero.instance.kanban</field>
+        <field name="model">xero.instance</field>
+        <field name="arch" type="xml">
+            <kanban class="o_xero_kanban" create="1">
+                <field name="state"/>
+                <field name="error_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center mb-2">
+                            <img src="/zivoit_xero_connector/static/src/img/xero_logo.png" alt="Xero"
+                                 style="width:42px;height:42px;" class="me-2 rounded-circle"/>
+                            <div class="flex-grow-1">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <div class="text-muted"><field name="tenant_name"/></div>
+                            </div>
+                            <field name="state" widget="badge" decoration-success="state == 'connected'"
+                                   decoration-danger="state == 'error'" decoration-warning="state == 'select_tenant'"/>
+                        </div>
+                        <div class="row g-1 text-center my-2">
+                            <div class="col-3"><div class="fs-4 fw-bold text-primary"><field name="partner_count"/></div><small class="text-muted">Contacts</small></div>
+                            <div class="col-3"><div class="fs-4 fw-bold text-primary"><field name="product_count"/></div><small class="text-muted">Items</small></div>
+                            <div class="col-3"><div class="fs-4 fw-bold text-primary"><field name="invoice_count"/></div><small class="text-muted">Documents</small></div>
+                            <div class="col-3"><div class="fs-4 fw-bold text-primary"><field name="payment_count"/></div><small class="text-muted">Payments</small></div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <small class="text-muted">Last sync: <field name="last_sync_at"/></small>
+                            <span t-if="record.error_count.raw_value" class="badge text-bg-danger" title="Failed sync operations">
+                                <i class="fa fa-exclamation-triangle me-1" title="Errors"/><field name="error_count"/> failed
+                            </span>
+                        </div>
+                        <div class="mt-2 d-flex gap-1">
+                            <button name="action_sync_all" type="object" class="btn btn-sm btn-primary"
+                                    invisible="state != 'connected'">Sync Now</button>
+                            <button name="action_open_sync_wizard" type="object" class="btn btn-sm btn-secondary"
+                                    invisible="state != 'connected'">Import / Export</button>
+                            <button name="action_connect" type="object" class="btn btn-sm btn-primary"
+                                    invisible="state == 'connected'" groups="zivoit_xero_connector.group_xero_manager">Connect to Xero</button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ===================== Form ===================== -->
+    <record id="view_xero_instance_form" model="ir.ui.view">
+        <field name="name">xero.instance.form</field>
+        <field name="model">xero.instance</field>
+        <field name="arch" type="xml">
+            <form string="Xero Connection">
+                <header>
+                    <button name="action_connect" type="object" string="Connect to Xero" class="btn-primary"
+                            invisible="state == 'connected'" groups="zivoit_xero_connector.group_xero_manager"/>
+                    <button name="action_sync_all" type="object" string="Sync Now" class="btn-primary"
+                            invisible="state != 'connected'"/>
+                    <button name="action_open_sync_wizard" type="object" string="Import / Export"
+                            invisible="state != 'connected'"/>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            invisible="state not in ('connected', 'error')"/>
+                    <button name="action_reload_tenants" type="object" string="Reload Organisations"
+                            invisible="state not in ('select_tenant', 'connected')" groups="zivoit_xero_connector.group_xero_manager"/>
+                    <button name="action_disconnect" type="object" string="Disconnect"
+                            invisible="state == 'draft'" groups="zivoit_xero_connector.group_xero_manager"
+                            confirm="Disconnect this Xero organisation? Existing links are kept."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_partners" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="partner_count" widget="statinfo" string="Contacts"/>
+                        </button>
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="fa-cubes">
+                            <field name="product_count" widget="statinfo" string="Items"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="invoice_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button name="action_view_payments" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="Logs"/>
+                        </button>
+                        <button name="action_view_errors" type="object" class="oe_stat_button text-danger"
+                                icon="fa-exclamation-triangle" invisible="not error_count">
+                            <field name="error_count" widget="statinfo" string="Errors"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Connected" bg_color="text-bg-success" invisible="state != 'connected'"/>
+                    <widget name="web_ribbon" title="Error" bg_color="text-bg-danger" invisible="state != 'error'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Zivo IT (AU) Xero"/></h1>
+                        <h4 class="text-muted" invisible="not tenant_name">
+                            <i class="fa fa-building-o me-1" title="Xero organisation"/><field name="tenant_name" readonly="1" class="d-inline"/>
+                        </h4>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <strong>Last error: </strong><field name="last_error" readonly="1" class="d-inline"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'select_tenant'">
+                        You authorised several Xero organisations. Choose the one to link on the <b>Organisations</b> tab.
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="tenant_id" readonly="1" invisible="not tenant_id"/>
+                            <field name="xero_base_currency" readonly="1" invisible="not xero_base_currency"/>
+                            <field name="connected_on" readonly="1" invisible="not connected_on"/>
+                            <field name="last_sync_at" readonly="1"/>
+                        </group>
+                        <group string="Xero App Credentials" groups="zivoit_xero_connector.group_xero_manager">
+                            <field name="client_id" password="False" placeholder="From developer.xero.com ▸ My Apps"/>
+                            <field name="client_secret" password="True"/>
+                            <field name="redirect_uri" widget="CopyClipboardChar"/>
+                            <field name="use_legacy_scopes"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sync Options" name="options">
+                            <group>
+                                <group string="What to synchronise">
+                                    <field name="contact_direction" string="Contacts"/>
+                                    <field name="item_direction" string="Products / Items"/>
+                                    <field name="invoice_direction" string="Customer Invoices"/>
+                                    <field name="bill_direction" string="Vendor Bills"/>
+                                    <field name="credit_note_direction" string="Credit Notes"/>
+                                    <field name="payment_direction" string="Payments"/>
+                                    <field name="import_accounts"/>
+                                    <field name="import_taxes"/>
+                                </group>
+                                <group string="Rules">
+                                    <field name="import_from_date"/>
+                                    <field name="export_invoice_status"/>
+                                    <field name="sync_on_post"/>
+                                    <field name="import_post_moves"/>
+                                    <field name="import_draft_documents"/>
+                                    <field name="create_missing_products"/>
+                                    <field name="auto_match_partner"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Defaults" name="defaults">
+                            <group>
+                                <group string="Odoo Journals">
+                                    <field name="sale_journal_id"/>
+                                    <field name="purchase_journal_id"/>
+                                    <field name="payment_journal_id"/>
+                                    <field name="default_income_account_id"/>
+                                    <field name="default_expense_account_id"/>
+                                </group>
+                                <group string="Xero Account Codes">
+                                    <field name="default_sale_account_code"/>
+                                    <field name="default_purchase_account_code"/>
+                                    <field name="default_bank_account_code"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Accounts" name="accounts">
+                            <field name="account_map_ids">
+                                <list editable="bottom" create="0">
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="xero_type"/>
+                                    <field name="xero_class" optional="show"/>
+                                    <field name="xero_status" optional="hide"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="account_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tax Rates" name="taxes">
+                            <field name="tax_map_ids">
+                                <list editable="bottom" create="0">
+                                    <field name="tax_type"/>
+                                    <field name="name"/>
+                                    <field name="rate"/>
+                                    <field name="can_apply_to_revenue" optional="hide"/>
+                                    <field name="can_apply_to_expenses" optional="hide"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="sale_tax_id"/>
+                                    <field name="purchase_tax_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Bank Accounts" name="banks">
+                            <p class="text-muted">Map Odoo bank/cash journals to Xero bank account codes. Used for payments in both directions.</p>
+                            <field name="journal_map_ids">
+                                <list editable="bottom">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="journal_id"/>
+                                    <field name="xero_account_code"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Automation &amp; Webhooks" name="automation">
+                            <group>
+                                <group string="Scheduled sync">
+                                    <field name="auto_sync"/>
+                                    <field name="sync_interval" invisible="not auto_sync"/>
+                                    <field name="next_sync_at" readonly="1" invisible="not auto_sync"/>
+                                </group>
+                                <group string="Real-time webhooks" groups="zivoit_xero_connector.group_xero_manager">
+                                    <field name="webhook_url" widget="CopyClipboardChar"/>
+                                    <field name="webhook_key" password="True"/>
+                                </group>
+                            </group>
+                            <group string="Incremental sync markers" groups="base.group_no_one">
+                                <field name="last_import_contact"/>
+                                <field name="last_import_item"/>
+                                <field name="last_import_invoice"/>
+                                <field name="last_import_credit_note"/>
+                                <field name="last_import_payment"/>
+                            </group>
+                        </page>
+                        <page string="Organisations" name="tenants" invisible="not tenant_ids">
+                            <field name="tenant_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                    <field name="is_selected" string="Linked"/>
+                                    <button name="action_select" type="object" string="Use this organisation"
+                                            class="btn-link" icon="fa-check" invisible="is_selected"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Setup Guide" name="guide">
+                            <div class="p-2">
+                                <h3>Connect Odoo to Xero in 4 steps</h3>
+                                <ol>
+                                    <li>Log in to <a href="https://developer.xero.com/app/manage" target="_blank">developer.xero.com ▸ My Apps</a> and click <b>New app</b> (type: <i>Web app</i>).</li>
+                                    <li>Paste the <b>Redirect URI</b> shown above into the app's "Redirect URIs" and save.</li>
+                                    <li>Copy the app's <b>Client ID</b> and generate a <b>Client Secret</b>, then paste both here.</li>
+                                    <li>Click <b>Connect to Xero</b>, log in, choose your organisation and allow access.</li>
+                                </ol>
+                                <p><b>Webhooks (optional):</b> in your Xero app open <i>Webhooks</i>, subscribe to Contacts and Invoices, paste the <b>Webhook URL</b> above and copy the Webhooks key back here.</p>
+                                <p class="text-muted">Apps created after 2 March 2026 use Xero's granular scopes automatically. Tick "Use legacy broad scopes" only for older apps that still use accounting.transactions.</p>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_xero_instance_search" model="ir.ui.view">
+        <field name="name">xero.instance.search</field>
+        <field name="model">xero.instance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="tenant_name"/>
+                <filter name="connected" string="Connected" domain="[('state', '=', 'connected')]"/>
+                <filter name="error" string="In Error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_xero_instance" model="ir.actions.act_window">
+        <field name="name">Xero Connections</field>
+        <field name="res_model">xero.instance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect your first Xero organisation</p>
+            <p>Create a connection, paste your Xero app credentials and click <b>Connect to Xero</b>.</p>
+        </field>
+    </record>
+
+    <!-- Page shown when the OAuth callback cannot be matched -->
+    <template id="xero_oauth_result" name="Xero authorisation">
+        <t t-call="web.layout">
+            <t t-set="title">Xero</t>
+            <div class="container py-5 text-center">
+                <h2 t-if="ok">Connected to Xero</h2>
+                <h2 t-else="">Xero authorisation failed</h2>
+                <p t-out="message"/>
+                <a href="/odoo" class="btn btn-primary">Back to Odoo</a>
+            </div>
+        </t>
+    </template>
+</odoo>

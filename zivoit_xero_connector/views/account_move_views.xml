@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_xero" model="ir.ui.view">
+        <field name="name">account.move.form.xero</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_xero_export" type="object" string="Push to Xero"
+                        groups="zivoit_xero_connector.group_xero_user"
+                        invisible="state != 'posted' or xero_synced or move_type not in ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')"/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_xero_view_links" type="object" class="oe_stat_button" icon="fa-cloud"
+                        invisible="not xero_synced" groups="zivoit_xero_connector.group_xero_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">In Xero</span>
+                        <span class="o_stat_value"><field name="xero_ref"/></span>
+                    </div>
+                </button>
+                <field name="xero_synced" invisible="1"/>
+            </div>
+        </field>
+    </record>
+    <record id="view_invoice_list_xero" model="ir.ui.view">
+        <field name="name">account.move.list.xero</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <field name="status_in_payment" position="before">
+                <field name="xero_synced" string="In Xero" optional="show" widget="boolean"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_xero" model="ir.ui.view">
+        <field name="name">account.move.search.xero</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="xero_synced" string="In Xero" domain="[('xero_synced', '=', True)]"/>
+                <filter name="xero_not_synced" string="Not in Xero" domain="[('xero_synced', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_server_move_xero_export" model="ir.actions.server">
+        <field name="name">Push to Xero</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('zivoit_xero_connector.group_xero_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_xero_export()</field>
+    </record>
+</odoo>

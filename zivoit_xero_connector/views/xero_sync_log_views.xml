@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xero_sync_log_list" model="ir.ui.view">
+        <field name="name">xero.sync.log.list</field>
+        <field name="model">xero.sync.log</field>
+        <field name="arch" type="xml">
+            <list string="Sync Logs" create="0" decoration-danger="status == 'error'" decoration-muted="status == 'skipped'">
+                <header>
+                    <button name="action_retry" type="object" string="Retry Selected"/>
+                </header>
+                <field name="create_date" string="Date"/>
+                <field name="instance_id" optional="show"/>
+                <field name="operation"/>
+                <field name="direction" widget="badge" decoration-info="direction == 'import'" decoration-success="direction == 'export'"/>
+                <field name="record_name"/>
+                <field name="xero_id" optional="hide"/>
+                <field name="message" optional="show"/>
+                <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_xero_sync_log_form" model="ir.ui.view">
+        <field name="name">xero.sync.log.form</field>
+        <field name="model">xero.sync.log</field>
+        <field name="arch" type="xml">
+            <form string="Sync Log" create="0" edit="0">
+                <header>
+                    <button name="action_retry" type="object" string="Retry" class="btn-primary"
+                            invisible="status != 'error' or direction != 'export'"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_record" type="object" class="oe_stat_button" icon="fa-external-link"
+                                string="Open Record" invisible="not res_id"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="operation"/>
+                            <field name="direction"/>
+                            <field name="instance_id"/>
+                            <field name="create_date" string="Date"/>
+                        </group>
+                        <group>
+                            <field name="record_name"/>
+                            <field name="res_model"/>
+                            <field name="xero_id"/>
+                            <field name="retried"/>
+                        </group>
+                    </group>
+                    <field name="message" nolabel="1" placeholder="No message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_xero_sync_log_search" model="ir.ui.view">
+        <field name="name">xero.sync.log.search</field>
+        <field name="model">xero.sync.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="record_name"/>
+                <field name="message"/>
+                <field name="xero_id"/>
+                <filter name="errors" string="Errors" domain="[('status', '=', 'error')]"/>
+                <filter name="success" string="Success" domain="[('status', '=', 'success')]"/>
+                <separator/>
+                <filter name="imports" string="Imports" domain="[('direction', '=', 'import')]"/>
+                <filter name="exports" string="Exports" domain="[('direction', '=', 'export')]"/>
+                <separator/>
+                <filter name="today" string="Today" domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="g_operation" string="Operation" context="{'group_by': 'operation'}"/>
+                    <filter name="g_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_xero_sync_log" model="ir.actions.act_window">
+        <field name="name">Sync Logs</field>
+        <field name="res_model">xero.sync.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

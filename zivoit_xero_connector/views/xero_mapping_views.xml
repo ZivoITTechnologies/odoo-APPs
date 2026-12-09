@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xero_record_map_list" model="ir.ui.view">
+        <field name="name">xero.record.map.list</field>
+        <field name="model">xero.record.map</field>
+        <field name="arch" type="xml">
+            <list string="Xero Links" create="0">
+                <field name="instance_id"/>
+                <field name="xero_type" widget="badge"/>
+                <field name="record_name" string="Odoo Record"/>
+                <field name="xero_number"/>
+                <field name="xero_id" optional="show"/>
+                <field name="last_direction" widget="badge" decoration-info="last_direction == 'import'" decoration-success="last_direction == 'export'"/>
+                <field name="last_sync"/>
+                <field name="res_model" optional="hide"/>
+                <button name="action_open_record" type="object" icon="fa-external-link" title="Open record"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_xero_record_map_form" model="ir.ui.view">
+        <field name="name">xero.record.map.form</field>
+        <field name="model">xero.record.map</field>
+        <field name="arch" type="xml">
+            <form string="Xero Link">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_record" type="object" class="oe_stat_button" icon="fa-external-link" string="Open Record"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="instance_id"/>
+                            <field name="xero_type"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                            <field name="record_name"/>
+                        </group>
+                        <group>
+                            <field name="xero_id"/>
+                            <field name="xero_number"/>
+                            <field name="xero_updated"/>
+                            <field name="last_direction"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_xero_record_map_search" model="ir.ui.view">
+        <field name="name">xero.record.map.search</field>
+        <field name="model">xero.record.map</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="xero_id"/>
+                <field name="xero_number"/>
+                <field name="instance_id"/>
+                <filter name="f_contact" string="Contacts" domain="[('xero_type', '=', 'contact')]"/>
+                <filter name="f_item" string="Items" domain="[('xero_type', '=', 'item')]"/>
+                <filter name="f_invoice" string="Invoices" domain="[('xero_type', '=', 'invoice')]"/>
+                <filter name="f_bill" string="Bills" domain="[('xero_type', '=', 'bill')]"/>
+                <filter name="f_credit" string="Credit Notes" domain="[('xero_type', '=', 'credit_note')]"/>
+                <filter name="f_payment" string="Payments" domain="[('xero_type', '=', 'payment')]"/>
+                <group>
+                    <filter name="g_type" string="Type" context="{'group_by': 'xero_type'}"/>
+                    <filter name="g_instance" string="Connection" context="{'group_by': 'instance_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_xero_record_map" model="ir.actions.act_window">
+        <field name="name">Linked Records</field>
+        <field name="res_model">xero.record.map</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_xero_account_map_list" model="ir.ui.view">
+        <field name="name">xero.account.map.list</field>
+        <field name="model">xero.account.map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0">
+                <field name="instance_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="xero_type"/>
+                <field name="xero_class"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="account_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_xero_account_map" model="ir.actions.act_window">
+        <field name="name">Account Mapping</field>
+        <field name="res_model">xero.account.map</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_xero_tax_map_list" model="ir.ui.view">
+        <field name="name">xero.tax.map.list</field>
+        <field name="model">xero.tax.map</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0">
+                <field name="instance_id"/>
+                <field name="tax_type"/>
+                <field name="name"/>
+                <field name="rate"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="sale_tax_id"/>
+                <field name="purchase_tax_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_xero_tax_map" model="ir.actions.act_window">
+        <field name="name">Tax Rate Mapping</field>
+        <field name="res_model">xero.tax.map</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

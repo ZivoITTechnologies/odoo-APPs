@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_xero_root" name="Xero" sequence="45"
+              web_icon="zivoit_xero_connector,static/description/icon.png"
+              groups="zivoit_xero_connector.group_xero_user"/>
+
+    <menuitem id="menu_xero_connections" name="Connections" parent="menu_xero_root"
+              action="action_xero_instance" sequence="10"/>
+
+    <menuitem id="menu_xero_sync" name="Synchronisation" parent="menu_xero_root" sequence="20"/>
+    <menuitem id="menu_xero_sync_wizard" name="Import / Export" parent="menu_xero_sync"
+              action="action_xero_sync_wizard" sequence="10"/>
+    <menuitem id="menu_xero_links" name="Linked Records" parent="menu_xero_sync"
+              action="action_xero_record_map" sequence="20"/>
+    <menuitem id="menu_xero_logs" name="Sync Logs" parent="menu_xero_sync"
+              action="action_xero_sync_log" sequence="30"/>
+    <menuitem id="menu_xero_webhooks" name="Webhook Events" parent="menu_xero_sync"
+              action="action_xero_webhook_event" sequence="40"/>
+
+    <menuitem id="menu_xero_config" name="Configuration" parent="menu_xero_root" sequence="90"
+              groups="zivoit_xero_connector.group_xero_manager"/>
+    <menuitem id="menu_xero_config_connections" name="Connections" parent="menu_xero_config"
+              action="action_xero_instance" sequence="5"/>
+    <menuitem id="menu_xero_account_map" name="Accounts" parent="menu_xero_config"
+              action="action_xero_account_map" sequence="10"/>
+    <menuitem id="menu_xero_tax_map" name="Tax Rates" parent="menu_xero_config"
+              action="action_xero_tax_map" sequence="20"/>
+
+    <!-- Shortcut under Accounting -->
+    <menuitem id="menu_account_xero" name="Xero Connector" parent="account.menu_finance_configuration"
+              action="action_xero_instance" sequence="99" groups="zivoit_xero_connector.group_xero_manager"/>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xero_webhook_event_list" model="ir.ui.view">
+        <field name="name">xero.webhook.event.list</field>
+        <field name="model">xero.webhook.event</field>
+        <field name="arch" type="xml">
+            <list string="Webhook Events" create="0" decoration-danger="state == 'error'" decoration-muted="state == 'ignored'">
+                <header>
+                    <button name="action_process" type="object" string="Process Now"/>
+                </header>
+                <field name="create_date" string="Received"/>
+                <field name="instance_id"/>
+                <field name="event_category"/>
+                <field name="event_type"/>
+                <field name="resource_id"/>
+                <field name="message" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'pending'" decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_xero_webhook_event" model="ir.actions.act_window">
+        <field name="name">Webhook Events</field>
+        <field name="res_model">xero.webhook.event</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

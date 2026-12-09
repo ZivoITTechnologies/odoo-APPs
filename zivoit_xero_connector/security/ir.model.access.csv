@@ -1,0 +1,18 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_xero_instance_user,xero.instance user,model_xero_instance,group_xero_user,1,1,0,0
+access_xero_instance_manager,xero.instance manager,model_xero_instance,group_xero_manager,1,1,1,1
+access_xero_tenant_user,xero.tenant user,model_xero_tenant,group_xero_user,1,0,0,0
+access_xero_tenant_manager,xero.tenant manager,model_xero_tenant,group_xero_manager,1,1,1,1
+access_xero_record_map_user,xero.record.map user,model_xero_record_map,group_xero_user,1,1,1,0
+access_xero_record_map_manager,xero.record.map manager,model_xero_record_map,group_xero_manager,1,1,1,1
+access_xero_account_map_user,xero.account.map user,model_xero_account_map,group_xero_user,1,1,1,0
+access_xero_account_map_manager,xero.account.map manager,model_xero_account_map,group_xero_manager,1,1,1,1
+access_xero_tax_map_user,xero.tax.map user,model_xero_tax_map,group_xero_user,1,1,1,0
+access_xero_tax_map_manager,xero.tax.map manager,model_xero_tax_map,group_xero_manager,1,1,1,1
+access_xero_journal_map_user,xero.journal.map user,model_xero_journal_map,group_xero_user,1,0,0,0
+access_xero_journal_map_manager,xero.journal.map manager,model_xero_journal_map,group_xero_manager,1,1,1,1
+access_xero_sync_log_user,xero.sync.log user,model_xero_sync_log,group_xero_user,1,1,1,0
+access_xero_sync_log_manager,xero.sync.log manager,model_xero_sync_log,group_xero_manager,1,1,1,1
+access_xero_webhook_event_user,xero.webhook.event user,model_xero_webhook_event,group_xero_user,1,1,0,0
+access_xero_webhook_event_manager,xero.webhook.event manager,model_xero_webhook_event,group_xero_manager,1,1,1,1
+access_xero_sync_wizard_user,xero.sync.wizard user,model_xero_sync_wizard,group_xero_user,1,1,1,1

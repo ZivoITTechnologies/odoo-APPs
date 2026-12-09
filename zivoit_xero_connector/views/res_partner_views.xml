@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_xero" model="ir.ui.view">
+        <field name="name">res.partner.form.xero</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_xero_view_links" type="object" class="oe_stat_button" icon="fa-cloud"
+                        invisible="not xero_synced" groups="zivoit_xero_connector.group_xero_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">In Xero</span>
+                        <span class="o_stat_value"><field name="xero_ref"/></span>
+                    </div>
+                </button>
+                <field name="xero_synced" invisible="1"/>
+            </div>
+        </field>
+    </record>
+
+    <record id="view_partner_search_xero" model="ir.ui.view">
+        <field name="name">res.partner.search.xero</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="xero_synced" string="In Xero" domain="[('xero_synced', '=', True)]"/>
+                <filter name="xero_not_synced" string="Not in Xero" domain="[('xero_synced', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_server_partner_xero_export" model="ir.actions.server">
+        <field name="name">Push to Xero</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('zivoit_xero_connector.group_xero_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_xero_export()</field>
+    </record>
+</odoo>

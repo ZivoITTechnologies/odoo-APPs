@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_xero_auto_sync" model="ir.cron">
+        <field name="name">Xero: Scheduled synchronisation</field>
+        <field name="model_id" ref="model_xero_instance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_sync()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_xero_webhook_events" model="ir.cron">
+        <field name="name">Xero: Process webhook events</field>
+        <field name="model_id" ref="model_xero_webhook_event"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_events()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_xero_refresh_tokens" model="ir.cron">
+        <field name="name">Xero: Keep connections alive (token refresh)</field>
+        <field name="model_id" ref="model_xero_instance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_tokens()</field>
+        <field name="interval_number">7</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
