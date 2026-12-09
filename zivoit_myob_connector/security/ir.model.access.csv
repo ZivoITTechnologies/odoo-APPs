@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_myob_backend_user,myob.backend user,model_myob_backend,group_myob_user,1,0,0,0
+access_myob_backend_manager,myob.backend manager,model_myob_backend,group_myob_manager,1,1,1,1
+access_myob_token_manager,myob.token manager,model_myob_token,group_myob_manager,1,1,1,1
+access_myob_company_file_user,myob.company.file user,model_myob_company_file,group_myob_user,1,0,0,0
+access_myob_company_file_manager,myob.company.file manager,model_myob_company_file,group_myob_manager,1,1,1,1
+access_myob_account_user,myob.account user,model_myob_account,group_myob_user,1,0,0,0
+access_myob_account_manager,myob.account manager,model_myob_account,group_myob_manager,1,1,1,1
+access_myob_tax_code_user,myob.tax.code user,model_myob_tax_code,group_myob_user,1,0,0,0
+access_myob_tax_code_manager,myob.tax.code manager,model_myob_tax_code,group_myob_manager,1,1,1,1
+access_myob_mapping_user,myob.mapping user,model_myob_mapping,group_myob_user,1,1,1,0
+access_myob_mapping_manager,myob.mapping manager,model_myob_mapping,group_myob_manager,1,1,1,1
+access_myob_sync_log_user,myob.sync.log user,model_myob_sync_log,group_myob_user,1,1,1,0
+access_myob_sync_log_manager,myob.sync.log manager,model_myob_sync_log,group_myob_manager,1,1,1,1
+access_myob_sync_log_line_user,myob.sync.log.line user,model_myob_sync_log_line,group_myob_user,1,1,1,0
+access_myob_sync_log_line_manager,myob.sync.log.line manager,model_myob_sync_log_line,group_myob_manager,1,1,1,1
+access_myob_sync_wizard_user,myob.sync.wizard user,model_myob_sync_wizard,group_myob_user,1,1,1,1

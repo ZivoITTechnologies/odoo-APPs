@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_myob_sync_wizard_form" model="ir.ui.view">
+        <field name="name">myob.sync.wizard.form</field>
+        <field name="model">myob.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Synchronise with MYOB">
+                <group>
+                    <field name="backend_id" options="{'no_create': True}"/>
+                </group>
+                <group>
+                    <group string="Import from MYOB">
+                        <field name="master"/>
+                        <field name="import_customer"/>
+                        <field name="import_supplier"/>
+                        <field name="import_item"/>
+                        <field name="import_invoice"/>
+                        <field name="import_bill"/>
+                        <field name="import_payment"/>
+                    </group>
+                    <group string="Export to MYOB">
+                        <field name="export_customer"/>
+                        <field name="export_supplier"/>
+                        <field name="export_item"/>
+                        <field name="export_invoice"/>
+                        <field name="export_bill"/>
+                        <field name="export_payment"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="full_resync"/>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Run Sync" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_myob_sync_wizard" model="ir.actions.act_window">
+        <field name="name">Synchronise with MYOB</field>
+        <field name="res_model">myob.sync.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

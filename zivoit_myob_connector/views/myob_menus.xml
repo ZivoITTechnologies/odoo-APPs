@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_myob_root" name="MYOB Connector" sequence="60"
+              web_icon="zivoit_myob_connector,static/description/icon.png"
+              groups="zivoit_myob_connector.group_myob_user"/>
+
+    <menuitem id="menu_myob_dashboard" name="Connections" parent="menu_myob_root"
+              action="action_myob_backend" sequence="10"/>
+
+    <menuitem id="menu_myob_operations" name="Operations" parent="menu_myob_root" sequence="20"/>
+    <menuitem id="menu_myob_sync_wizard" name="Sync Now" parent="menu_myob_operations"
+              action="action_myob_sync_wizard" sequence="10"/>
+    <menuitem id="menu_myob_sync_log" name="Sync Logs" parent="menu_myob_operations"
+              action="action_myob_sync_log" sequence="20"/>
+
+    <menuitem id="menu_myob_data" name="Data" parent="menu_myob_root" sequence="30"/>
+    <menuitem id="menu_myob_mapping" name="Record Mappings" parent="menu_myob_data"
+              action="action_myob_mapping" sequence="10"/>
+    <menuitem id="menu_myob_account" name="MYOB Accounts" parent="menu_myob_data"
+              action="action_myob_account" sequence="20"/>
+    <menuitem id="menu_myob_tax_code" name="MYOB Tax Codes" parent="menu_myob_data"
+              action="action_myob_tax_code" sequence="30"/>
+    <menuitem id="menu_myob_company_file" name="Company Files" parent="menu_myob_data"
+              action="action_myob_company_file" sequence="40"
+              groups="zivoit_myob_connector.group_myob_manager"/>
+</odoo>

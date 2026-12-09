@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_myob" model="ir.ui.view">
+        <field name="name">product.template.form.myob</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="myob_synced" invisible="1"/>
+                <button name="action_myob_send" type="object" class="oe_stat_button" icon="fa-cloud-upload"
+                        groups="zivoit_myob_connector.group_myob_user" help="Create or update this item in MYOB">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value text-success" invisible="not myob_synced">In MYOB</span>
+                        <span class="o_stat_value" invisible="myob_synced">Send</span>
+                        <span class="o_stat_text">to MYOB</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_product_send_myob" model="ir.actions.server">
+        <field name="name">Send to MYOB</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="group_ids" eval="[(4, ref('zivoit_myob_connector.group_myob_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_myob_send()</field>
+    </record>
+</odoo>

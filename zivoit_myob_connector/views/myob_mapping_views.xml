@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_myob_mapping_list" model="ir.ui.view">
+        <field name="name">myob.mapping.list</field>
+        <field name="model">myob.mapping</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="myob_type" widget="badge"/>
+                <field name="record_name"/>
+                <field name="myob_number"/>
+                <field name="myob_layout" optional="hide"/>
+                <field name="direction" widget="badge" decoration-info="direction == 'import'"
+                       decoration-success="direction == 'export'"/>
+                <field name="last_sync"/>
+                <field name="myob_uid" optional="show"/>
+                <field name="row_version" optional="hide"/>
+                <field name="backend_id" optional="hide"/>
+                <button name="action_open_record" type="object" icon="fa-external-link" title="Open record"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_myob_mapping_form" model="ir.ui.view">
+        <field name="name">myob.mapping.form</field>
+        <field name="model">myob.mapping</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="backend_id"/>
+                            <field name="myob_type"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                            <field name="record_name"/>
+                        </group>
+                        <group>
+                            <field name="myob_uid"/>
+                            <field name="myob_number"/>
+                            <field name="myob_layout"/>
+                            <field name="row_version"/>
+                            <field name="direction"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_myob_mapping_search" model="ir.ui.view">
+        <field name="name">myob.mapping.search</field>
+        <field name="model">myob.mapping</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="myob_uid"/>
+                <field name="myob_number"/>
+                <filter name="contacts" string="Contacts" domain="[('myob_type', 'in', ('customer', 'supplier'))]"/>
+                <filter name="items" string="Items" domain="[('myob_type', '=', 'item')]"/>
+                <filter name="docs" string="Invoices &amp; Bills" domain="[('myob_type', 'in', ('invoice', 'bill'))]"/>
+                <filter name="payments" string="Payments" domain="[('myob_type', 'in', ('customer_payment', 'supplier_payment'))]"/>
+                <separator/>
+                <filter name="imported" string="Imported" domain="[('direction', '=', 'import')]"/>
+                <filter name="exported" string="Exported" domain="[('direction', '=', 'export')]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'myob_type'}"/>
+                    <filter name="group_backend" string="Connection" context="{'group_by': 'backend_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_myob_mapping" model="ir.actions.act_window">
+        <field name="name">MYOB Mappings</field>
+        <field name="res_model">myob.mapping</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

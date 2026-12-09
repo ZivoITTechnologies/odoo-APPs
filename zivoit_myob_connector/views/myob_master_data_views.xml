@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_myob_account_list" model="ir.ui.view">
+        <field name="name">myob.account.list</field>
+        <field name="model">myob.account</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" decoration-muted="is_header">
+                <field name="display_code"/>
+                <field name="name" readonly="1"/>
+                <field name="classification" readonly="1"/>
+                <field name="account_type" readonly="1"/>
+                <field name="is_header" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="odoo_account_id" readonly="is_header" options="{'no_create': True}"/>
+                <field name="backend_id" optional="hide" readonly="1"/>
+                <field name="myob_uid" optional="hide" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_myob_account_search" model="ir.ui.view">
+        <field name="name">myob.account.search</field>
+        <field name="model">myob.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('display_code', 'ilike', self)]"/>
+                <field name="odoo_account_id"/>
+                <filter name="unmapped" string="Not Mapped" domain="[('odoo_account_id', '=', False), ('is_header', '=', False)]"/>
+                <filter name="detail" string="Detail Accounts" domain="[('is_header', '=', False)]"/>
+                <group>
+                    <filter name="group_class" string="Classification" context="{'group_by': 'classification'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_myob_account" model="ir.actions.act_window">
+        <field name="name">MYOB Accounts</field>
+        <field name="res_model">myob.account</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_detail': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No MYOB accounts yet</p>
+            <p>Open your connection and click <b>Import Accounts &amp; Tax Codes</b>.</p>
+        </field>
+    </record>
+
+    <record id="view_myob_tax_code_list" model="ir.ui.view">
+        <field name="name">myob.tax.code.list</field>
+        <field name="model">myob.tax.code</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0">
+                <field name="code" readonly="1"/>
+                <field name="name" readonly="1"/>
+                <field name="tax_type" readonly="1"/>
+                <field name="rate" readonly="1"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="odoo_sale_tax_id" options="{'no_create': True}"/>
+                <field name="odoo_purchase_tax_id" options="{'no_create': True}"/>
+                <field name="backend_id" optional="hide" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_myob_tax_code" model="ir.actions.act_window">
+        <field name="name">MYOB Tax Codes</field>
+        <field name="res_model">myob.tax.code</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_myob_company_file_list" model="ir.ui.view">
+        <field name="name">myob.company.file.list</field>
+        <field name="model">myob.company.file</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="backend_id"/>
+                <field name="myob_id"/>
+                <field name="country"/>
+                <field name="product_version"/>
+                <field name="uri" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_myob_company_file" model="ir.actions.act_window">
+        <field name="name">MYOB Company Files</field>
+        <field name="res_model">myob.company.file</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

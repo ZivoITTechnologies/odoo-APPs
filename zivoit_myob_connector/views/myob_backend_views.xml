@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_myob_backend_kanban" model="ir.ui.view">
+        <field name="name">myob.backend.kanban</field>
+        <field name="model">myob.backend</field>
+        <field name="arch" type="xml">
+            <kanban class="o_myob_kanban" create="1">
+                <field name="state"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <field name="name" class="fw-bold fs-4"/>
+                                <div class="text-muted"><field name="company_id"/></div>
+                                <div class="text-muted small" invisible="not company_file_id">
+                                    <i class="fa fa-database me-1" title="Company file"/><field name="company_file_id"/>
+                                </div>
+                            </div>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'connected'"
+                                   decoration-danger="state == 'error'"
+                                   decoration-muted="state == 'draft'"/>
+                        </div>
+                        <div class="row g-2 mt-2 text-center">
+                            <div class="col-4">
+                                <a type="object" name="action_view_mappings" context="{'myob_type': 'customer,supplier'}" class="d-block border rounded p-2">
+                                    <div class="fs-3 fw-bold text-primary"><t t-out="(record.customer_count.raw_value or 0) + (record.supplier_count.raw_value or 0)"/></div>
+                                    <div class="small text-muted">Contacts</div>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a type="object" name="action_view_mappings" context="{'myob_type': 'item'}" class="d-block border rounded p-2">
+                                    <div class="fs-3 fw-bold text-primary"><field name="item_count"/></div>
+                                    <div class="small text-muted">Items</div>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a type="object" name="action_view_mappings" context="{'myob_type': 'invoice,bill'}" class="d-block border rounded p-2">
+                                    <div class="fs-3 fw-bold text-primary"><t t-out="(record.invoice_count.raw_value or 0) + (record.bill_count.raw_value or 0)"/></div>
+                                    <div class="small text-muted">Invoices &amp; Bills</div>
+                                </a>
+                            </div>
+                        </div>
+                        <field name="customer_count" invisible="1"/>
+                        <field name="supplier_count" invisible="1"/>
+                        <field name="invoice_count" invisible="1"/>
+                        <field name="bill_count" invisible="1"/>
+                        <footer class="mt-3 pt-2 border-top">
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <span class="small text-muted">
+                                    <i class="fa fa-clock-o me-1" title="Last sync"/>Last sync: <field name="last_sync_date" widget="datetime"/>
+                                </span>
+                                <div>
+                                    <button name="action_view_logs" type="object" class="btn btn-sm btn-light me-1">Logs</button>
+                                    <button name="action_open_sync_wizard" type="object" class="btn btn-sm btn-primary"
+                                            invisible="state != 'connected'">Sync Now</button>
+                                </div>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_myob_backend_list" model="ir.ui.view">
+        <field name="name">myob.backend.list</field>
+        <field name="model">myob.backend</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="company_file_id"/>
+                <field name="auto_sync"/>
+                <field name="last_sync_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_myob_backend_form" model="ir.ui.view">
+        <field name="name">myob.backend.form</field>
+        <field name="model">myob.backend</field>
+        <field name="arch" type="xml">
+            <form string="MYOB Connection">
+                <header>
+                    <button name="action_connect" type="object" string="Connect to MYOB" class="btn-primary"
+                            invisible="is_authorised" groups="zivoit_myob_connector.group_myob_manager"/>
+                    <button name="action_open_sync_wizard" type="object" string="Sync Now" class="btn-primary"
+                            invisible="not is_authorised or not company_file_id"/>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            invisible="not is_authorised"/>
+                    <button name="action_import_master_data" type="object" string="Import Accounts &amp; Tax Codes"
+                            invisible="not is_authorised or not company_file_id"
+                            groups="zivoit_myob_connector.group_myob_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_mappings" type="object" class="oe_stat_button" icon="fa-users"
+                                context="{'myob_type': 'customer,supplier'}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="customer_count" nolabel="1"/> / <field name="supplier_count" nolabel="1"/></span>
+                                <span class="o_stat_text">Cust. / Supp.</span>
+                            </div>
+                        </button>
+                        <button name="action_view_mappings" type="object" class="oe_stat_button" icon="fa-cube"
+                                context="{'myob_type': 'item'}">
+                            <field name="item_count" widget="statinfo" string="Items"/>
+                        </button>
+                        <button name="action_view_mappings" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                context="{'myob_type': 'invoice,bill'}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="invoice_count" nolabel="1"/> / <field name="bill_count" nolabel="1"/></span>
+                                <span class="o_stat_text">Inv. / Bills</span>
+                            </div>
+                        </button>
+                        <button name="action_view_mappings" type="object" class="oe_stat_button" icon="fa-money"
+                                context="{'myob_type': 'customer_payment,supplier_payment'}">
+                            <field name="payment_count" widget="statinfo" string="Payments"/>
+                        </button>
+                        <button name="action_view_accounts" type="object" class="oe_stat_button" icon="fa-book">
+                            <field name="account_count" widget="statinfo" string="Accounts"/>
+                        </button>
+                        <button name="action_view_tax_codes" type="object" class="oe_stat_button" icon="fa-percent">
+                            <field name="tax_code_count" widget="statinfo" string="Tax Codes"/>
+                        </button>
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="log_count" widget="statinfo" string="Sync Logs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_authorised" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. MYOB Business – Head Office"/></h1>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <strong>Last error: </strong><field name="last_error" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="MYOB Company File">
+                            <field name="company_file_id" options="{'no_create': True}"/>
+                            <field name="connected_user"/>
+                            <field name="token_expiry" invisible="not is_authorised"/>
+                            <field name="last_sync_date"/>
+                        </group>
+                        <group string="Odoo">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="auto_sync" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sync Options" name="sync">
+                            <group>
+                                <group string="Contacts &amp; Items">
+                                    <label for="import_customers" string="Customers"/>
+                                    <div class="o_row">
+                                        <field name="import_customers"/><span>Import</span>
+                                        <field name="export_customers"/><span>Export</span>
+                                    </div>
+                                    <label for="import_suppliers" string="Suppliers"/>
+                                    <div class="o_row">
+                                        <field name="import_suppliers"/><span>Import</span>
+                                        <field name="export_suppliers"/><span>Export</span>
+                                    </div>
+                                    <label for="import_items" string="Items / Products"/>
+                                    <div class="o_row">
+                                        <field name="import_items"/><span>Import</span>
+                                        <field name="export_items"/><span>Export</span>
+                                    </div>
+                                </group>
+                                <group string="Transactions">
+                                    <label for="import_invoices" string="Sale Invoices"/>
+                                    <div class="o_row">
+                                        <field name="import_invoices"/><span>Import</span>
+                                        <field name="export_invoices"/><span>Export</span>
+                                    </div>
+                                    <label for="import_bills" string="Purchase Bills"/>
+                                    <div class="o_row">
+                                        <field name="import_bills"/><span>Import</span>
+                                        <field name="export_bills"/><span>Export</span>
+                                    </div>
+                                    <label for="import_payments" string="Payments"/>
+                                    <div class="o_row">
+                                        <field name="import_payments"/><span>Import</span>
+                                        <field name="export_payments"/><span>Export</span>
+                                    </div>
+                                </group>
+                                <group string="Rules">
+                                    <field name="import_from_date"/>
+                                    <field name="export_from_date"/>
+                                    <field name="auto_post_imported"/>
+                                    <field name="invoice_layout"/>
+                                    <field name="send_invoice_number"/>
+                                </group>
+                                <group string="Performance">
+                                    <field name="batch_size"/>
+                                    <field name="log_retention_days"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Default Accounts &amp; Taxes" name="defaults">
+                            <group>
+                                <group string="MYOB Accounts">
+                                    <field name="default_income_account_id" options="{'no_create': True}"/>
+                                    <field name="default_expense_account_id" options="{'no_create': True}"/>
+                                    <field name="deposit_account_id" options="{'no_create': True}"/>
+                                </group>
+                                <group string="MYOB Tax Codes">
+                                    <field name="default_sale_tax_code_id" options="{'no_create': True}"/>
+                                    <field name="default_purchase_tax_code_id" options="{'no_create': True}"/>
+                                    <field name="no_tax_code_id" options="{'no_create': True}"/>
+                                    <field name="freight_tax_code_id" options="{'no_create': True}"/>
+                                </group>
+                                <group string="Odoo Journals (imports)">
+                                    <field name="sale_journal_id"/>
+                                    <field name="purchase_journal_id"/>
+                                    <field name="payment_journal_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="API Credentials" name="credentials" groups="zivoit_myob_connector.group_myob_manager">
+                            <div class="alert alert-info" role="alert">
+                                Create an app on <a href="https://my.myob.com.au/au/bd/DevAppList.aspx" target="_blank">my.myob.com</a>
+                                (Developer &gt; API Keys), register the Redirect URI below, then paste the API Key and Secret
+                                and click <b>Connect to MYOB</b>. Only MYOB company-file administrators can approve access.
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="client_id" password="True"/>
+                                    <field name="client_secret" password="True"/>
+                                    <field name="redirect_uri" widget="CopyClipboardChar"/>
+                                </group>
+                                <group>
+                                    <field name="scope"/>
+                                    <field name="cf_username"/>
+                                    <field name="cf_password" password="True"/>
+                                </group>
+                            </group>
+                            <div class="d-flex gap-2 mb-3" invisible="not is_authorised">
+                                <button name="action_connect" type="object" string="Re-authorise" icon="fa-refresh"
+                                        class="btn-secondary"/>
+                                <button name="action_load_company_files" type="object" string="Load Company Files"
+                                        icon="fa-database" class="btn-secondary"/>
+                                <button name="action_disconnect" type="object" string="Disconnect" icon="fa-unlink"
+                                        class="btn-secondary" confirm="Remove the MYOB tokens from Odoo?"/>
+                            </div>
+                            <field name="company_file_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="myob_id"/>
+                                    <field name="country"/>
+                                    <field name="product_version"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_myob_backend_search" model="ir.ui.view">
+        <field name="name">myob.backend.search</field>
+        <field name="model">myob.backend</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="connected" string="Connected" domain="[('state', '=', 'connected')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_myob_backend" model="ir.actions.act_window">
+        <field name="name">MYOB Connections</field>
+        <field name="res_model">myob.backend</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="path">myob-connections</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect Odoo to MYOB Business</p>
+            <p>Create a connection, paste your MYOB API key and secret, and click <b>Connect to MYOB</b>.</p>
+        </field>
+    </record>
+</odoo>

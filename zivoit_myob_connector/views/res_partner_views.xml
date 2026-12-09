@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_myob" model="ir.ui.view">
+        <field name="name">res.partner.form.myob</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="myob_synced" invisible="1"/>
+                <button name="action_myob_send" type="object" class="oe_stat_button" icon="fa-cloud-upload"
+                        groups="zivoit_myob_connector.group_myob_user" invisible="parent_id"
+                        help="Create or update this contact in MYOB">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value text-success" invisible="not myob_synced">In MYOB</span>
+                        <span class="o_stat_value" invisible="myob_synced">Send</span>
+                        <span class="o_stat_text">to MYOB</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_myob" model="ir.ui.view">
+        <field name="name">res.partner.search.myob</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter name="myob_synced" string="In MYOB" domain="[('myob_synced', '=', True)]"/>
+                <filter name="myob_not_synced" string="Not in MYOB" domain="[('myob_synced', '=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_partner_send_myob" model="ir.actions.server">
+        <field name="name">Send to MYOB</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="group_ids" eval="[(4, ref('zivoit_myob_connector.group_myob_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_myob_send()</field>
+    </record>
+</odoo>
