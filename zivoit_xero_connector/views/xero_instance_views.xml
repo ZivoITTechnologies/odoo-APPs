@@ -132,7 +132,7 @@
                             <field name="last_sync_at" readonly="1"/>
                         </group>
                         <group string="Xero App Credentials" groups="zivoit_xero_connector.group_xero_manager">
-                            <field name="client_id" password="False" placeholder="From developer.xero.com ▸ My Apps"/>
+                            <field name="client_id" password="False" placeholder="From developer.xero.com > My Apps"/>
                             <field name="client_secret" password="True"/>
                             <field name="redirect_uri" widget="CopyClipboardChar"/>
                             <field name="use_legacy_scopes"/>
@@ -250,7 +250,7 @@
                             <div class="p-2">
                                 <h3>Connect Odoo to Xero in 4 steps</h3>
                                 <ol>
-                                    <li>Log in to <a href="https://developer.xero.com/app/manage" target="_blank">developer.xero.com ▸ My Apps</a> and click <b>New app</b> (type: <i>Web app</i>).</li>
+                                    <li>Log in to <a href="https://developer.xero.com/app/manage" target="_blank">developer.xero.com > My Apps</a> and click <b>New app</b> (type: <i>Web app</i>).</li>
                                     <li>Paste the <b>Redirect URI</b> shown above into the app's "Redirect URIs" and save.</li>
                                     <li>Copy the app's <b>Client ID</b> and generate a <b>Client Secret</b>, then paste both here.</li>
                                     <li>Click <b>Connect to Xero</b>, log in, choose your organisation and allow access.</li>

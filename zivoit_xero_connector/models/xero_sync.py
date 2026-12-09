@@ -105,7 +105,7 @@ class XeroInstanceSync(models.Model):
         if len(candidates) == 1:
             return candidates.tax_type
         raise UserError(_('No Xero tax rate is mapped to the Odoo tax "%(tax)s". '
-                          'Import tax rates and map it in Xero ▸ Configuration ▸ Tax Rates.',
+                          'Import tax rates and map it in Xero > Configuration > Tax Rates.',
                           tax=', '.join(taxes.mapped('name'))))
 
     def _odoo_taxes_for(self, tax_type, kind):
@@ -872,7 +872,7 @@ class XeroInstanceSync(models.Model):
                 if taxes is None:
                     if not float_is_zero(tax_amount, precision_digits=4):
                         raise UserError(_('Xero tax rate "%s" is not mapped to an Odoo tax. Map it in '
-                                          'Xero ▸ Configuration ▸ Tax Rates and sync again.', li['TaxType']))
+                                          'Xero > Configuration > Tax Rates and sync again.', li['TaxType']))
                     taxes = self.env['account.tax']
             vals['tax_ids'] = [(6, 0, taxes.ids)]
             if line_type == 'Inclusive' and taxes and not any(taxes.mapped('price_include')):

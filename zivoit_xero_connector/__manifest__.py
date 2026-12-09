@@ -2,8 +2,8 @@
 # Part of Zivo IT Technologies. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Xero Odoo Connector | Two-Way Xero Accounting Sync (Granular Scopes Ready)',
-    'version': '19.0.1.0.0',
-    'summary': 'Two-way Xero ⇄ Odoo sync: contacts, products, invoices, bills, credit notes, '
+    'version': '19.0.1.0.1',
+    'summary': 'Two-way Xero - Odoo sync: contacts, products, invoices, bills, credit notes, '
                'payments, chart of accounts and tax rates with OAuth 2.0, webhooks and auto-sync.',
     'description': """
 Xero Odoo Connector by Zivo IT Technologies

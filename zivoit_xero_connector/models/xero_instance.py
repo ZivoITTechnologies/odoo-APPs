@@ -24,8 +24,8 @@ SYNC_OBJECTS = [
 
 DIRECTION = [
     ('none', 'Disabled'),
-    ('import', 'Xero → Odoo'),
-    ('export', 'Odoo → Xero'),
+    ('import', 'Xero to Odoo'),
+    ('export', 'Odoo to Xero'),
     ('both', 'Two-way'),
 ]
 

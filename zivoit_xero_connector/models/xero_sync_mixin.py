@@ -48,7 +48,7 @@ class XeroSyncMixin(models.AbstractModel):
         instances = self.env['xero.instance'].search([
             ('state', '=', 'connected'), ('company_id', 'in', self.env.companies.ids)])
         if not instances:
-            raise UserError(_('No connected Xero organisation. Configure one in Xero ▸ Connections.'))
+            raise UserError(_('No connected Xero organisation. Configure one in Xero > Connections.'))
         return instances
 
     def action_xero_export(self):
@@ -63,7 +63,7 @@ class XeroSyncMixin(models.AbstractModel):
             for k in total:
                 total[k] += res.get(k, 0)
         if total['errors']:
-            message = _('%(ok)s record(s) sent to Xero, %(err)s failed. See Xero ▸ Sync Logs for details.',
+            message = _('%(ok)s record(s) sent to Xero, %(err)s failed. See Xero > Sync Logs for details.',
                         ok=total['created'] + total['updated'], err=total['errors'])
             kind = 'warning'
         else:

@@ -140,7 +140,7 @@ class XeroSyncLog(models.Model):
     instance_id = fields.Many2one('xero.instance', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='instance_id.company_id', store=True)
     operation = fields.Char(required=True)
-    direction = fields.Selection([('import', 'Xero → Odoo'), ('export', 'Odoo → Xero')], required=True)
+    direction = fields.Selection([('import', 'Xero to Odoo'), ('export', 'Odoo to Xero')], required=True)
     status = fields.Selection([('success', 'Success'), ('error', 'Error'), ('skipped', 'Skipped')],
                               required=True, default='success', index=True)
     res_model = fields.Char('Odoo Model')
@@ -158,7 +158,7 @@ class XeroSyncLog(models.Model):
                 'res_id': self.res_id, 'view_mode': 'form'}
 
     def action_retry(self):
-        """Re-export failed Odoo → Xero records."""
+        """Re-export failed Odoo to Xero records."""
         for log in self.filtered(lambda l: l.status == 'error' and l.direction == 'export'
                                  and l.res_model and l.res_id):
             record = self.env[log.res_model].browse(log.res_id).exists()
