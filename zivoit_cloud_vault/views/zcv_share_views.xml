@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zcv_share_form" model="ir.ui.view">
+        <field name="name">zcv.share.form</field>
+        <field name="model">zcv.share</field>
+        <field name="arch" type="xml">
+            <form string="Share Link">
+                <header>
+                    <button name="action_regenerate_token" type="object" string="New link"
+                            confirm="The current link will stop working. Continue?"/>
+                    <button name="action_clear_password" type="object" string="Remove password" invisible="not has_password"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="url" widget="CopyClipboardChar" readonly="1"/>
+                            <field name="expiry_date"/>
+                            <field name="max_downloads"/>
+                            <field name="download_count"/>
+                        </group>
+                        <group>
+                            <field name="password" password="True" placeholder="optional"/>
+                            <field name="has_password"/>
+                            <field name="allow_zip"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Message displayed to the recipients..."/>
+                    <notebook>
+                        <page string="Files" name="files">
+                            <field name="attachment_ids" domain="[('type', '=', 'binary')]">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="file_size" widget="binary_size"/>
+                                    <field name="res_model"/>
+                                    <field name="zcv_location" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Access log" name="log">
+                            <field name="log_ids">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="attachment_id"/>
+                                    <field name="ip"/>
+                                    <field name="user_agent" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zcv_share_list" model="ir.ui.view">
+        <field name="name">zcv.share.list</field>
+        <field name="model">zcv.share</field>
+        <field name="arch" type="xml">
+            <list string="Share Links">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="expiry_date"/>
+                <field name="has_password"/>
+                <field name="download_count"/>
+                <field name="max_downloads" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-muted="state != 'active'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zcv_share_search" model="ir.ui.view">
+        <field name="name">zcv.share.search</field>
+        <field name="model">zcv.share</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="attachment_ids"/>
+                <filter name="filter_mine" string="My links" domain="[('user_id', '=', uid)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zcv_share" model="ir.actions.act_window">
+        <field name="name">Share Links</field>
+        <field name="res_model">zcv.share</field>
+        <field name="path">cloud-vault-shares</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Share files securely</p>
+            <p>Select attachments and use "Share link": expiry date, password, download limit and access log included.</p>
+        </field>
+    </record>
+</odoo>

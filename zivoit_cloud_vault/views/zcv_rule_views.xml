@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zcv_rule_form" model="ir.ui.view">
+        <field name="name">zcv.rule.form</field>
+        <field name="model">zcv.rule</field>
+        <field name="arch" type="xml">
+            <form string="Tiering Rule">
+                <header>
+                    <button name="action_plan_now" type="object" string="Apply now" class="btn-primary"
+                            invisible="not active or candidate_count == 0"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_candidates" type="object" class="oe_stat_button" icon="fa-hourglass-half">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="candidate_count" nolabel="1"/></span>
+                                <span class="o_stat_text">Waiting</span>
+                            </div>
+                        </button>
+                        <button name="action_view_blobs" type="object" class="oe_stat_button" icon="fa-cloud">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="stored_human" nolabel="1"/></span>
+                                <span class="o_stat_text"><field name="blob_count" nolabel="1"/> files in cloud</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Invoices older than 6 months"/></h1>
+                    </div>
+                    <group>
+                        <group string="What">
+                            <field name="model_id" options="{'no_create': True}" placeholder="Any document"/>
+                            <field name="model_name" invisible="1"/> <!-- model of the record filter domain widget -->
+                            <field name="record_domain" widget="domain" options="{'model': 'model_name', 'in_dialog': True}"
+                                   invisible="not model_id"/>
+                            <field name="min_age_days"/>
+                            <field name="candidate_human" string="Waiting volume"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Where">
+                            <field name="backend_id" options="{'no_create': True}"/>
+                            <field name="keep_local"/>
+                            <field name="path_template"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <group string="File filters">
+                        <group>
+                            <field name="min_size_kb"/>
+                            <field name="max_size_mb"/>
+                            <field name="mimetype_include" placeholder="application/pdf, image/*"/>
+                            <field name="mimetype_exclude" placeholder="image/svg+xml"/>
+                        </group>
+                        <group>
+                            <field name="include_field_files"/>
+                            <field name="include_public"/>
+                            <field name="batch_size"/>
+                            <field name="last_run"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small">
+                        Cloud path placeholders: {model} {model_name} {record_id} {record_name} {year} {month} {day}
+                        {filename} {ext} {checksum} {checksum8} {company} {db}
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zcv_rule_list" model="ir.ui.view">
+        <field name="name">zcv.rule.list</field>
+        <field name="model">zcv.rule</field>
+        <field name="arch" type="xml">
+            <list string="Tiering Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="min_age_days"/>
+                <field name="backend_id"/>
+                <field name="keep_local"/>
+                <field name="blob_count"/>
+                <field name="stored_human" string="In cloud"/>
+                <field name="candidate_count" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zcv_rule_search" model="ir.ui.view">
+        <field name="name">zcv.rule.search</field>
+        <field name="model">zcv.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="backend_id"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_backend" string="Storage" context="{'group_by': 'backend_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zcv_rule" model="ir.actions.act_window">
+        <field name="name">Tiering Rules</field>
+        <field name="res_model">zcv.rule</field>
+        <field name="path">cloud-vault-rules</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Decide which files go to the cloud</p>
+            <p>For example: invoices and their PDFs older than 90 days, all videos, every attachment of closed projects.</p>
+        </field>
+    </record>
+</odoo>

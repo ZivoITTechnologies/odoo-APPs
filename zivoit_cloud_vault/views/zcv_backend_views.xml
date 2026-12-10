@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zcv_backend_form" model="ir.ui.view">
+        <field name="name">zcv.backend.form</field>
+        <field name="model">zcv.backend</field>
+        <field name="arch" type="xml">
+            <form string="Cloud Storage">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test connection" class="btn-primary"
+                            invisible="provider in ('gdrive', 'onedrive', 'dropbox') and state != 'ok'"/>
+                    <button name="action_oauth_connect" type="object" string="Connect account" class="btn-primary"
+                            invisible="provider not in ('gdrive', 'onedrive', 'dropbox') or state == 'ok'"/>
+                    <button name="action_oauth_connect" type="object" string="Reconnect"
+                            invisible="provider not in ('gdrive', 'onedrive', 'dropbox') or state != 'ok'"/>
+                    <button name="action_restore_all" type="object" string="Restore all files to Odoo"
+                            invisible="blob_count == 0"
+                            confirm="Every file of this storage will be downloaded back into the Odoo filestore. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_blobs" type="object" class="oe_stat_button" icon="fa-cloud">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="stored_human" nolabel="1"/></span>
+                                <span class="o_stat_text"><field name="blob_count" nolabel="1"/> files</span>
+                            </div>
+                        </button>
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="pending_job_count" nolabel="1"/></span>
+                                <span class="o_stat_text">Pending jobs</span>
+                            </div>
+                        </button>
+                        <button name="action_view_jobs" type="object" class="oe_stat_button text-danger" icon="fa-exclamation-triangle"
+                                invisible="failed_job_count == 0">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="failed_job_count" nolabel="1"/></span>
+                                <span class="o_stat_text">Failed jobs</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Paused" bg_color="text-bg-warning" invisible="not paused"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. AWS Mumbai - documents"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="provider"/>
+                            <field name="root_prefix"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="paused" widget="boolean_toggle"/>
+                            <field name="mirror_backend_id" options="{'no_create': True}"/>
+                            <field name="delete_remote"/>
+                            <field name="offloaded_human" string="Freed on server"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="not last_message">
+                        <field name="last_message" nolabel="1"/>
+                        <span class="text-muted"> — checked <field name="last_check" nolabel="1" widget="relative_time"/></span>
+                    </div>
+                    <notebook>
+                        <page string="Connection" name="connection" groups="zivoit_cloud_vault.group_zcv_manager">
+                            <!-- Amazon S3 & compatible -->
+                            <group invisible="provider != 's3'">
+                                <group string="Bucket">
+                                    <field name="s3_endpoint" placeholder="empty = Amazon S3"/>
+                                    <field name="s3_region" required="provider == 's3'"/>
+                                    <field name="s3_bucket" required="provider == 's3'"/>
+                                    <field name="s3_path_style"/>
+                                </group>
+                                <group string="Credentials">
+                                    <field name="s3_access_key" required="provider == 's3'"/>
+                                    <field name="s3_secret_key" password="True" required="provider == 's3'"/>
+                                    <field name="s3_storage_class"/>
+                                    <field name="s3_sse"/>
+                                </group>
+                            </group>
+                            <!-- WebDAV -->
+                            <group invisible="provider != 'webdav'">
+                                <group>
+                                    <field name="dav_url" required="provider == 'webdav'"
+                                           placeholder="https://cloud.example.com/remote.php/dav/files/odoo"/>
+                                    <field name="dav_verify_ssl"/>
+                                </group>
+                                <group>
+                                    <field name="dav_username"/>
+                                    <field name="dav_password" password="True"/>
+                                </group>
+                            </group>
+                            <!-- Azure -->
+                            <group invisible="provider != 'azure'">
+                                <field name="azure_container_url" required="provider == 'azure'"
+                                       placeholder="https://account.blob.core.windows.net/odoo"/>
+                                <field name="azure_sas" password="True" required="provider == 'azure'"/>
+                            </group>
+                            <!-- Local / NAS -->
+                            <group invisible="provider != 'local'">
+                                <field name="local_path" required="provider == 'local'" placeholder="/mnt/nas/odoo"/>
+                            </group>
+                            <!-- Google Drive -->
+                            <group invisible="provider != 'gdrive'">
+                                <group>
+                                    <field name="gdrive_auth" widget="radio"/>
+                                    <field name="gdrive_folder_id"/>
+                                    <field name="gdrive_subject" invisible="gdrive_auth != 'service_account'"/>
+                                </group>
+                                <group invisible="gdrive_auth != 'oauth'">
+                                    <field name="oauth_client_id"/>
+                                    <field name="oauth_client_secret" password="True"/>
+                                    <field name="oauth_redirect_uri" readonly="1"/>
+                                </group>
+                                <field name="gdrive_service_json" colspan="2" invisible="gdrive_auth != 'service_account'"
+                                       placeholder='{"type": "service_account", ...}' password="True"/>
+                            </group>
+                            <!-- Microsoft -->
+                            <group invisible="provider != 'onedrive'">
+                                <group>
+                                    <field name="ms_auth" widget="radio"/>
+                                    <field name="ms_tenant"/>
+                                    <field name="ms_site_url"/>
+                                    <field name="ms_drive_id"/>
+                                </group>
+                                <group>
+                                    <field name="oauth_client_id"/>
+                                    <field name="oauth_client_secret" password="True"/>
+                                    <field name="oauth_redirect_uri" readonly="1" invisible="ms_auth != 'delegated'"/>
+                                </group>
+                            </group>
+                            <!-- Dropbox -->
+                            <group invisible="provider != 'dropbox'">
+                                <group>
+                                    <field name="oauth_client_id" string="App key"/>
+                                    <field name="oauth_client_secret" string="App secret" password="True"/>
+                                </group>
+                                <group>
+                                    <field name="oauth_redirect_uri" readonly="1"/>
+                                </group>
+                            </group>
+                            <group invisible="provider not in ('gdrive', 'onedrive', 'dropbox')" groups="base.group_no_one">
+                                <field name="oauth_refresh_token" password="True"/>
+                            </group>
+                        </page>
+                        <page string="Security &amp; delivery" name="security" groups="zivoit_cloud_vault.group_zcv_manager">
+                            <group>
+                                <group string="Client-side encryption">
+                                    <field name="encrypt"/>
+                                    <field name="encryption_key" password="True" invisible="not encrypt" readonly="blob_count > 0"/>
+                                    <button name="action_generate_key" type="object" string="Generate a new key" class="btn-link"
+                                            invisible="not encrypt or blob_count > 0" colspan="2"/>
+                                </group>
+                                <group string="Downloads">
+                                    <field name="delivery_mode" widget="radio"/>
+                                    <field name="presign_ttl" invisible="delivery_mode != 'redirect'"/>
+                                    <field name="timeout"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-warning" role="alert" invisible="not encrypt">
+                                <strong>Keep a copy of the encryption key in a safe place.</strong>
+                                Files are encrypted with AES-256-GCM before upload; without this key nobody, including
+                                ZivoIT, can decrypt them.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zcv_backend_list" model="ir.ui.view">
+        <field name="name">zcv.backend.list</field>
+        <field name="model">zcv.backend</field>
+        <field name="arch" type="xml">
+            <list string="Cloud Storages">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="provider"/>
+                <field name="blob_count"/>
+                <field name="stored_human" string="Stored"/>
+                <field name="encrypt"/>
+                <field name="mirror_backend_id"/>
+                <field name="paused" widget="boolean_toggle"/>
+                <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zcv_backend_kanban" model="ir.ui.view">
+        <field name="name">zcv.backend.kanban</field>
+        <field name="model">zcv.backend</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'error'"/>
+                        </div>
+                        <field name="provider" class="text-muted"/>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span><field name="blob_count"/> files</span>
+                            <field name="stored_human"/>
+                        </div>
+                        <div class="d-flex gap-2 mt-1">
+                            <span class="badge text-bg-info" invisible="not encrypt">Encrypted</span>
+                            <span class="badge text-bg-secondary" invisible="not mirror_backend_id">Mirrored</span>
+                            <span class="badge text-bg-warning" invisible="not paused">Paused</span>
+                            <span class="badge text-bg-danger" invisible="failed_job_count == 0"><field name="failed_job_count"/> failed</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_zcv_backend_search" model="ir.ui.view">
+        <field name="name">zcv.backend.search</field>
+        <field name="model">zcv.backend</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="provider"/>
+                <filter name="filter_error" string="In error" domain="[('state', '=', 'error')]"/>
+                <filter name="filter_paused" string="Paused" domain="[('paused', '=', True)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zcv_backend" model="ir.actions.act_window">
+        <field name="name">Cloud Storages</field>
+        <field name="res_model">zcv.backend</field>
+        <field name="path">cloud-vault-storages</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect your first cloud storage</p>
+            <p>Amazon S3 and every S3 compatible service, Google Drive, OneDrive / SharePoint, Dropbox,
+               Azure Blob, Nextcloud / WebDAV or a NAS mounted on the server.</p>
+        </field>
+    </record>
+</odoo>

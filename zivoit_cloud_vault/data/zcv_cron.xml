@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_zcv_process_queue" model="ir.cron">
+        <field name="name">Cloud Vault: run transfer queue</field>
+        <field name="model_id" ref="model_zcv_job"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_queue()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="ir_cron_zcv_plan" model="ir.cron">
+        <field name="name">Cloud Vault: apply tiering rules</field>
+        <field name="model_id" ref="model_zcv_rule"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_plan()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+    <record id="ir_cron_zcv_backups" model="ir.cron">
+        <field name="name">Cloud Vault: schedule database backups</field>
+        <field name="model_id" ref="model_zcv_backup_policy"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_schedule()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="ir_cron_zcv_maintenance" model="ir.cron">
+        <field name="name">Cloud Vault: integrity audit and cleanup</field>
+        <field name="model_id" ref="model_zcv_blob"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_schedule_maintenance()
+model._cron_trim_cache()
+env['zcv.job']._cron_cleanup()
+env['zcv.share']._cron_deactivate_expired()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="ir_cron_zcv_health" model="ir.cron">
+        <field name="name">Cloud Vault: storage health check</field>
+        <field name="model_id" ref="model_zcv_backend"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_health_check()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>

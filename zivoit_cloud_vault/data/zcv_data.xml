@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="param_time_budget" model="ir.config_parameter">
+        <field name="key">zivoit_cloud_vault.time_budget</field>
+        <field name="value">240</field>
+    </record>
+    <record id="param_cache_max_mb" model="ir.config_parameter">
+        <field name="key">zivoit_cloud_vault.cache_max_mb</field>
+        <field name="value">1024</field>
+    </record>
+    <record id="param_verify_interval" model="ir.config_parameter">
+        <field name="key">zivoit_cloud_vault.verify_interval_days</field>
+        <field name="value">30</field>
+    </record>
+    <record id="param_verify_batch" model="ir.config_parameter">
+        <field name="key">zivoit_cloud_vault.verify_batch</field>
+        <field name="value">200</field>
+    </record>
+    <record id="param_job_retention" model="ir.config_parameter">
+        <field name="key">zivoit_cloud_vault.job_retention_days</field>
+        <field name="value">30</field>
+    </record>
+    <record id="param_share_days" model="ir.config_parameter">
+        <field name="key">zivoit_cloud_vault.share_default_days</field>
+        <field name="value">14</field>
+    </record>
+</odoo>

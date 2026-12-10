@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zcv_job_list" model="ir.ui.view">
+        <field name="name">zcv.job.list</field>
+        <field name="model">zcv.job</field>
+        <field name="arch" type="xml">
+            <list string="Jobs" create="0" decoration-danger="state == 'failed'" decoration-muted="state in ('done', 'cancelled')"
+                  decoration-info="state == 'running'">
+                <header>
+                    <button name="action_process_queue_now" type="object" string="Run queue now" display="always"
+                            groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_retry" type="object" string="Retry" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                </header>
+                <field name="create_date" string="Created"/>
+                <field name="name"/>
+                <field name="job_type" optional="hide"/>
+                <field name="backend_id"/>
+                <field name="size_human" string="Size"/>
+                <field name="attempts" optional="show"/>
+                <field name="next_try" optional="hide"/>
+                <field name="duration" optional="show"/>
+                <field name="result" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'"
+                       decoration-warning="state == 'pending'" decoration-info="state == 'running'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zcv_job_form" model="ir.ui.view">
+        <field name="name">zcv.job.form</field>
+        <field name="model">zcv.job</field>
+        <field name="arch" type="xml">
+            <form string="Job" create="0" edit="0">
+                <header>
+                    <button name="action_run_now" type="object" string="Run now" class="btn-primary" invisible="state != 'pending'"
+                            groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_retry" type="object" string="Retry" invisible="state not in ('failed', 'cancelled')"
+                            groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('pending', 'failed')"
+                            groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="job_type"/>
+                            <field name="backend_id"/>
+                            <field name="target_backend_id" invisible="not target_backend_id"/>
+                            <field name="rule_id" invisible="not rule_id"/>
+                            <field name="blob_id" invisible="not blob_id"/>
+                            <field name="attachment_id" invisible="not attachment_id"/>
+                            <field name="backup_policy_id" invisible="not backup_policy_id"/>
+                            <field name="size_human"/>
+                        </group>
+                        <group>
+                            <field name="priority"/>
+                            <field name="attempts"/>
+                            <field name="max_attempts"/>
+                            <field name="next_try"/>
+                            <field name="date_started"/>
+                            <field name="date_done"/>
+                            <field name="duration"/>
+                        </group>
+                    </group>
+                    <group string="Result" invisible="not result">
+                        <field name="result" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Error" invisible="not error">
+                        <field name="error" nolabel="1" colspan="2" class="text-danger"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zcv_job_search" model="ir.ui.view">
+        <field name="name">zcv.job.search</field>
+        <field name="model">zcv.job</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="fname"/>
+                <field name="backend_id"/>
+                <filter name="filter_open" string="To do" domain="[('state', 'in', ('pending', 'running', 'failed'))]"/>
+                <filter name="filter_failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="filter_done" string="Done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="filter_offload" string="Uploads" domain="[('job_type', '=', 'offload')]"/>
+                <filter name="filter_backup" string="Backups" domain="[('job_type', '=', 'backup')]"/>
+                <separator/>
+                <filter name="group_type" string="Type" context="{'group_by': 'job_type'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_backend" string="Storage" context="{'group_by': 'backend_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zcv_job" model="ir.actions.act_window">
+        <field name="name">Jobs</field>
+        <field name="res_model">zcv.job</field>
+        <field name="path">cloud-vault-jobs</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">The queue is empty</p>
+            <p>Uploads, restores, integrity checks, mirror copies and backups appear here with their result.</p>
+        </field>
+    </record>
+</odoo>

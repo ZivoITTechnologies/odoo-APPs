@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zcv_blob_form" model="ir.ui.view">
+        <field name="name">zcv.blob.form</field>
+        <field name="model">zcv.blob</field>
+        <field name="arch" type="xml">
+            <form string="Cloud File" create="0" edit="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore to server"
+                            invisible="local_state != 'cloud'" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_offload_now" type="object" string="Free server copy"
+                            invisible="local_state != 'both'" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_verify" type="object" string="Verify" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_unpin" type="object" string="Unpin" invisible="not pinned"
+                            groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_restore_and_remove" type="object" string="Restore &amp; delete from cloud"
+                            groups="zivoit_cloud_vault.group_zcv_manager"
+                            confirm="The file will be downloaded into Odoo and every cloud copy deleted. Continue?"/>
+                    <field name="local_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_attachments" type="object" class="oe_stat_button" icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="Attachments"/>
+                        </button>
+                        <button name="action_open_record" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not res_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Document</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="File">
+                            <field name="size_human"/>
+                            <field name="mimetype"/>
+                            <field name="checksum"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                            <field name="local_present"/>
+                            <field name="pinned"/>
+                        </group>
+                        <group string="Cloud">
+                            <field name="backend_id"/>
+                            <field name="rule_id"/>
+                            <field name="remote_key"/>
+                            <field name="remote_ref" groups="base.group_no_one"/>
+                            <field name="remote_size" groups="base.group_no_one"/>
+                            <field name="encrypted"/>
+                            <field name="upload_date"/>
+                        </group>
+                        <group string="Integrity">
+                            <field name="verify_state" widget="badge" decoration-success="verify_state == 'ok'"
+                                   decoration-danger="verify_state in ('missing', 'mismatch')"/>
+                            <field name="verify_date"/>
+                        </group>
+                        <group string="Usage">
+                            <field name="download_count"/>
+                            <field name="last_download"/>
+                        </group>
+                    </group>
+                    <field name="replica_ids" invisible="replica_count == 0">
+                        <list>
+                            <field name="backend_id"/>
+                            <field name="remote_key"/>
+                            <field name="encrypted"/>
+                            <field name="state" widget="badge" decoration-success="state == 'ok'" decoration-danger="state == 'failed'"/>
+                            <field name="date"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zcv_blob_list" model="ir.ui.view">
+        <field name="name">zcv.blob.list</field>
+        <field name="model">zcv.blob</field>
+        <field name="arch" type="xml">
+            <list string="Cloud Files" create="0">
+                <header>
+                    <button name="action_verify" type="object" string="Verify" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                    <button name="action_restore" type="object" string="Restore to server" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                </header>
+                <field name="name"/>
+                <field name="res_model" optional="show"/>
+                <field name="file_size" sum="Total" widget="integer" optional="hide"/>
+                <field name="size_human" string="Size"/>
+                <field name="backend_id"/>
+                <field name="local_state" widget="badge" decoration-info="local_state == 'cloud'"/>
+                <field name="encrypted" optional="show"/>
+                <field name="replica_count" string="Mirrors" optional="show"/>
+                <field name="verify_state" widget="badge" decoration-success="verify_state == 'ok'"
+                       decoration-danger="verify_state in ('missing', 'mismatch')"/>
+                <field name="download_count" optional="hide"/>
+                <field name="upload_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_zcv_blob_search" model="ir.ui.view">
+        <field name="name">zcv.blob.search</field>
+        <field name="model">zcv.blob</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="remote_key"/>
+                <field name="backend_id"/>
+                <filter name="filter_cloud" string="Cloud only" domain="[('local_state', '=', 'cloud')]"/>
+                <filter name="filter_both" string="Cloud + server" domain="[('local_state', '=', 'both')]"/>
+                <filter name="filter_pinned" string="Pinned" domain="[('pinned', '=', True)]"/>
+                <separator/>
+                <filter name="filter_issue" string="Integrity issues" domain="[('verify_state', 'in', ('missing', 'mismatch'))]"/>
+                <filter name="filter_encrypted" string="Encrypted" domain="[('encrypted', '=', True)]"/>
+                <separator/>
+                <filter name="group_backend" string="Storage" context="{'group_by': 'backend_id'}"/>
+                <filter name="group_model" string="Model" context="{'group_by': 'res_model'}"/>
+                <filter name="group_month" string="Upload month" context="{'group_by': 'upload_date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_zcv_blob_pivot" model="ir.ui.view">
+        <field name="name">zcv.blob.pivot</field>
+        <field name="model">zcv.blob</field>
+        <field name="arch" type="xml">
+            <pivot string="Cloud volume">
+                <field name="backend_id" type="row"/>
+                <field name="local_state" type="col"/>
+                <field name="file_size" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_zcv_blob_graph" model="ir.ui.view">
+        <field name="name">zcv.blob.graph</field>
+        <field name="model">zcv.blob</field>
+        <field name="arch" type="xml">
+            <graph string="Cloud volume" type="bar" stacked="1">
+                <field name="upload_date" interval="month"/>
+                <field name="backend_id"/>
+                <field name="file_size" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_zcv_blob" model="ir.actions.act_window">
+        <field name="name">Cloud Files</field>
+        <field name="res_model">zcv.blob</field>
+        <field name="path">cloud-vault-files</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No file in the cloud yet</p>
+            <p>Create a tiering rule or use "Send to cloud" on attachments.</p>
+        </field>
+    </record>
+</odoo>

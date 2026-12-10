@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_zcv_advisor_form" model="ir.ui.view">
+        <field name="name">zcv.advisor.form</field>
+        <field name="model">zcv.advisor</field>
+        <field name="arch" type="xml">
+            <form string="Cloud Vault Overview" create="0" edit="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1>Storage overview</h1></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6 col-lg-3">
+                            <div class="card p-3 h-100">
+                                <div class="text-muted small">On the Odoo server</div>
+                                <div class="fs-3 fw-bold"><field name="server_human"/></div>
+                                <div class="small"><field name="server_files"/> files</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="card p-3 h-100">
+                                <div class="text-muted small">Freed (cloud only)</div>
+                                <div class="fs-3 fw-bold text-success"><field name="cloud_human"/></div>
+                                <div class="small"><field name="cloud_files"/> files · <field name="offload_ratio"/> %</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="card p-3 h-100">
+                                <div class="text-muted small">Queue</div>
+                                <div class="fs-3 fw-bold"><field name="pending_jobs"/> pending</div>
+                                <div class="small text-danger" invisible="failed_jobs == 0"><field name="failed_jobs"/> failed</div>
+                                <div class="small text-danger" invisible="unverified == 0"><field name="unverified"/> integrity issue(s)</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <div class="card p-3 h-100">
+                                <div class="text-muted small">Server disk free</div>
+                                <div class="fs-3 fw-bold"><field name="disk_free_human"/></div>
+                                <div class="small">Last backup: <field name="last_backup" widget="relative_time"/></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>Recommendations</h3>
+                    <p class="text-muted">Computed from the attachments currently stored on the server.</p>
+                    <div class="alert alert-success" role="status" invisible="line_ids">
+                        No quick win detected: every document type above 50 MB is already covered or mostly recent.
+                    </div>
+                    <field name="line_ids" nolabel="1" invisible="not line_ids">
+                        <list create="0" delete="0">
+                            <field name="label"/>
+                            <field name="files"/>
+                            <field name="total_human"/>
+                            <field name="saving_human" class="fw-bold"/>
+                            <field name="advice"/>
+                            <field name="covered" string="Rule exists"/>
+                            <button name="action_create_rule" type="object" string="Create rule" icon="fa-plus"
+                                    class="btn-link" groups="zivoit_cloud_vault.group_zcv_manager"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_zcv_overview" model="ir.actions.server">
+        <field name="name">Overview</field>
+        <field name="model_id" ref="model_zcv_advisor"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+        <field name="path">cloud-vault</field>
+    </record>
+</odoo>

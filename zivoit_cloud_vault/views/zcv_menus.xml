@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_zcv_root" name="Cloud Vault" sequence="95"
+              web_icon="zivoit_cloud_vault,static/description/icon.png"
+              groups="zivoit_cloud_vault.group_zcv_user"/>
+
+    <menuitem id="menu_zcv_overview" name="Overview" parent="menu_zcv_root" sequence="1" action="action_zcv_overview"/>
+
+    <menuitem id="menu_zcv_files" name="Files" parent="menu_zcv_root" sequence="10"/>
+    <menuitem id="menu_zcv_blobs" name="Cloud Files" parent="menu_zcv_files" sequence="1" action="action_zcv_blob"/>
+    <menuitem id="menu_zcv_attachments" name="All Attachments" parent="menu_zcv_files" sequence="2" action="action_zcv_attachments"/>
+    <menuitem id="menu_zcv_shares" name="Share Links" parent="menu_zcv_files" sequence="3" action="action_zcv_share"/>
+
+    <menuitem id="menu_zcv_jobs" name="Jobs" parent="menu_zcv_root" sequence="20" action="action_zcv_job"/>
+    <menuitem id="menu_zcv_backups" name="Backups" parent="menu_zcv_root" sequence="30" action="action_zcv_backup_policy"
+              groups="zivoit_cloud_vault.group_zcv_manager"/>
+
+    <menuitem id="menu_zcv_config" name="Configuration" parent="menu_zcv_root" sequence="90"
+              groups="zivoit_cloud_vault.group_zcv_manager"/>
+    <menuitem id="menu_zcv_settings" name="Settings" parent="menu_zcv_config" sequence="1" action="action_zcv_settings"/>
+    <menuitem id="menu_zcv_backends" name="Cloud Storages" parent="menu_zcv_config" sequence="2" action="action_zcv_backend"/>
+    <menuitem id="menu_zcv_rules" name="Tiering Rules" parent="menu_zcv_config" sequence="3" action="action_zcv_rule"/>
+</odoo>
