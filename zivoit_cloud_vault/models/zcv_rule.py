@@ -9,7 +9,7 @@ from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 from odoo.tools import SQL
 from odoo.tools.safe_eval import safe_eval
-from .zcv_tools import hsize
+from .zcv_tools import column_domain, hsize
 
 # attachments that must never leave the server
 EXCLUDED_MODELS = ('ir.ui.view', 'ir.ui.menu', 'ir.module.module', 'ir.qweb', 'ir.actions.report',
@@ -159,12 +159,12 @@ class ZcvRule(models.Model):
         dom &= self._mime_domain(self.mimetype_include)
         dom &= self._mime_domain(self.mimetype_exclude, negate=True)
         # skip files already in the cloud (or pinned locally / replicated) and files already queued
-        dom &= Domain.custom(to_sql=lambda t: SQL(
+        dom &= column_domain('store_fname', lambda col: SQL(
             "NOT EXISTS (SELECT 1 FROM zcv_blob b LEFT JOIN zcv_rule r ON r.id = b.rule_id "
-            "WHERE b.fname = %s AND (b.local_state = 'cloud' OR b.pinned OR r.keep_local))", t.store_fname))
-        dom &= Domain.custom(to_sql=lambda t: SQL(
+            "WHERE b.fname = %s AND (b.local_state = 'cloud' OR b.pinned OR r.keep_local))", col))
+        dom &= column_domain('store_fname', lambda col: SQL(
             "NOT EXISTS (SELECT 1 FROM zcv_job j WHERE j.fname = %s AND j.job_type = 'offload' "
-            "AND j.state IN ('pending', 'running'))", t.store_fname))
+            "AND j.state IN ('pending', 'running'))", col))
         return dom
 
     def _compute_stats(self):

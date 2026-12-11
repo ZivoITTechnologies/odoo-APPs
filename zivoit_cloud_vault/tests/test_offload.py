@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 
 from odoo import fields
 from odoo.fields import Domain
+from odoo.addons.zivoit_cloud_vault.models.zcv_tools import ODOO_MAJOR, icp_set  # noqa: F401
 from odoo.tests import tagged
 
 from ..lib import crypto
@@ -36,9 +37,10 @@ class TestOffload(ZcvCase):
         att.invalidate_recordset()
         self.assertEqual(att.type, 'binary')
         self.assertEqual(att.file_size, len(data))
-        self.assertEqual(att.raw.size, len(data), "size is known without downloading")
+        if ODOO_MAJOR >= 20:
+            self.assertEqual(att.raw.size, len(data), "size is known without downloading")
         self.assertEqual(bytes(att.raw), data)
-        self.assertEqual(base64.b64decode(att.raw.to_base64()), data)
+        self.assertEqual(base64.b64decode(base64.b64encode(bytes(att.raw))), data)
         self.assertEqual(att.zcv_location, 'cloud')
         self.assertEqual(att.zcv_backend_id, self.backend)
         self.assertEqual(blob.download_count, 1, "one cloud read, then served from the cache")
@@ -73,9 +75,9 @@ class TestOffload(ZcvCase):
         blob.sudo().write({'backend_id': s3.id})
         fake_request = MagicMock()
         fake_request.httprequest.environ = {}
+        stream_module = 'odoo.http.stream' if ODOO_MAJOR >= 20 else 'odoo.http'
         with patch('odoo.addons.zivoit_cloud_vault.models.ir_attachment.request', new=fake_request), \
-                patch('odoo.http.stream.request', new=fake_request), \
-                patch('odoo.http.router.root.get_static_file', return_value=None):
+                patch(f'{stream_module}.request', new=fake_request):
             stream = att._to_http_stream()
         self.assertEqual(stream.type, 'url')
         self.assertTrue(stream.url.startswith('https://s3.example.com/bucket/odoo/test/'))
@@ -296,7 +298,7 @@ class TestOffload(ZcvCase):
         self.assertFalse(blob2.exists())
         self.assertFalse(os.path.isfile(remote2))
         # hot files come back on the server automatically
-        self.env['ir.config_parameter'].sudo().set_int('zivoit_cloud_vault.hot_read_threshold', 3)
+        icp_set(self.env, 'zivoit_cloud_vault.hot_read_threshold', 3)
         att3 = self.make_attachment(os.urandom(900))
         self.rule.keep_local = False
         blob3 = self.offload(att3)
@@ -308,7 +310,7 @@ class TestOffload(ZcvCase):
 
     def test_11_attachment_actions_and_cache(self):
         atts = self.make_attachment(os.urandom(100), name='x1') | self.make_attachment(os.urandom(120), name='x2')
-        self.env['ir.config_parameter'].sudo().set_int('zivoit_cloud_vault.default_backend_id', self.backend.id)
+        icp_set(self.env, 'zivoit_cloud_vault.default_backend_id', self.backend.id)
         atts.action_zcv_offload()
         self.run_queue()
         self.assertEqual(set(atts.mapped('zcv_location')), {'cloud'})
@@ -316,7 +318,7 @@ class TestOffload(ZcvCase):
         for att in atts:
             att.invalidate_recordset()
             self.assertTrue(bytes(att.raw))
-        self.env['ir.config_parameter'].sudo().set_int('zivoit_cloud_vault.cache_max_mb', 0)
+        icp_set(self.env, 'zivoit_cloud_vault.cache_max_mb', 0)
         self.assertEqual(self.Blob._cron_trim_cache(), 2)
         atts.action_zcv_restore()
         self.run_queue()

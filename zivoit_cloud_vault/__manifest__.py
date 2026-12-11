@@ -1,9 +1,9 @@
 # Part of ZivoIT Cloud Vault. See LICENSE file for full copyright and licensing details.
 {
-    'name': 'ZivoIT Cloud Vault – Multi-Cloud Storage, Offload, Mirror & Backup',
-    'version': '20.0.1.0.2',
+    'name': 'ZivoIT Cloud Vault - Multi-Cloud Storage, Offload, Mirror & Backup',
+    'version': '19.0.1.0.2',
     'summary': 'Transparently tier Odoo attachments to S3, MinIO, Wasabi, R2, Google Drive, '
-               'OneDrive, SharePoint, Dropbox, Azure Blob, Nextcloud, WebDAV or NAS – with '
+               'OneDrive, SharePoint, Dropbox, Azure Blob, Nextcloud, WebDAV or NAS - with '
                'client-side encryption, multi-cloud mirroring, integrity audits, secure share '
                'links and cloud database backups. All connectors included.',
     'description': """
@@ -36,7 +36,8 @@ reports and PDF merges keep working).
     'external_dependencies': {'python': ['requests', 'cryptography']},
     'data': [
         'security/zcv_security.xml',
-        'security/ir.access.csv',
+        'security/ir.model.access.csv',
+        'security/zcv_rules_v19.xml',
         'data/zcv_data.xml',
         'data/zcv_cron.xml',
         'views/zcv_backend_views.xml',

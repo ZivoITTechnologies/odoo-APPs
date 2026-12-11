@@ -8,7 +8,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from .zcv_tools import hsize
+from .zcv_tools import db_dump, hsize
 
 _logger = logging.getLogger(__name__)
 
@@ -62,8 +62,6 @@ class ZcvBackupPolicy(models.Model):
     # ------------------------------------------------------------------ run
     def _run_backup(self):
         self.ensure_one()
-        from odoo.modules.db import dump  # noqa: PLC0415
-
         backend, db = self.backend_id, self.env.cr.dbname
         stamp = fields.Datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
         ext = 'zip' if self.backup_format == 'zip' else 'dump'
@@ -71,7 +69,7 @@ class ZcvBackupPolicy(models.Model):
         tmp_dir = os.path.join(self.env['zcv.blob']._cache_dir(), 'backups')
         os.makedirs(tmp_dir, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=tmp_dir, suffix=f'.{ext}') as tmp:
-            dump(db, tmp, backup_format=self.backup_format, with_filestore=self.with_filestore)
+            db_dump(db, tmp, backup_format=self.backup_format, with_filestore=self.with_filestore)
             tmp.flush()
             size = os.path.getsize(tmp.name)
             if not size:

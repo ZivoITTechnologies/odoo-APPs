@@ -7,6 +7,7 @@ import zipfile
 from datetime import timedelta
 
 from odoo import fields
+from odoo.addons.zivoit_cloud_vault.models.zcv_tools import ODOO_MAJOR, icp_set  # noqa: F401
 from odoo.tests import HttpCase, tagged
 
 
@@ -18,11 +19,11 @@ class TestShareHttp(HttpCase):
         super().setUp()
         self.remote_dir = tempfile.mkdtemp(prefix='zcv-http-')
         self.addCleanup(shutil.rmtree, self.remote_dir, True)
-        self.env['ir.config_parameter'].sudo().set_str('ir_attachment.location', 'file')
+        icp_set(self.env, 'ir_attachment.location', 'file')
         self.backend = self.env['zcv.backend'].create({'name': 'Disk', 'provider': 'local',
                                                        'local_path': self.remote_dir})
         self.env['zcv.backend'].search([('id', '!=', self.backend.id)]).write({'paused': True})
-        self.env['ir.config_parameter'].sudo().set_int('zivoit_cloud_vault.default_backend_id', self.backend.id)
+        icp_set(self.env, 'zivoit_cloud_vault.default_backend_id', self.backend.id)
         self.manager = self.env['res.users'].create({
             'name': 'Vault Manager', 'login': 'zcv_manager_test', 'password': 'zcv_manager_pwd_123',
             'group_ids': [fields.Command.set([self.env.ref('zivoit_cloud_vault.group_zcv_manager').id,

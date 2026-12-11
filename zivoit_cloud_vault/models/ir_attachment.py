@@ -6,10 +6,16 @@ from odoo import _, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.http import request
-from odoo.http.stream import Stream
 from odoo.tools import SQL
-from odoo.tools.binary import BinaryValue
-from odoo.tools.mimetypes import guess_file_mimetype
+
+from .zcv_tools import ODOO_MAJOR, Stream, column_domain, icp_int
+
+try:  # Odoo 20: lazy binary values
+    from odoo.tools.binary import BinaryValue
+    from odoo.tools.mimetypes import guess_file_mimetype
+except ImportError:  # Odoo 19: attachments are read as bytes
+    BinaryValue = object
+    guess_file_mimetype = None
 
 _logger = logging.getLogger(__name__)
 
@@ -101,17 +107,17 @@ class IrAttachment(models.Model):
         states = [v for v in ('cloud', 'both') if v in values]
         builders = []
         if states:
-            builders.append(lambda t: SQL(
+            builders.append(lambda col: SQL(
                 "EXISTS (SELECT 1 FROM zcv_blob b WHERE b.fname = %s AND b.local_state IN %s)",
-                t.store_fname, tuple(states)))
+                col, tuple(states)))
         if 'local' in values:
-            builders.append(lambda t: SQL(
-                "(%s IS NOT NULL AND NOT EXISTS (SELECT 1 FROM zcv_blob b WHERE b.fname = %s))",
-                t.store_fname, t.store_fname))
+            builders.append(lambda col: SQL(
+                "(%s IS NOT NULL AND NOT EXISTS (SELECT 1 FROM zcv_blob b WHERE b.fname = %s))", col, col))
         if not builders:
             domain = Domain.FALSE
         else:
-            domain = Domain.custom(to_sql=lambda t: SQL("(%s)", SQL(" OR ").join(b(t) for b in builders)))
+            domain = column_domain('store_fname', lambda col: SQL(
+                "(%s)", SQL(" OR ").join(b(col) for b in builders)))
         return ~domain if operator == 'not in' else domain
 
     # ------------------------------------------------------------------ storage hooks
@@ -122,11 +128,22 @@ class IrAttachment(models.Model):
             return self.env['zcv.blob']
         return self.env['zcv.blob'].sudo()._find(self.store_fname)
 
-    def _file_read(self):
-        blob = self._zcv_cloud_blob() if self.store_fname else None
-        if blob:
-            return CloudBinaryFile(self, blob)
-        return super()._file_read()
+    def _file_read(self, *args, **kwargs):
+        if ODOO_MAJOR >= 20:
+            # Odoo 20: record method returning a lazy BinaryValue
+            blob = self._zcv_cloud_blob() if self.store_fname else None
+            if blob:
+                return CloudBinaryFile(self, blob)
+            return super()._file_read(*args, **kwargs)
+        # Odoo 19: _file_read(fname, size=None) returns bytes
+        fname = args[0] if args else kwargs.get('fname')
+        size = args[1] if len(args) > 1 else kwargs.get('size')
+        if fname and not os.path.isfile(self._full_path(fname)):
+            blob = self.env['zcv.blob'].sudo()._find(fname)
+            if blob:
+                with open(blob._ensure_cached(), 'rb') as f:
+                    return f.read(size)
+        return super()._file_read(*args, **kwargs)
 
     def _to_http_stream(self):
         self.ensure_one()
@@ -161,7 +178,7 @@ class IrAttachment(models.Model):
         """Send the selected attachments to the default storage now."""
         self._zcv_check_manager()
         backend = self.env['zcv.backend'].browse(
-            self.env['ir.config_parameter'].sudo().get_int('zivoit_cloud_vault.default_backend_id'))
+            icp_int(self.env, 'zivoit_cloud_vault.default_backend_id', 0))
         if not backend.exists():
             backend = self.env['zcv.backend'].search([('paused', '=', False)], limit=1)
         if not backend:

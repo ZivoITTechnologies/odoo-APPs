@@ -12,7 +12,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from ..lib.providers import ProviderError
-from .zcv_tools import hsize
+from .zcv_tools import ODOO_MAJOR, hsize, icp_bool, icp_int
 from .zcv_blob import sha1_file
 
 _logger = logging.getLogger(__name__)
@@ -94,8 +94,7 @@ class ZcvJob(models.Model):
     def _process_queue(self, limit=None, time_budget=None, commit=True):
         """Run due jobs until the queue is empty, ``limit`` jobs ran or the time budget is
         spent. Commits after every job when ``commit`` (cron mode) so the work is resumable."""
-        ICP = self.env['ir.config_parameter'].sudo()
-        budget = time_budget or ICP.get_int('zivoit_cloud_vault.time_budget', 240)
+        budget = time_budget or icp_int(self.env, 'zivoit_cloud_vault.time_budget', 240)
         deadline = time.monotonic() + budget
         done, failures = 0, Counter()
         while limit is None or done < limit:
@@ -124,7 +123,7 @@ class ZcvJob(models.Model):
 
     @api.model
     def _cron_cleanup(self):
-        days = self.env['ir.config_parameter'].sudo().get_int('zivoit_cloud_vault.job_retention_days', 30)
+        days = icp_int(self.env, 'zivoit_cloud_vault.job_retention_days', 30)
         limit = fields.Datetime.now() - timedelta(days=days)
         self.search([('state', 'in', ('done', 'cancelled')), ('date_done', '<', limit)]).unlink()
         # jobs stuck in "running" (worker killed): back to the queue
@@ -254,7 +253,10 @@ class ZcvJob(models.Model):
             src, temporary = self._local_or_download(blob)
             try:
                 with open(src, 'rb') as f:
-                    Att._file_write(blob.fname, f)
+                    if ODOO_MAJOR >= 20:
+                        Att._file_write(blob.fname, f)  # (fname, file object)
+                    else:
+                        Att._file_write(f.read(), blob.checksum)  # (bytes, checksum)
             finally:
                 if temporary:
                     with contextlib.suppress(FileNotFoundError):
@@ -273,7 +275,7 @@ class ZcvJob(models.Model):
         blob = self.blob_id
         if not blob:
             return _("Nothing to verify"), []
-        deep = self.env['ir.config_parameter'].sudo().get_bool('zivoit_cloud_vault.verify_deep')
+        deep = icp_bool(self.env, 'zivoit_cloud_vault.verify_deep')
         provider = blob.backend_id._get_provider()
         remote_size = provider.stat(blob.remote_key, blob.remote_ref)
         expected = blob.remote_size or None

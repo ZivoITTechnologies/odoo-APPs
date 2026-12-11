@@ -14,7 +14,7 @@ from odoo.tools import config
 
 from ..lib import crypto
 from ..lib.providers import ProviderError
-from .zcv_tools import hsize
+from .zcv_tools import hsize, icp_int
 
 _logger = logging.getLogger(__name__)
 ENCRYPTED_SUFFIX = '.zcv'
@@ -137,7 +137,7 @@ class ZcvBlob(models.Model):
     def _compute_local_present(self):
         Att = self.env['ir.attachment']
         for blob in self:
-            blob.local_present = os.path.isfile(Att._full_path(blob.fname))
+            blob.local_present = bool(blob.fname) and os.path.isfile(Att._full_path(blob.fname))
 
     # ------------------------------------------------------------------ lookup
     @api.model
@@ -223,7 +223,7 @@ class ZcvBlob(models.Model):
 
     @api.model
     def _cache_size_limit(self):
-        return self.env['ir.config_parameter'].sudo().get_int('zivoit_cloud_vault.cache_max_mb', 1024) * 1024 * 1024
+        return icp_int(self.env, 'zivoit_cloud_vault.cache_max_mb', 1024) * 1024 * 1024
 
     @api.model
     def _cron_trim_cache(self):
@@ -341,7 +341,6 @@ class ZcvBlob(models.Model):
     @api.model
     def _cron_schedule_maintenance(self):
         """Queue integrity audits and garbage collection of unused cloud files."""
-        ICP = self.env['ir.config_parameter'].sudo()
         self._sync_local_state()
         # 1. orphans: no attachment references the file anymore (grace period: 1 day)
         self.env.flush_all()
@@ -356,15 +355,15 @@ class ZcvBlob(models.Model):
         orphans = self.browse([r[0] for r in self.env.cr.fetchall()])
         orphans._enqueue('purge')
         # 2. integrity audit of a sample of the oldest verified files
-        days = ICP.get_int('zivoit_cloud_vault.verify_interval_days', 30)
+        days = icp_int(self.env, 'zivoit_cloud_vault.verify_interval_days', 30)
         if days > 0:
-            batch = ICP.get_int('zivoit_cloud_vault.verify_batch', 200)
+            batch = icp_int(self.env, 'zivoit_cloud_vault.verify_batch', 200)
             due = self.search(['|', ('verify_date', '=', False),
                                ('verify_date', '<', fields.Datetime.subtract(fields.Datetime.now(), days=days))],
                               order='verify_date asc nulls first, id', limit=batch)
             due._enqueue('verify', priority=20)
         # 3. hot files: automatically pinned back on the server
-        hot = ICP.get_int('zivoit_cloud_vault.hot_read_threshold', 0)
+        hot = icp_int(self.env, 'zivoit_cloud_vault.hot_read_threshold', 0)
         if hot > 0:
             hot_blobs = self.search([('local_state', '=', 'cloud'), ('download_count', '>=', hot)], limit=200)
             hot_blobs._enqueue('restore', priority=15)

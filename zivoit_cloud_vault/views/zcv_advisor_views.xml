@@ -22,7 +22,7 @@
                             <div class="card p-3 h-100">
                                 <div class="text-muted small">Freed (cloud only)</div>
                                 <div class="fs-3 fw-bold text-success"><field name="cloud_human"/></div>
-                                <div class="small"><field name="cloud_files"/> files · <field name="offload_ratio"/> %</div>
+                                <div class="small"><field name="cloud_files"/> files - <field name="offload_ratio"/> %</div>
                             </div>
                         </div>
                         <div class="col-6 col-lg-3">

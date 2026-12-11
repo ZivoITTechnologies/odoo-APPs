@@ -8,6 +8,8 @@ from datetime import timedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from .zcv_tools import icp_int
+
 
 def _hash_password(password, salt=None):
     salt = salt or os.urandom(16).hex()
@@ -36,8 +38,7 @@ class ZcvShare(models.Model):
     attachment_ids = fields.Many2many('ir.attachment', string='Files', required=True)
     expiry_date = fields.Datetime(
         'Expires on', tracking=True,
-        default=lambda self: fields.Datetime.now() + timedelta(days=self.env['ir.config_parameter'].sudo().get_int(
-            'zivoit_cloud_vault.share_default_days', 14)))
+        default=lambda self: fields.Datetime.now() + timedelta(days=icp_int(self.env, 'zivoit_cloud_vault.share_default_days', 14)))
     password = fields.Char('Password', store=False, copy=False,
                            help="Optional. Recipients must type it before seeing the files.")
     password_hash = fields.Char(copy=False, groups='zivoit_cloud_vault.group_zcv_manager')

@@ -35,7 +35,7 @@ class TestProviders(BaseCase):
     def _check(self, provider, prefix, sizes):
         refs = {}
         for size in sizes:
-            key = f'{prefix}/sub dir/fïle {size}.bin'
+            key = f'{prefix}/sub dir/f\u00efle {size}.bin'
             refs[key] = roundtrip(self, provider, key, size)
         listed = {o.key: o for o in provider.listdir(f'{prefix}/sub dir')}
         self.assertEqual(set(listed), set(refs))

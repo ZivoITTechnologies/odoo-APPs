@@ -35,7 +35,7 @@
                         <h1 t-out="share.name"/>
                         <div class="muted">
                             Shared by <t t-out="share.user_id.name"/>
-                            <t t-if="share.expiry_date"> · available until <t t-out="share.expiry_date" t-options="{'widget': 'date'}"/></t>
+                            <t t-if="share.expiry_date"> - available until <t t-out="share.expiry_date" t-options="{'widget': 'date'}"/></t>
                         </div>
                         <t t-if="not usable">
                             <p class="error">This link has expired or reached its download limit.</p>

@@ -1,4 +1,5 @@
 # Part of ZivoIT Cloud Vault. See LICENSE file for full copyright and licensing details.
+import hmac as std_hmac
 import logging
 import time
 
@@ -6,7 +7,7 @@ import requests
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.misc import consteq, hmac
+from odoo.tools.misc import hmac
 
 from ..lib import crypto
 from ..lib.providers import PROVIDERS, ProviderError
@@ -136,7 +137,7 @@ class ZcvBackend(models.Model):
     ms_drive_id = fields.Char('Drive ID', groups='zivoit_cloud_vault.group_zcv_manager',
                               help="Empty = the signed-in user's OneDrive.")
     ms_site_url = fields.Char('SharePoint site URL', groups='zivoit_cloud_vault.group_zcv_manager',
-                              help="e.g. https://contoso.sharepoint.com/sites/Finance – the Drive ID "
+                              help="e.g. https://contoso.sharepoint.com/sites/Finance - the Drive ID "
                                    "of its document library is resolved automatically.")
 
     # health & stats
@@ -314,7 +315,7 @@ class ZcvBackend(models.Model):
             backend = self.browse(int(backend_id)).exists()
         except (ValueError, AttributeError):
             return self.browse()
-        if backend and consteq(signature, hmac(self.env(su=True), 'zcv-oauth', backend.id)):
+        if backend and std_hmac.compare_digest(signature, hmac(self.env(su=True), 'zcv-oauth', backend.id)):
             return backend
         return self.browse()
 

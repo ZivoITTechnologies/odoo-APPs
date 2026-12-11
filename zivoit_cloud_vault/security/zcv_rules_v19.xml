@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_zcv_share_own" model="ir.rule">
+        <field name="name">Cloud Vault: own share links</field>
+        <field name="model_id" ref="model_zcv_share"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_zcv_share_manager" model="ir.rule">
+        <field name="name">Cloud Vault: all share links (administrators)</field>
+        <field name="model_id" ref="model_zcv_share"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('zivoit_cloud_vault.group_zcv_manager'))]"/>
+    </record>
+    <record id="rule_zcv_share_log_own" model="ir.rule">
+        <field name="name">Cloud Vault: access log of own share links</field>
+        <field name="model_id" ref="model_zcv_share_log"/>
+        <field name="domain_force">[('share_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_zcv_share_log_manager" model="ir.rule">
+        <field name="name">Cloud Vault: all share access logs (administrators)</field>
+        <field name="model_id" ref="model_zcv_share_log"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('zivoit_cloud_vault.group_zcv_manager'))]"/>
+    </record>
+</odoo>

@@ -1,251 +1,323 @@
-<section style="font-family:Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1d2433;max-width:1140px;margin:0 auto;">
+<section class="oe_container">
+<div class="container" style="max-width:1140px;color:#1d2433;font-size:15px;line-height:1.6;">
 
-  <!-- ============ HERO ============ -->
-  <img src="banner.png" alt="ZivoIT Cloud Vault – Cloud Storage Vault for Odoo Files" style="width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(11,26,62,.25);"/>
-  <div style="text-align:center;margin:22px 0 0;">
-    <span style="display:inline-block;background:#26a8d8;color:#fff;border-radius:22px;padding:8px 18px;font-weight:700;margin:4px;">All 7 connectors included</span>
-    <span style="display:inline-block;border:2px solid #26a8d8;color:#0b1a3e;border-radius:22px;padding:6px 16px;font-weight:600;margin:4px;">Odoo 20 Community &amp; Enterprise</span>
-    <span style="display:inline-block;border:2px solid #26a8d8;color:#0b1a3e;border-radius:22px;padding:6px 16px;font-weight:600;margin:4px;">On-premise &amp; Odoo.sh</span>
+  <!-- HERO (image: renders the same everywhere) -->
+  <div class="row">
+    <div class="col-12">
+      <img src="banner.png" alt="ZivoIT Cloud Vault - Cloud Storage Vault for Odoo Files" class="img-fluid" style="width:100%;border-radius:14px;"/>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 text-center" style="padding-top:18px;">
+      <span class="badge" style="background-color:#26a8d8;color:#ffffff;font-size:14px;padding:9px 16px;margin:4px;border-radius:20px;">All 7 connectors included</span>
+      <span class="badge" style="background-color:#eef3ff;color:#0b1a3e;font-size:14px;padding:9px 16px;margin:4px;border-radius:20px;border:1px solid #26a8d8;">Community and Enterprise</span>
+      <span class="badge" style="background-color:#eef3ff;color:#0b1a3e;font-size:14px;padding:9px 16px;margin:4px;border-radius:20px;border:1px solid #26a8d8;">On-premise and Odoo.sh</span>
+      <span class="badge" style="background-color:#eef3ff;color:#0b1a3e;font-size:14px;padding:9px 16px;margin:4px;border-radius:20px;border:1px solid #26a8d8;">AES-256 encryption</span>
+    </div>
   </div>
 
   <!-- IN BRIEF -->
-  <div style="background:#eef3ff;border-left:6px solid #2f6bff;border-radius:10px;padding:22px 26px;margin:30px 0;">
-    <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-bottom:8px;">IN BRIEF</div>
-    <p style="margin:0;font-size:16px;line-height:1.65;">
-      Cloud Vault sends the attachments you choose (by document type, record filter, age, size or file type) to
-      <b>Amazon S3 and every S3-compatible service, Google Drive, OneDrive / SharePoint, Dropbox, Azure Blob, Nextcloud / WebDAV or a NAS</b>.
-      Offloaded files stay <b>normal Odoo attachments</b>: previews, chatter, e-mails, reports, PDF merges and portal downloads keep working.
-      The server disk is freed and every file is checksum-verified, optionally encrypted before it leaves Odoo, and mirrored to a second cloud.
-    </p>
+  <div class="row" style="margin-top:26px;">
+    <div class="col-12">
+      <div style="background-color:#eef3ff;border-left:6px solid #26a8d8;border-radius:10px;padding:20px 24px;">
+        <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">IN BRIEF</p>
+        <p style="margin:0;color:#1d2433;">
+          ZivoIT Cloud Vault moves the Odoo attachments you choose (by document type, record filter, age, size or file type) to
+          <b>Amazon S3 and every S3 compatible service, Google Drive, OneDrive / SharePoint, Dropbox, Azure Blob, Nextcloud / WebDAV or a NAS</b>.
+          Offloaded files stay <b>normal Odoo attachments</b>: previews, chatter, e-mails, reports, PDF merges and portal downloads keep working.
+          The server disk is freed, every file is checksum verified, optionally encrypted before it leaves Odoo, and can be mirrored to a second cloud.
+        </p>
+      </div>
+    </div>
   </div>
 
-  <!-- ============ SECTION 01 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 01</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">Why Cloud Vault</h2>
-  <table style="width:100%;border-collapse:separate;border-spacing:14px 0;">
-    <tr>
-      <td style="width:50%;vertical-align:top;background:#fff;border:1px solid #e3e8f2;border-radius:12px;padding:22px;">
-        <div style="font-weight:800;color:#c62828;margin-bottom:8px;">The problem</div>
-        <ul style="margin:0;padding-left:18px;line-height:1.75;">
+  <!-- SECTION 01 -->
+  <div class="row" style="margin-top:40px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 01</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">Why Cloud Vault</h2>
+    </div>
+    <div class="col-md-6" style="margin-bottom:14px;">
+      <div style="background-color:#fff5f5;border:1px solid #f3c9c9;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="margin-top:0;color:#b42318;font-weight:bold;">The problem</h4>
+        <ul style="margin:0;padding-left:18px;color:#1d2433;">
           <li>The filestore grows every day: scans, photos, signed PDFs, videos.</li>
           <li>Disk upgrades, slow backups and long restores follow.</li>
-          <li>Typical "cloud" apps turn files into links: mail attachments, PDF merges and reports start to break.</li>
-          <li>Sensitive documents end up readable by the storage provider.</li>
+          <li>Many cloud apps turn files into links: e-mail attachments, PDF merges and reports start to break.</li>
+          <li>Sensitive documents become readable by the storage provider.</li>
         </ul>
-      </td>
-      <td style="width:50%;vertical-align:top;background:#0b1f44;border-radius:12px;padding:22px;color:#fff;">
-        <div style="font-weight:800;color:#5ea8ff;margin-bottom:8px;">The Cloud Vault answer</div>
-        <ul style="margin:0;padding-left:18px;line-height:1.75;">
+      </div>
+    </div>
+    <div class="col-md-6" style="margin-bottom:14px;">
+      <div style="background-color:#eefaf3;border:1px solid #b9e4cb;border-radius:12px;padding:20px;height:100%;">
+        <h4 style="margin-top:0;color:#1d7a45;font-weight:bold;">The Cloud Vault answer</h4>
+        <ul style="margin:0;padding-left:18px;color:#1d2433;">
           <li><b>Transparent tiering</b>: file contents move, Odoo records do not change.</li>
-          <li>Hot files stay local, cold files go to cheap object storage.</li>
-          <li><b>Zero-knowledge option</b>: AES-256-GCM before upload.</li>
+          <li>Recent files stay local, older files go to low-cost storage.</li>
+          <li><b>Zero-knowledge option</b>: AES-256-GCM encryption before upload.</li>
           <li>A second cloud as live mirror with automatic fail-over.</li>
         </ul>
-      </td>
-    </tr>
-  </table>
+      </div>
+    </div>
+  </div>
 
-  <!-- ============ SECTION 02 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 02</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 6px;">Seven storage connectors, one price</h2>
-  <p style="color:#5b6478;margin:0 0 18px;">No paid add-ons, no extra Python libraries: every connector is built in.</p>
-  <table style="width:100%;border-collapse:separate;border-spacing:10px;">
-    <tr>
-      <td style="width:25%;background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Amazon S3 &amp; compatible</b><br/><span style="color:#cfe0ff;font-size:13px;">AWS, MinIO, Wasabi, Backblaze B2, Cloudflare R2, DigitalOcean Spaces, Scaleway, OVH… Multipart uploads, storage classes, SSE.</span></td>
-      <td style="width:25%;background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Google Drive</b><br/><span style="color:#cfe0ff;font-size:13px;">My Drive and Shared Drives. OAuth consent or service account with domain-wide delegation. Resumable uploads.</span></td>
-      <td style="width:25%;background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">OneDrive &amp; SharePoint</b><br/><span style="color:#cfe0ff;font-size:13px;">Microsoft Graph, user consent or app-only access. Paste a SharePoint site URL, the library is found for you.</span></td>
-      <td style="width:25%;background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Dropbox</b><br/><span style="color:#cfe0ff;font-size:13px;">Personal and Business, offline refresh tokens, upload sessions for large files.</span></td>
-    </tr>
-    <tr>
-      <td style="background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Azure Blob Storage</b><br/><span style="color:#cfe0ff;font-size:13px;">Container SAS token, block uploads for large files.</span></td>
-      <td style="background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Nextcloud / WebDAV</b><br/><span style="color:#cfe0ff;font-size:13px;">Nextcloud, ownCloud, Synology, QNAP, TrueNAS and any WebDAV server.</span></td>
-      <td style="background:#163c96;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Server directory / NAS</b><br/><span style="color:#cfe0ff;font-size:13px;">A second disk or an NFS / SMB mount: tier files to cheaper storage on-premise.</span></td>
-      <td style="background:#2f6bff;color:#fff;border-radius:12px;padding:18px;vertical-align:top;"><b style="font-size:16px;">Mix them</b><br/><span style="color:#e6eeff;font-size:13px;">Invoices to Google Drive, media to R2, everything mirrored to a NAS: rules decide.</span></td>
-    </tr>
-  </table>
+  <!-- SECTION 02 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 02</p>
+      <h2 style="margin:4px 0 4px 0;font-weight:bold;color:#0b1a3e;">Seven storage connectors, one price</h2>
+      <p style="color:#5b6478;">No paid add-ons and no extra Python libraries: every connector is built in.</p>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Amazon S3 and compatible</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">AWS, MinIO, Wasabi, Backblaze B2, Cloudflare R2, DigitalOcean Spaces and more. Multipart uploads, storage classes, server-side encryption.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Google Drive</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">My Drive and Shared Drives. OAuth consent or service account with domain-wide delegation. Resumable uploads.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">OneDrive and SharePoint</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">Microsoft Graph with user consent or app-only access. Paste a SharePoint site URL and the library is found for you.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Dropbox</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">Personal and Business accounts, offline refresh tokens, upload sessions for large files.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Azure Blob Storage</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">Container SAS token, block uploads for large files.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Nextcloud / WebDAV</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">Nextcloud, ownCloud, Synology, QNAP, TrueNAS and any WebDAV server.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#eef3ff;border-top:4px solid #26a8d8;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Server folder / NAS</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">A second disk or an NFS / SMB mount: tier files to lower-cost storage on premise.</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;">
+      <div style="background-color:#e6f6fc;border-top:4px solid #0b1a3e;border-radius:10px;padding:16px;height:100%;">
+        <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Mix them</h5>
+        <p style="margin:0;font-size:14px;color:#3a4459;">Invoices to Google Drive, media to R2, everything mirrored to a NAS: your rules decide.</p>
+      </div>
+    </div>
+  </div>
 
-  <!-- ============ SECTION 03 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 03</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">Features</h2>
-  <table style="width:100%;border-collapse:separate;border-spacing:10px;">
-    <tr>
-      <td style="width:33%;border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Transparent offload</b><br/><span style="font-size:14px;color:#5b6478;">Files stay binary attachments. Size and type are known without any download; content is fetched only when really read.</span></td>
-      <td style="width:33%;border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Smart tiering rules</b><br/><span style="font-size:14px;color:#5b6478;">Per model, record filter, "older than N days", size range, MIME include/exclude, company. First matching rule wins.</span></td>
-      <td style="width:33%;border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Readable cloud folders</b><br/><span style="font-size:14px;color:#5b6478;">Path templates such as {model_name}/{record_name}/{year}/{filename}. Name collisions are prevented automatically.</span></td>
-    </tr>
-    <tr>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Client-side encryption</b><br/><span style="font-size:14px;color:#5b6478;">AES-256-GCM in authenticated 4 MB chunks: tampering, re-ordering and truncation are detected.</span></td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Multi-cloud mirror &amp; fail-over</b><br/><span style="font-size:14px;color:#5b6478;">Each storage can mirror to another. If the primary is unreachable, reads switch to the mirror instantly.</span></td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Integrity audit &amp; self-healing</b><br/><span style="font-size:14px;color:#5b6478;">SHA-1 verified on every read. Scheduled audits detect missing objects and rebuild them from the server copy or the mirror.</span></td>
-    </tr>
-    <tr>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Direct cloud delivery</b><br/><span style="font-size:14px;color:#5b6478;">Optional short-lived presigned links (S3 compatible): large downloads never transit through Odoo workers.</span></td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Read cache &amp; hot files</b><br/><span style="font-size:14px;color:#5b6478;">Size-limited LRU cache. Files read often from the cloud can be brought back and pinned automatically.</span></td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Resumable, time-boxed queue</b><br/><span style="font-size:14px;color:#5b6478;">Commits after each file, stays inside worker time limits, retries with back-off, parallel workers. No server limit changes needed.</span></td>
-    </tr>
-    <tr>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Secure share links</b><br/><span style="font-size:14px;color:#5b6478;">Expiry date, password, download limit, "download all" ZIP, access log with IP and date.</span></td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Cloud database backups</b><br/><span style="font-size:14px;color:#5b6478;">ZIP (restorable from the database manager) or pg_dump, hourly to weekly, retention by count and age.</span></td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;"><b style="color:#0b1f44;">Storage overview &amp; advisor</b><br/><span style="font-size:14px;color:#5b6478;">Server vs cloud volume, freed space, queue health, and one-click rule suggestions computed from your data.</span></td>
-    </tr>
-  </table>
+  <!-- SECTION 03 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 03</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">Features</h2>
+    </div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Transparent offload</h5><p style="margin:0;font-size:14px;color:#3a4459;">Files stay binary attachments. Size and type are known without a download; content is fetched only when it is actually read.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Smart tiering rules</h5><p style="margin:0;font-size:14px;color:#3a4459;">Per model, record filter, older than N days, size range, file types to include or exclude, company. The first matching rule wins.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Readable cloud folders</h5><p style="margin:0;font-size:14px;color:#3a4459;">Path templates such as {model_name}/{record_name}/{year}/{filename}. Name collisions are prevented automatically.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Client-side encryption</h5><p style="margin:0;font-size:14px;color:#3a4459;">AES-256-GCM in authenticated 4 MB chunks: tampering, re-ordering and truncation are detected.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Multi-cloud mirror and fail-over</h5><p style="margin:0;font-size:14px;color:#3a4459;">Each storage can mirror to another one. If the primary is unreachable, reads switch to the mirror instantly.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Integrity audit and self-healing</h5><p style="margin:0;font-size:14px;color:#3a4459;">SHA-1 verified on every read. Scheduled audits find missing objects and rebuild them from the server copy or the mirror.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Direct cloud delivery</h5><p style="margin:0;font-size:14px;color:#3a4459;">Optional short-lived signed links (S3 compatible): large downloads never pass through Odoo workers.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Read cache and hot files</h5><p style="margin:0;font-size:14px;color:#3a4459;">Size-limited local cache. Files read often from the cloud can be brought back and pinned automatically.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Resumable, time-boxed queue</h5><p style="margin:0;font-size:14px;color:#3a4459;">Commits after each file, stays inside worker time limits, retries with back-off, supports parallel workers.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Secure share links</h5><p style="margin:0;font-size:14px;color:#3a4459;">Expiry date, password, download limit, download-all ZIP and an access log with IP address and date.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Cloud database backups</h5><p style="margin:0;font-size:14px;color:#3a4459;">ZIP (restorable from the database manager) or pg_dump, hourly to weekly, with retention by count and age.</p></div></div>
+    <div class="col-md-6 col-lg-4" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;"><h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Storage overview and advisor</h5><p style="margin:0;font-size:14px;color:#3a4459;">Server and cloud volume, freed space, queue health, and one-click rule suggestions computed from your data.</p></div></div>
+  </div>
 
-  <!-- ============ SECTION 04 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 04</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">How it works</h2>
-  <table style="width:100%;border-collapse:separate;border-spacing:10px;">
-    <tr>
-      <td style="width:25%;background:#f3f6fc;border-radius:12px;padding:18px;vertical-align:top;"><div style="font-size:28px;font-weight:800;color:#2f6bff;">1</div><b>Connect a storage</b><br/><span style="font-size:14px;color:#5b6478;">Credentials or "Connect account", then "Test connection".</span></td>
-      <td style="width:25%;background:#f3f6fc;border-radius:12px;padding:18px;vertical-align:top;"><div style="font-size:28px;font-weight:800;color:#2f6bff;">2</div><b>Create rules</b><br/><span style="font-size:14px;color:#5b6478;">Or accept a suggestion from the Overview. "Waiting" shows what will move.</span></td>
-      <td style="width:25%;background:#f3f6fc;border-radius:12px;padding:18px;vertical-align:top;"><div style="font-size:28px;font-weight:800;color:#2f6bff;">3</div><b>The queue uploads</b><br/><span style="font-size:14px;color:#5b6478;">Checksum check, encryption, upload, size verification, mirror copy.</span></td>
-      <td style="width:25%;background:#f3f6fc;border-radius:12px;padding:18px;vertical-align:top;"><div style="font-size:28px;font-weight:800;color:#2f6bff;">4</div><b>Disk space is freed</b><br/><span style="font-size:14px;color:#5b6478;">Server copies are removed only after the transaction is committed.</span></td>
-    </tr>
-  </table>
+  <!-- SECTION 04 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 04</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">How it works</h2>
+    </div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;"><div style="background-color:#f4f7fc;border-radius:10px;padding:16px;height:100%;"><p style="margin:0;font-size:28px;font-weight:bold;color:#26a8d8;">1</p><h5 style="font-weight:bold;color:#0b1a3e;">Connect a storage</h5><p style="margin:0;font-size:14px;color:#3a4459;">Enter credentials or click Connect account, then Test connection.</p></div></div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;"><div style="background-color:#f4f7fc;border-radius:10px;padding:16px;height:100%;"><p style="margin:0;font-size:28px;font-weight:bold;color:#26a8d8;">2</p><h5 style="font-weight:bold;color:#0b1a3e;">Create rules</h5><p style="margin:0;font-size:14px;color:#3a4459;">Or accept a suggestion from the Overview. Waiting shows what will move.</p></div></div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;"><div style="background-color:#f4f7fc;border-radius:10px;padding:16px;height:100%;"><p style="margin:0;font-size:28px;font-weight:bold;color:#26a8d8;">3</p><h5 style="font-weight:bold;color:#0b1a3e;">The queue uploads</h5><p style="margin:0;font-size:14px;color:#3a4459;">Checksum check, encryption, upload, size verification, mirror copy.</p></div></div>
+    <div class="col-md-6 col-lg-3" style="margin-bottom:14px;"><div style="background-color:#f4f7fc;border-radius:10px;padding:16px;height:100%;"><p style="margin:0;font-size:28px;font-weight:bold;color:#26a8d8;">4</p><h5 style="font-weight:bold;color:#0b1a3e;">Disk space is freed</h5><p style="margin:0;font-size:14px;color:#3a4459;">Server copies are removed only after the database transaction is committed.</p></div></div>
+  </div>
 
-  <!-- ============ SECTION 05 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 05</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">Screenshots</h2>
-  <p style="font-weight:700;color:#0b1f44;margin:18px 0 8px;">Storage overview: what is on the server, what was freed, queue health, recommendations</p>
-  <img src="screenshot_overview.png" alt="Overview" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">All your storages at a glance: status, volume, encryption, mirroring</p>
-  <img src="screenshot_storages.png" alt="Storages" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">S3 compatible storage mirrored to an encrypted Nextcloud</p>
-  <img src="screenshot_storage_form.png" alt="Storage form" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">Tiering rule: document type, record filter, age, size, MIME types and cloud folder structure</p>
-  <img src="screenshot_rule.png" alt="Rule" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">Cloud files with location, encryption, mirror copies and integrity status (also as pivot and graph)</p>
-  <img src="screenshot_files.png" alt="Cloud files" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">Every attachment shows where it lives; filter by location, send to cloud or restore in bulk</p>
-  <img src="screenshot_attachments.png" alt="Attachments" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">Job queue with results, durations, retries and errors</p>
-  <img src="screenshot_jobs.png" alt="Jobs" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">Scheduled cloud backups with retention and one-click download</p>
-  <img src="screenshot_backups.png" alt="Backups" style="width:100%;border:1px solid #e3e8f2;border-radius:10px;"/>
-  <p style="font-weight:700;color:#0b1f44;margin:26px 0 8px;">Password-protected share page seen by your customer</p>
-  <img src="screenshot_share.png" alt="Share page" style="width:100%;max-width:900px;border:1px solid #e3e8f2;border-radius:10px;"/>
+  <!-- SECTION 05 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 05</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">Screenshots</h2>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:10px;">Storage overview: server volume, freed space, queue health, recommendations</h5>
+      <img src="screenshot_overview.png" alt="Overview" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">All storages at a glance: status, volume, encryption, mirroring</h5>
+      <img src="screenshot_storages.png" alt="Storages" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">S3 compatible storage mirrored to an encrypted Nextcloud</h5>
+      <img src="screenshot_storage_form.png" alt="Storage form" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">Tiering rule: document type, record filter, age, size, file types and cloud folder structure</h5>
+      <img src="screenshot_rule.png" alt="Rule" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">Cloud files with location, encryption, mirror copies and integrity status</h5>
+      <img src="screenshot_files.png" alt="Cloud files" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">Every attachment shows where it is stored; send to cloud or restore in bulk</h5>
+      <img src="screenshot_attachments.png" alt="Attachments" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">Job queue with results, durations, retries and errors</h5>
+      <img src="screenshot_jobs.png" alt="Jobs" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">Scheduled cloud backups with retention and one-click download</h5>
+      <img src="screenshot_backups.png" alt="Backups" class="img-fluid" style="width:100%;border:1px solid #dbe3f0;border-radius:8px;"/>
+      <h5 style="font-weight:bold;color:#0b1a3e;margin-top:28px;">Password-protected share page seen by your customer</h5>
+      <img src="screenshot_share.png" alt="Share page" class="img-fluid" style="width:100%;max-width:900px;border:1px solid #dbe3f0;border-radius:8px;"/>
+    </div>
+  </div>
 
-  <!-- ============ SECTION 06 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 06</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">Cloud Vault compared with the usual approach</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:15px;">
-    <thead>
-      <tr style="background:#0b1f44;color:#fff;">
-        <th style="padding:12px 14px;text-align:left;">Topic</th>
-        <th style="padding:12px 14px;text-align:left;">Usual cloud-storage apps</th>
-        <th style="padding:12px 14px;text-align:left;background:#2f6bff;">ZivoIT Cloud Vault</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Connectors</td><td style="padding:11px 14px;">Core app plus one paid add-on per provider</td><td style="padding:11px 14px;background:#eef3ff;"><b>7 connectors included</b> for $129</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Attachment type after sync</td><td style="padding:11px 14px;">Often converted to URL links</td><td style="padding:11px 14px;background:#eef3ff;">Stays a <b>binary attachment</b>: mail, reports and merges keep working</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Encryption</td><td style="padding:11px 14px;">Provider side only</td><td style="padding:11px 14px;background:#eef3ff;"><b>Client-side AES-256-GCM</b> per storage</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Redundancy</td><td style="padding:11px 14px;">One cloud per folder</td><td style="padding:11px 14px;background:#eef3ff;"><b>Mirror to a second cloud</b> with read fail-over</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Integrity</td><td style="padding:11px 14px;">Trust the provider</td><td style="padding:11px 14px;background:#eef3ff;"><b>SHA-1 on every read</b>, audits and self-healing</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Server time limits</td><td style="padding:11px 14px;">Long-running syncs needing higher limits</td><td style="padding:11px 14px;background:#eef3ff;"><b>Time-boxed, resumable batches</b>, Odoo.sh friendly</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:11px 14px;font-weight:700;">Extra Python packages</td><td style="padding:11px 14px;">Provider SDKs to install</td><td style="padding:11px 14px;background:#eef3ff;"><b>None</b> beyond Odoo's own (requests, cryptography)</td></tr>
-    </tbody>
-  </table>
+  <!-- SECTION 06 -->
+  <div class="row" style="margin-top:36px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 06</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">Cloud Vault compared with the usual approach</h2>
+      <div class="table-responsive">
+      <table class="table table-bordered" style="width:100%;color:#1d2433;">
+        <thead>
+          <tr style="background-color:#e6f6fc;">
+            <th style="color:#0b1a3e;">Topic</th>
+            <th style="color:#0b1a3e;">Usual cloud storage apps</th>
+            <th style="color:#0b1a3e;">ZivoIT Cloud Vault</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Connectors</b></td><td>Core app plus one paid add-on per provider</td><td><b>7 connectors included</b> in one price</td></tr>
+          <tr><td><b>Attachment type after sync</b></td><td>Often converted to URL links</td><td>Stays a <b>binary attachment</b>: e-mails, reports and merges keep working</td></tr>
+          <tr><td><b>Encryption</b></td><td>Provider side only</td><td><b>Client-side AES-256-GCM</b> per storage</td></tr>
+          <tr><td><b>Redundancy</b></td><td>One cloud per folder</td><td><b>Mirror to a second cloud</b> with read fail-over</td></tr>
+          <tr><td><b>Integrity</b></td><td>Trust the provider</td><td><b>SHA-1 check on every read</b>, audits and self-healing</td></tr>
+          <tr><td><b>Server time limits</b></td><td>Long syncs that need higher limits</td><td><b>Time-boxed, resumable batches</b>, Odoo.sh friendly</td></tr>
+          <tr><td><b>Extra Python packages</b></td><td>Provider SDKs to install</td><td><b>None</b> beyond Odoo's own (requests, cryptography)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
 
-  <!-- ============ SECTION 07 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 07</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">Configuration in minutes</h2>
-  <table style="width:100%;border-collapse:separate;border-spacing:10px;font-size:14px;">
-    <tr>
-      <td style="width:50%;border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;">
-        <b style="color:#0b1f44;">Amazon S3 / MinIO / Wasabi / R2</b>
-        <ol style="padding-left:18px;margin:8px 0 0;line-height:1.7;">
-          <li>Create a bucket and an access key limited to it.</li>
-          <li>Cloud Vault › Configuration › Cloud Storages › New › Amazon S3.</li>
-          <li>Leave the endpoint empty for AWS, or enter the provider endpoint.</li>
-          <li>Test connection.</li>
-        </ol>
-      </td>
-      <td style="width:50%;border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;">
-        <b style="color:#0b1f44;">Google Drive</b>
-        <ol style="padding-left:18px;margin:8px 0 0;line-height:1.7;">
-          <li>Google Cloud console: enable the Drive API, create an OAuth client (web) or a service account.</li>
-          <li>OAuth: copy the Redirect URI shown in Odoo into the client, paste the client ID and secret, click "Connect account".</li>
-          <li>Service account: paste the JSON key and share the target folder (or Shared Drive) with it.</li>
-        </ol>
-      </td>
-    </tr>
-    <tr>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;">
-        <b style="color:#0b1f44;">OneDrive / SharePoint</b>
-        <ol style="padding-left:18px;margin:8px 0 0;line-height:1.7;">
-          <li>Microsoft Entra: register an app, add the Redirect URI, create a client secret.</li>
-          <li>Delegated: grant Files.ReadWrite.All and click "Connect account".</li>
-          <li>App-only: grant application permissions, set the tenant ID and the SharePoint site URL.</li>
-        </ol>
-      </td>
-      <td style="border:1px solid #e3e8f2;border-radius:12px;padding:18px;vertical-align:top;">
-        <b style="color:#0b1f44;">Dropbox · Azure · Nextcloud · NAS</b>
-        <ul style="padding-left:18px;margin:8px 0 0;line-height:1.7;">
-          <li><b>Dropbox</b>: create an app, add the Redirect URI, paste key and secret, "Connect account".</li>
-          <li><b>Azure</b>: container URL and a container SAS (read, add, create, write, delete, list).</li>
-          <li><b>Nextcloud</b>: https://host/remote.php/dav/files/&lt;user&gt; and an app password.</li>
-          <li><b>NAS</b>: mount the share on the server and enter the directory.</li>
+  <!-- SECTION 07 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 07</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">Configuration in minutes</h2>
+    </div>
+    <div class="col-md-6" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;">
+      <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Amazon S3 / MinIO / Wasabi / R2</h5>
+      <ol style="padding-left:18px;margin:0;color:#1d2433;">
+        <li>Create a bucket and an access key limited to it.</li>
+        <li>Open Cloud Vault, Configuration, Cloud Storages, New, and choose Amazon S3.</li>
+        <li>Leave the endpoint empty for AWS, or enter the provider endpoint.</li>
+        <li>Click Test connection.</li>
+      </ol>
+    </div></div>
+    <div class="col-md-6" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;">
+      <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Google Drive</h5>
+      <ol style="padding-left:18px;margin:0;color:#1d2433;">
+        <li>In Google Cloud console, enable the Drive API and create an OAuth client (web) or a service account.</li>
+        <li>OAuth: copy the Redirect URI shown in Odoo into the client, paste the client ID and secret, click Connect account.</li>
+        <li>Service account: paste the JSON key and share the target folder or Shared Drive with it.</li>
+      </ol>
+    </div></div>
+    <div class="col-md-6" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;">
+      <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">OneDrive / SharePoint</h5>
+      <ol style="padding-left:18px;margin:0;color:#1d2433;">
+        <li>In Microsoft Entra, register an app, add the Redirect URI and create a client secret.</li>
+        <li>Delegated access: grant Files.ReadWrite.All and click Connect account.</li>
+        <li>App-only access: grant application permissions, set the tenant ID and the SharePoint site URL.</li>
+      </ol>
+    </div></div>
+    <div class="col-md-6" style="margin-bottom:14px;"><div style="border:1px solid #dbe3f0;border-radius:10px;padding:16px;height:100%;">
+      <h5 style="margin-top:0;font-weight:bold;color:#0b1a3e;">Dropbox, Azure, Nextcloud, NAS</h5>
+      <ul style="padding-left:18px;margin:0;color:#1d2433;">
+        <li><b>Dropbox</b>: create an app, add the Redirect URI, paste the key and secret, click Connect account.</li>
+        <li><b>Azure</b>: container URL and a container SAS (read, add, create, write, delete, list).</li>
+        <li><b>Nextcloud</b>: https://your-host/remote.php/dav/files/USER and an app password.</li>
+        <li><b>NAS</b>: mount the share on the server and enter the folder path.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <!-- IN BRIEF: SAFETY -->
+  <div class="row" style="margin-top:20px;">
+    <div class="col-12">
+      <div style="background-color:#eef3ff;border-left:6px solid #26a8d8;border-radius:10px;padding:20px 24px;">
+        <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">IN BRIEF - SAFETY BY DESIGN</p>
+        <ul style="margin:0;padding-left:18px;color:#1d2433;">
+          <li>A server copy is deleted <b>only after</b> the cloud copy is registered and the transaction is committed.</li>
+          <li>A corrupted server file (checksum mismatch) is <b>never uploaded</b> and never deleted.</li>
+          <li>Downloads are verified against the Odoo SHA-1 checksum: a damaged or tampered object is never served.</li>
+          <li>Unused cloud files are removed only after a grace period and a final reference check.</li>
+          <li>Restore all files to Odoo brings everything back in one click.</li>
         </ul>
-      </td>
-    </tr>
-  </table>
-
-  <!-- IN BRIEF -->
-  <div style="background:#eef3ff;border-left:6px solid #2f6bff;border-radius:10px;padding:22px 26px;margin:30px 0;">
-    <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-bottom:8px;">IN BRIEF — SAFETY BY DESIGN</div>
-    <ul style="margin:0;padding-left:18px;line-height:1.75;font-size:15px;">
-      <li>A server copy is deleted <b>only after</b> the cloud copy is registered and the transaction committed.</li>
-      <li>A corrupted server file (checksum mismatch) is <b>never uploaded</b> and never deleted.</li>
-      <li>Downloads are verified against Odoo's SHA-1 checksum: a damaged or tampered object is never served.</li>
-      <li>Unused cloud files are removed only after a grace period and a final reference check.</li>
-      <li>"Restore all files to Odoo" brings everything back in one click.</li>
-    </ul>
+      </div>
+    </div>
   </div>
 
-  <!-- ============ SECTION 08 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 08</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">Technical details</h2>
-  <table style="width:100%;border-collapse:collapse;font-size:15px;">
-    <tbody>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:10px 14px;font-weight:700;width:32%;">Odoo version</td><td style="padding:10px 14px;">20.0 Community and Enterprise</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:10px 14px;font-weight:700;">Hosting</td><td style="padding:10px 14px;">On-premise and Odoo.sh. Odoo Online (SaaS) does not allow third-party apps.</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:10px 14px;font-weight:700;">Dependencies</td><td style="padding:10px 14px;">base, mail. Python: requests and cryptography (already required by Odoo).</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:10px 14px;font-weight:700;">Scheduled actions</td><td style="padding:10px 14px;">Transfer queue (5 min), tiering rules (hourly), backups (15 min), health check (6 h), audit &amp; cleanup (daily)</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:10px 14px;font-weight:700;">Security</td><td style="padding:10px 14px;">"Cloud Vault / User" and "Administrator" roles; credentials visible to administrators only; users see only their own share links.</td></tr>
-      <tr style="border-bottom:1px solid #e3e8f2;"><td style="padding:10px 14px;font-weight:700;">Quality</td><td style="padding:10px 14px;">37 automated tests, plus Odoo's own base, mail and web test suites run with the module installed (no regression). S3 signatures checked against AWS reference vectors; S3-compatible and WebDAV round-trips run against live servers; Google Drive, OneDrive, Dropbox and Azure covered with protocol emulators.</td></tr>
-    </tbody>
-  </table>
-
-  <!-- ============ SECTION 09 ============ -->
-  <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#2f6bff;margin-top:44px;">SECTION 09</div>
-  <h2 style="font-size:30px;font-weight:800;color:#0b1f44;margin:6px 0 18px;">FAQ</h2>
-  <div style="border:1px solid #e3e8f2;border-radius:12px;padding:6px 22px;">
-    <p style="margin:16px 0 4px;font-weight:700;color:#0b1f44;">Do users notice anything?</p>
-    <p style="margin:0 0 14px;color:#5b6478;">No. Attachments open, preview, send by e-mail and print as before. The first read of a cloud-only file downloads it once into the read cache.</p>
-    <p style="margin:16px 0 4px;font-weight:700;color:#0b1f44;">What happens if the cloud is unreachable?</p>
-    <p style="margin:0 0 14px;color:#5b6478;">Reads use the read cache, then the mirror. Uploads wait in the queue and retry automatically. Administrators get an activity and a chatter message.</p>
-    <p style="margin:16px 0 4px;font-weight:700;color:#0b1f44;">Can I stop using it?</p>
-    <p style="margin:0 0 14px;color:#5b6478;">Yes: "Restore all files to Odoo" on a storage downloads everything back into the filestore. Your files are never locked in.</p>
-    <p style="margin:16px 0 4px;font-weight:700;color:#0b1f44;">Are database backups complete when files are offloaded?</p>
-    <p style="margin:0 0 14px;color:#5b6478;">The backup contains the database (including the Cloud Vault registry) and the files still on the server. Offloaded files stay in the cloud and a restored database reads them from there.</p>
-    <p style="margin:16px 0 4px;font-weight:700;color:#0b1f44;">What if I lose the encryption key?</p>
-    <p style="margin:0 0 14px;color:#5b6478;">Encrypted files cannot be read without it, by design. Copy the key to your password manager when you enable encryption; the key cannot be replaced while encrypted files exist.</p>
-    <p style="margin:16px 0 4px;font-weight:700;color:#0b1f44;">Does it handle product images and avatars?</p>
-    <p style="margin:0 0 14px;color:#5b6478;">Binary-field files are excluded by default because they are read constantly. Enable "Include field files" on a rule if you want them in the cloud too.</p>
+  <!-- SECTION 08 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 08</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">Technical details</h2>
+      <div class="table-responsive">
+      <table class="table table-bordered" style="width:100%;color:#1d2433;">
+        <tbody>
+          <tr><td style="width:30%;"><b>Odoo editions</b></td><td>Community and Enterprise</td></tr>
+          <tr><td><b>Hosting</b></td><td>On-premise and Odoo.sh. Odoo Online (SaaS) does not allow third-party apps.</td></tr>
+          <tr><td><b>Dependencies</b></td><td>base, mail. Python: requests and cryptography, already required by Odoo.</td></tr>
+          <tr><td><b>Scheduled actions</b></td><td>Transfer queue (5 min), tiering rules (hourly), backups (15 min), health check (6 h), audit and cleanup (daily).</td></tr>
+          <tr><td><b>Security</b></td><td>Cloud Vault User and Administrator roles. Credentials are visible to administrators only. Users see only their own share links.</td></tr>
+          <tr><td><b>Quality</b></td><td>Automated test suite included. Odoo's own base, mail and web tests pass with the module installed. S3 signatures checked against the AWS reference examples; S3 compatible and WebDAV storage tested against live servers.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
   </div>
 
-  <!-- ============ LET'S TALK ============ -->
-  <div style="background:#0b1a3e;border-radius:18px;padding:44px;margin:48px 0 10px;color:#fff;text-align:center;">
-    <img src="zivoit_logo.png" alt="ZIVO IT" style="width:150px;display:block;margin:0 auto 14px;"/>
-    <div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#5ea8ff;">SUPPORT &amp; SERVICES</div>
-    <h2 style="font-size:36px;font-weight:800;margin:8px 0 10px;color:#fff;">Let's Talk</h2>
-    <p style="color:#d2e0ff;font-size:16px;max-width:720px;margin:0 auto 22px;line-height:1.6;">
-      Free installation help and configuration support for your first storage.
-      ZivoIT Technologies is an official Odoo partner: implementation, migration and custom development.
-    </p>
-    <a href="mailto:info@zivoit.com" style="display:inline-block;background:#2f6bff;color:#fff;text-decoration:none;font-weight:700;border-radius:24px;padding:12px 26px;margin:4px;">info@zivoit.com</a>
-    <a href="https://www.zivoit.com" target="_blank" style="display:inline-block;border:2px solid #5ea8ff;color:#fff;text-decoration:none;font-weight:700;border-radius:24px;padding:10px 24px;margin:4px;">www.zivoit.com</a>
-    <a href="tel:+919866571616" style="display:inline-block;border:2px solid #5ea8ff;color:#fff;text-decoration:none;font-weight:700;border-radius:24px;padding:10px 24px;margin:4px;">+91 98665 71616</a>
-    <p style="color:#8fa6d6;font-size:13px;margin:22px 0 0;">ZivoIT Technologies (Shrisampadha Private Limited) · Cherlapally, Hyderabad, India</p>
+  <!-- SECTION 09 -->
+  <div class="row" style="margin-top:30px;">
+    <div class="col-12">
+      <p style="margin:0;font-size:12px;letter-spacing:2px;font-weight:bold;color:#148bbd;">SECTION 09</p>
+      <h2 style="margin:4px 0 16px 0;font-weight:bold;color:#0b1a3e;">FAQ</h2>
+      <div style="border:1px solid #dbe3f0;border-radius:10px;padding:6px 20px;">
+        <h5 style="font-weight:bold;color:#0b1a3e;margin-top:14px;">Do users notice anything?</h5>
+        <p style="color:#3a4459;">No. Attachments open, preview, send by e-mail and print as before. The first read of a cloud-only file downloads it once into the read cache.</p>
+        <h5 style="font-weight:bold;color:#0b1a3e;">What happens if the cloud is unreachable?</h5>
+        <p style="color:#3a4459;">Reads use the read cache, then the mirror. Uploads wait in the queue and retry automatically. Administrators get an activity and a chatter message.</p>
+        <h5 style="font-weight:bold;color:#0b1a3e;">Can I stop using it?</h5>
+        <p style="color:#3a4459;">Yes. Restore all files to Odoo, on each storage, downloads everything back into the filestore. Your files are never locked in.</p>
+        <h5 style="font-weight:bold;color:#0b1a3e;">Are database backups complete when files are offloaded?</h5>
+        <p style="color:#3a4459;">The backup contains the database (including the Cloud Vault registry) and the files still on the server. Offloaded files stay in the cloud and a restored database reads them from there.</p>
+        <h5 style="font-weight:bold;color:#0b1a3e;">What if I lose the encryption key?</h5>
+        <p style="color:#3a4459;">Encrypted files cannot be read without it, by design. Copy the key to your password manager when you enable encryption; it cannot be replaced while encrypted files exist.</p>
+        <h5 style="font-weight:bold;color:#0b1a3e;">Does it handle product images and avatars?</h5>
+        <p style="color:#3a4459;">Binary field files are excluded by default because they are read constantly. Enable Include field files on a rule to send them to the cloud too.</p>
+      </div>
+    </div>
   </div>
+
+  <!-- LET'S TALK (image) + plain text contact -->
+  <div class="row" style="margin-top:40px;">
+    <div class="col-12">
+      <img src="lets_talk.png" alt="ZivoIT - Let's Talk" class="img-fluid" style="width:100%;border-radius:14px;"/>
+    </div>
+    <div class="col-12 text-center" style="padding:18px 0 10px 0;">
+      <p style="margin:0;font-size:16px;color:#0b1a3e;">
+        <b>Email:</b> <a href="mailto:info@zivoit.com" style="color:#148bbd;">info@zivoit.com</a>
+        &nbsp;|&nbsp; <b>Website:</b> <a href="https://www.zivoit.com" target="_blank" style="color:#148bbd;">www.zivoit.com</a>
+        &nbsp;|&nbsp; <b>Phone:</b> <a href="tel:+919866571616" style="color:#148bbd;">+91 98665 71616</a>
+      </p>
+      <p style="margin:6px 0 0 0;font-size:13px;color:#5b6478;">ZivoIT Technologies (Shrisampadha Private Limited), Cherlapally, Hyderabad, India</p>
+    </div>
+  </div>
+
+</div>
 </section>

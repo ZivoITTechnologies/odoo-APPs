@@ -3,6 +3,7 @@ import os
 import shutil
 import tempfile
 
+from odoo.addons.zivoit_cloud_vault.models.zcv_tools import ODOO_MAJOR, icp_set  # noqa: F401
 from odoo.tests.common import TransactionCase
 
 
@@ -17,7 +18,7 @@ class ZcvCase(TransactionCase):
         cls.addClassCleanup(shutil.rmtree, cls.remote_dir, True)
         cls.addClassCleanup(shutil.rmtree, cls.mirror_dir, True)
         # tests need the file storage, whatever the database is configured with
-        cls.env['ir.config_parameter'].sudo().set_str('ir_attachment.location', 'file')
+        icp_set(cls.env, 'ir_attachment.location', 'file')
         cls.Att = cls.env['ir.attachment']
         cls.Blob = cls.env['zcv.blob']
         cls.Job = cls.env['zcv.job']
@@ -26,7 +27,7 @@ class ZcvCase(TransactionCase):
         })
         # never touch storages the customer configured in this database
         cls.env['zcv.backend'].search([('id', '!=', cls.backend.id)]).write({'paused': True})
-        cls.env['ir.config_parameter'].sudo().set_int('zivoit_cloud_vault.default_backend_id', cls.backend.id)
+        icp_set(cls.env, 'zivoit_cloud_vault.default_backend_id', cls.backend.id)
         cls.partner = cls.env['res.partner'].create({'name': 'Cloud Customer'})
         cls.rule = cls.env['zcv.rule'].create({
             'name': 'Partners', 'backend_id': cls.backend.id,

@@ -9,7 +9,8 @@ from werkzeug.exceptions import Forbidden, NotFound
 from odoo import _, http
 from odoo.exceptions import UserError
 from odoo.http import request
-from odoo.http.stream import Stream
+
+from ..models.zcv_tools import Stream, open_attachment
 
 _logger = logging.getLogger(__name__)
 
@@ -127,7 +128,7 @@ class ZcvController(http.Controller):
                         root, ext = os.path.splitext(att.name or 'file')
                         name, n = f'{root} ({n}){ext}', n + 1
                     used.add(name)
-                    with att.raw.open() as src, archive.open(name, 'w') as dst:
+                    with open_attachment(att) as src, archive.open(name, 'w') as dst:
                         while chunk := src.read(1024 * 1024):
                             dst.write(chunk)
             stream = Stream(type='path', path=tmp.name, mimetype='application/zip',

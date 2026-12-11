@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zcv_backend_user,zcv.backend user,model_zcv_backend,group_zcv_user,1,0,0,0
+access_zcv_backend_manager,zcv.backend manager,model_zcv_backend,group_zcv_manager,1,1,1,1
+access_zcv_rule_user,zcv.rule user,model_zcv_rule,group_zcv_user,1,0,0,0
+access_zcv_rule_manager,zcv.rule manager,model_zcv_rule,group_zcv_manager,1,1,1,1
+access_zcv_blob_user,zcv.blob user,model_zcv_blob,group_zcv_user,1,0,0,0
+access_zcv_blob_manager,zcv.blob manager,model_zcv_blob,group_zcv_manager,1,1,1,1
+access_zcv_blob_replica_user,zcv.blob.replica user,model_zcv_blob_replica,group_zcv_user,1,0,0,0
+access_zcv_blob_replica_manager,zcv.blob.replica manager,model_zcv_blob_replica,group_zcv_manager,1,1,1,1
+access_zcv_job_user,zcv.job user,model_zcv_job,group_zcv_user,1,0,0,0
+access_zcv_job_manager,zcv.job manager,model_zcv_job,group_zcv_manager,1,1,1,1
+access_zcv_backup_policy_manager,zcv.backup.policy manager,model_zcv_backup_policy,group_zcv_manager,1,1,1,1
+access_zcv_backup_file_manager,zcv.backup.file manager,model_zcv_backup_file,group_zcv_manager,1,1,1,1
+access_zcv_share_own,zcv.share own,model_zcv_share,base.group_user,1,1,1,1
+access_zcv_share_manager,zcv.share manager,model_zcv_share,group_zcv_manager,1,1,1,1
+access_zcv_share_log_own,zcv.share.log own,model_zcv_share_log,base.group_user,1,0,0,0
+access_zcv_share_log_manager,zcv.share.log manager,model_zcv_share_log,group_zcv_manager,1,1,1,1
+access_zcv_advisor_user,zcv.advisor user,model_zcv_advisor,group_zcv_user,1,1,1,1
+access_zcv_advisor_line_user,zcv.advisor.line user,model_zcv_advisor_line,group_zcv_user,1,1,1,1

@@ -60,7 +60,7 @@
                     </group>
                     <div class="alert alert-info" role="alert" invisible="not last_message">
                         <field name="last_message" nolabel="1"/>
-                        <span class="text-muted"> — checked <field name="last_check" nolabel="1" widget="relative_time"/></span>
+                        <span class="text-muted"> - checked <field name="last_check" nolabel="1" widget="relative_time"/></span>
                     </div>
                     <notebook>
                         <page string="Connection" name="connection" groups="zivoit_cloud_vault.group_zcv_manager">
