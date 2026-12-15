@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="deel_sync_wizard_view_form" model="ir.ui.view">
+        <field name="name">deel.sync.wizard.form</field>
+        <field name="model">deel.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Synchronise with Deel">
+                <group>
+                    <field name="backend_id" options="{'no_create': True}"/>
+                    <field name="invoices_since"/>
+                </group>
+                <group>
+                    <group string="Pull from Deel">
+                        <field name="departments"/>
+                        <field name="legal_entities"/>
+                        <field name="people"/>
+                        <field name="contracts"/>
+                        <field name="time_off"/>
+                    </group>
+                    <group string="Finance &amp; Time">
+                        <field name="invoices"/>
+                        <field name="deel_fee_invoices"/>
+                        <field name="timesheets"/>
+                        <field name="push_timesheets"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Start Synchronisation" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_deel_sync_wizard" model="ir.actions.act_window">
+        <field name="name">Synchronise with Deel</field>
+        <field name="res_model">deel.sync.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

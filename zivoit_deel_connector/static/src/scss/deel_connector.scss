@@ -1,0 +1,34 @@
+// Deel connector dashboard - ZivoIT
+$deel-navy: #0B1F3A;
+$deel-blue: #1E5EFF;
+
+.o_deel_dashboard {
+    .o_kanban_record { min-width: 420px; }
+    .o_deel_card { border-radius: 12px; overflow: hidden; border: 1px solid #dde3ee; }
+    .o_deel_card_header {
+        background: linear-gradient(135deg, $deel-navy 0%, #17356B 100%);
+        color: #FFFFFF;
+        padding: 14px 16px;
+    }
+    .o_deel_card_title { font-size: 1.15rem; font-weight: 700; color: #FFFFFF; }
+    .o_deel_card_sub, .o_deel_card_env { color: #C9D6F2; font-size: 0.85rem; }
+    .o_deel_badge_ok { background: #19A974; color: #FFFFFF; }
+    .o_deel_badge_ko { background: #E5484D; color: #FFFFFF; }
+    .o_deel_badge_idle { background: #F5B700; color: #1B1B1B; }
+    .o_deel_card_body { padding: 14px 16px; background: #FFFFFF; }
+    .o_deel_kpi {
+        display: flex; flex-direction: column; align-items: flex-start;
+        background: #F3F6FC; border-radius: 8px; padding: 8px 10px; text-decoration: none;
+        border-left: 3px solid $deel-blue;
+        &:hover { background: #E6EDFB; }
+    }
+    .o_deel_kpi_value { font-size: 1.35rem; font-weight: 700; color: $deel-navy; }
+    .o_deel_kpi_label { font-size: 0.78rem; color: #4A5568; text-transform: uppercase; letter-spacing: .03em; }
+    .o_deel_spend {
+        display: flex; justify-content: space-between; align-items: center;
+        background: #EAF7F1; border-radius: 8px; padding: 10px 12px;
+    }
+    .o_deel_spend_label { color: #1F5136; font-weight: 600; }
+    .o_deel_spend_value { color: #0E6B43; font-weight: 700; font-size: 1.1rem; }
+    .o_deel_card_footer { padding: 8px 16px; border-top: 1px solid #EEF1F6; background: #FAFBFD; }
+}

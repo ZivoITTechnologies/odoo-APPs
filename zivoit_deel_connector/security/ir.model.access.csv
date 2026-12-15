@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_deel_backend_user,deel.backend user,model_deel_backend,group_deel_user,1,0,0,0
+access_deel_backend_manager,deel.backend manager,model_deel_backend,group_deel_manager,1,1,1,1
+access_deel_contract_user,deel.contract user,model_deel_contract,group_deel_user,1,0,0,0
+access_deel_contract_manager,deel.contract manager,model_deel_contract,group_deel_manager,1,1,1,1
+access_deel_invoice_user,deel.invoice user,model_deel_invoice,group_deel_user,1,0,0,0
+access_deel_invoice_manager,deel.invoice manager,model_deel_invoice,group_deel_manager,1,1,1,1
+access_deel_timesheet_user,deel.timesheet user,model_deel_timesheet,group_deel_user,1,0,0,0
+access_deel_timesheet_manager,deel.timesheet manager,model_deel_timesheet,group_deel_manager,1,1,1,1
+access_deel_time_off_user,deel.time.off user,model_deel_time_off,group_deel_user,1,0,0,0
+access_deel_time_off_manager,deel.time.off manager,model_deel_time_off,group_deel_manager,1,1,1,1
+access_deel_legal_entity_user,deel.legal.entity user,model_deel_legal_entity,group_deel_user,1,0,0,0
+access_deel_legal_entity_manager,deel.legal.entity manager,model_deel_legal_entity,group_deel_manager,1,1,1,1
+access_deel_sync_log_user,deel.sync.log user,model_deel_sync_log,group_deel_user,1,0,0,0
+access_deel_sync_log_manager,deel.sync.log manager,model_deel_sync_log,group_deel_manager,1,1,1,1
+access_deel_webhook_event_manager,deel.webhook.event manager,model_deel_webhook_event,group_deel_manager,1,1,1,1
+access_deel_sync_wizard_manager,deel.sync.wizard manager,model_deel_sync_wizard,group_deel_manager,1,1,1,1

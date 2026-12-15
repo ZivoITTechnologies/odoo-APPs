@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= FORM ================= -->
+    <record id="deel_backend_view_form" model="ir.ui.view">
+        <field name="name">deel.backend.form</field>
+        <field name="model">deel.backend</field>
+        <field name="arch" type="xml">
+            <form string="Deel Connection">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            class="btn-secondary" icon="fa-plug"/>
+                    <button name="action_sync_now" type="object" string="Sync Now"
+                            class="btn-primary" icon="fa-refresh"/>
+                    <button name="%(zivoit_deel_connector.action_deel_sync_wizard)d" type="action"
+                            string="Selective Sync" class="btn-secondary" icon="fa-sliders"
+                            context="{'default_backend_id': id}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_employees" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="employee_count" widget="statinfo" string="Employees"/>
+                        </button>
+                        <button name="action_open_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="contract_count" widget="statinfo" string="Contracts"/>
+                        </button>
+                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_open_bills" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field name="bill_count" widget="statinfo" string="Vendor Bills"/>
+                        </button>
+                        <button name="action_open_timesheets" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="timesheet_count" widget="statinfo" string="Timesheets"/>
+                        </button>
+                        <button name="action_open_time_off" type="object" class="oe_stat_button" icon="fa-plane">
+                            <field name="time_off_count" widget="statinfo" string="Time Off"/>
+                        </button>
+                        <button name="action_open_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="Sync Logs"/>
+                        </button>
+                        <button name="action_open_webhooks" type="object" class="oe_stat_button" icon="fa-bolt">
+                            <field name="webhook_count" widget="statinfo" string="Webhooks"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Demo" bg_color="text-bg-warning" invisible="environment != 'demo'"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Deel - Global Workforce"/></h1>
+                    </div>
+                    <div class="alert alert-info mb-3" role="status" invisible="environment != 'demo'">
+                        <strong>Demo mode:</strong> the connector uses built-in sample data (fictitious
+                        company "Northwind Global"). Switch to <em>Sandbox</em> or <em>Production</em>
+                        and enter your Deel API token to connect your real Deel account.
+                    </div>
+                    <div class="alert alert-success mb-3" role="status" invisible="state != 'connected'">
+                        <i class="fa fa-check-circle" title="Connected"/> <field name="connection_message" readonly="1" class="d-inline"/>
+                    </div>
+                    <div class="alert alert-danger mb-3" role="alert" invisible="state != 'error'">
+                        <i class="fa fa-exclamation-triangle" title="Error"/> <field name="connection_message" readonly="1" class="d-inline"/>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="environment" widget="radio" options="{'horizontal': true}"/>
+                            <field name="api_base_url" invisible="environment == 'demo'"/>
+                            <field name="api_token" password="True" invisible="environment == 'demo'"
+                                   required="environment != 'demo'" placeholder="Paste your Deel organization token"/>
+                            <field name="organization_name"/>
+                        </group>
+                        <group string="Status">
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="last_sync_date"/>
+                            <field name="last_sync_state"/>
+                            <field name="total_spend"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Synchronisation" name="sync">
+                            <group>
+                                <group string="Data from Deel">
+                                    <field name="sync_departments"/>
+                                    <field name="sync_legal_entities"/>
+                                    <field name="sync_people"/>
+                                    <field name="sync_contracts"/>
+                                    <field name="sync_invoices"/>
+                                    <field name="sync_deel_fee_invoices"/>
+                                    <field name="sync_timesheets"/>
+                                    <field name="sync_time_off"/>
+                                </group>
+                                <group string="Data to Deel">
+                                    <field name="push_timesheets_enabled"/>
+                                    <field name="timesheet_push_from" invisible="not push_timesheets_enabled"/>
+                                </group>
+                                <group string="Scheduling">
+                                    <field name="auto_sync"/>
+                                    <label for="sync_interval_hours" invisible="not auto_sync"/>
+                                    <div invisible="not auto_sync" class="o_row">
+                                        <field name="sync_interval_hours"/> <span>hours</span>
+                                    </div>
+                                    <field name="invoices_since"/>
+                                </group>
+                                <group string="API">
+                                    <field name="request_timeout"/>
+                                    <field name="max_retries"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Employees" name="employees">
+                            <group>
+                                <group>
+                                    <field name="match_employee_by_email"/>
+                                    <field name="create_missing_employees"/>
+                                    <field name="create_contractor_partners"/>
+                                </group>
+                                <group>
+                                    <div class="text-muted" colspan="2">
+                                        Deel people are matched to Odoo employees first by Deel ID and then by
+                                        work email. Departments, job titles, countries and managers are kept
+                                        up to date at every synchronisation.
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Accounting" name="accounting">
+                            <group>
+                                <group string="Vendor Bills">
+                                    <field name="create_vendor_bills"/>
+                                    <field name="bill_trigger" invisible="not create_vendor_bills"/>
+                                    <field name="auto_post_bills" invisible="not create_vendor_bills"/>
+                                    <field name="purchase_journal_id" required="create_vendor_bills"/>
+                                    <field name="deel_partner_id"/>
+                                </group>
+                                <group string="Accounts">
+                                    <field name="expense_account_id" required="create_vendor_bills"/>
+                                    <field name="fee_account_id"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Webhooks" name="webhooks">
+                            <group>
+                                <group>
+                                    <field name="webhook_enabled"/>
+                                    <field name="webhook_url" widget="CopyClipboardChar" readonly="1"/>
+                                    <field name="webhook_signing_key" password="True"
+                                           placeholder="Signing secret shown in Deel Developer Center"/>
+                                    <field name="webhook_token" invisible="1"/>
+                                </group>
+                                <group>
+                                    <div colspan="2" class="text-muted">
+                                        <p><strong>How to activate real-time updates</strong></p>
+                                        <ol>
+                                            <li>In Deel open <em>Apps &amp; Perks &gt; Developer Center &gt; Webhooks</em>.</li>
+                                            <li>Create a webhook with the URL shown here and select the contract,
+                                                invoice, timesheet, time off and people events.</li>
+                                            <li>Copy the signing secret into <em>Webhook Signing Key</em>. Every
+                                                request is verified with HMAC-SHA256 (x-deel-signature).</li>
+                                        </ol>
+                                    </div>
+                                    <button name="action_regenerate_webhook_token" type="object"
+                                            string="Regenerate URL" class="btn-link" icon="fa-refresh"
+                                            confirm="The current webhook URL will stop working. Continue?"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= LIST ================= -->
+    <record id="deel_backend_view_list" model="ir.ui.view">
+        <field name="name">deel.backend.list</field>
+        <field name="model">deel.backend</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="environment"/>
+                <field name="organization_name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="last_sync_date"/>
+                <field name="last_sync_state" widget="badge"
+                       decoration-success="last_sync_state == 'success'"
+                       decoration-warning="last_sync_state == 'warning'"
+                       decoration-danger="last_sync_state == 'failed'"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================= KANBAN DASHBOARD ================= -->
+    <record id="deel_backend_view_kanban" model="ir.ui.view">
+        <field name="name">deel.backend.kanban</field>
+        <field name="model">deel.backend</field>
+        <field name="arch" type="xml">
+            <kanban class="o_deel_dashboard">
+                <field name="state"/>
+                <field name="environment"/>
+                <field name="last_sync_state"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card" class="o_deel_card p-0">
+                        <div class="o_deel_card_header d-flex align-items-center justify-content-between">
+                            <div>
+                                <div class="o_deel_card_title"><field name="name"/></div>
+                                <div class="o_deel_card_sub"><field name="organization_name"/></div>
+                            </div>
+                            <div class="text-end">
+                                <span t-if="record.state.raw_value == 'connected'" class="badge o_deel_badge_ok">Connected</span>
+                                <span t-if="record.state.raw_value == 'error'" class="badge o_deel_badge_ko">Error</span>
+                                <span t-if="record.state.raw_value == 'draft'" class="badge o_deel_badge_idle">Not connected</span>
+                                <div class="o_deel_card_env mt-1"><field name="environment"/></div>
+                            </div>
+                        </div>
+                        <div class="o_deel_card_body">
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <a name="action_open_employees" type="object" class="o_deel_kpi">
+                                        <span class="o_deel_kpi_value"><field name="employee_count"/></span>
+                                        <span class="o_deel_kpi_label">Employees</span>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a name="action_open_contracts" type="object" class="o_deel_kpi">
+                                        <span class="o_deel_kpi_value"><field name="contract_count"/></span>
+                                        <span class="o_deel_kpi_label">Contracts</span>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a name="action_open_contracts" type="object" class="o_deel_kpi">
+                                        <span class="o_deel_kpi_value"><field name="country_count"/></span>
+                                        <span class="o_deel_kpi_label">Countries</span>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a name="action_open_invoices" type="object" class="o_deel_kpi">
+                                        <span class="o_deel_kpi_value"><field name="invoice_count"/></span>
+                                        <span class="o_deel_kpi_label">Invoices</span>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a name="action_open_bills" type="object" class="o_deel_kpi">
+                                        <span class="o_deel_kpi_value"><field name="bill_count"/></span>
+                                        <span class="o_deel_kpi_label">Vendor Bills</span>
+                                    </a>
+                                </div>
+                                <div class="col-4">
+                                    <a name="action_open_timesheets" type="object" class="o_deel_kpi">
+                                        <span class="o_deel_kpi_value"><field name="timesheet_count"/></span>
+                                        <span class="o_deel_kpi_label">Timesheets</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="o_deel_spend mt-3">
+                                <span class="o_deel_spend_label">Paid workforce spend</span>
+                                <span class="o_deel_spend_value"><field name="total_spend" widget="monetary"/></span>
+                            </div>
+                        </div>
+                        <div class="o_deel_card_footer d-flex align-items-center justify-content-between">
+                            <div class="small text-muted">
+                                Last sync: <field name="last_sync_date"/>
+                            </div>
+                            <div>
+                                <button name="action_open_logs" type="object" class="btn btn-sm btn-link">Logs</button>
+                                <button name="action_sync_now" type="object" class="btn btn-sm btn-primary">
+                                    <i class="fa fa-refresh" title="Sync"/> Sync Now
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_deel_dashboard" model="ir.actions.act_window">
+        <field name="name">Deel Dashboard</field>
+        <field name="res_model">deel.backend</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect your Deel account</p>
+            <p>Create a connection, paste your Deel API token (or choose Demo mode) and click
+               <strong>Sync Now</strong>.</p>
+        </field>
+    </record>
+
+    <record id="action_deel_backend" model="ir.actions.act_window">
+        <field name="name">Deel Connections</field>
+        <field name="res_model">deel.backend</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

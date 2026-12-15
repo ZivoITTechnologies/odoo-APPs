@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="deel_webhook_event_view_list" model="ir.ui.view">
+        <field name="name">deel.webhook.event.list</field>
+        <field name="model">deel.webhook.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <header>
+                    <button name="action_process" type="object" string="Reprocess"/>
+                </header>
+                <field name="received_at"/>
+                <field name="event_type"/>
+                <field name="event_id" optional="hide"/>
+                <field name="signature_valid"/>
+                <field name="state" widget="badge" decoration-success="state == 'processed'"
+                       decoration-muted="state == 'ignored'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="deel_webhook_event_view_form" model="ir.ui.view">
+        <field name="name">deel.webhook.event.form</field>
+        <field name="model">deel.webhook.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_process" type="object" string="Reprocess" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="event_type"/>
+                            <field name="event_id"/>
+                            <field name="backend_id"/>
+                        </group>
+                        <group>
+                            <field name="received_at"/>
+                            <field name="signature_valid"/>
+                            <field name="error" invisible="not error"/>
+                        </group>
+                    </group>
+                    <field name="payload" widget="ace" options="{'mode': 'json'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_deel_webhook_event" model="ir.actions.act_window">
+        <field name="name">Webhook Events</field>
+        <field name="res_model">deel.webhook.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

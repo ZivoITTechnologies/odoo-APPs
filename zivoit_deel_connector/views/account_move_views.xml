@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_view_form_deel" model="ir.ui.view">
+        <field name="name">account.move.form.deel</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_deel_invoice" type="object" class="oe_stat_button" icon="fa-globe"
+                        invisible="not deel_invoice_id" groups="zivoit_deel_connector.group_deel_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Deel</span>
+                        <span class="o_stat_text">Invoice</span>
+                    </div>
+                </button>
+                <field name="deel_invoice_id" invisible="1"/>
+            </div>
+        </field>
+    </record>
+</odoo>

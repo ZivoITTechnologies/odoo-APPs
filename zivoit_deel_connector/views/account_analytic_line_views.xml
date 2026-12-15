@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_timesheet_line_tree_deel" model="ir.ui.view">
+        <field name="name">account.analytic.line.list.deel</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="unit_amount" position="after">
+                <field name="deel_sync_state" optional="show" widget="badge"
+                       decoration-success="deel_sync_state == 'synced'" decoration-danger="deel_sync_state == 'error'"
+                       groups="zivoit_deel_connector.group_deel_user"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_timesheet_line_search_deel" model="ir.ui.view">
+        <field name="name">account.analytic.line.search.deel</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="deel_to_send" string="Deel: Not Sent" domain="[('deel_sync_state', '!=', 'synced')]"/>
+                <filter name="deel_error" string="Deel: Errors" domain="[('deel_sync_state', '=', 'error')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_push_timesheets_to_deel" model="ir.actions.server">
+        <field name="name">Send to Deel</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="binding_model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('zivoit_deel_connector.group_deel_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_push_to_deel()</field>
+    </record>
+</odoo>

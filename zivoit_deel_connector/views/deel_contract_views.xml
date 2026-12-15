@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="deel_contract_view_list" model="ir.ui.view">
+        <field name="name">deel.contract.list</field>
+        <field name="model">deel.contract</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="worker_name"/>
+                <field name="employee_id" optional="show"/>
+                <field name="category" widget="badge" decoration-info="category == 'eor'"
+                       decoration-success="category == 'contractor'" decoration-warning="category == 'payroll'"/>
+                <field name="contract_type" optional="show"/>
+                <field name="country_id"/>
+                <field name="rate" sum="Total"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="scale" optional="show"/>
+                <field name="start_date"/>
+                <field name="status" widget="badge" decoration-success="status in ('in_progress', 'active')"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="deel_contract_view_form" model="ir.ui.view">
+        <field name="name">deel.contract.form</field>
+        <field name="model">deel.contract</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_refresh_from_deel" type="object" string="Refresh from Deel"
+                            icon="fa-refresh" groups="zivoit_deel_connector.group_deel_manager"/>
+                    <field name="status" widget="badge"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="action_view_timesheets" type="object" class="oe_stat_button" icon="fa-clock-o"
+                                invisible="not is_time_based">
+                            <field name="timesheet_hours" widget="statinfo" string="Hours"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <field name="category" widget="badge"/>
+                    </div>
+                    <group>
+                        <group string="Worker">
+                            <field name="worker_name"/>
+                            <field name="worker_email" widget="email"/>
+                            <field name="employee_id"/>
+                            <field name="partner_id"/>
+                            <field name="country_id"/>
+                            <field name="job_title"/>
+                        </group>
+                        <group string="Contract">
+                            <field name="contract_type"/>
+                            <field name="contract_type_raw"/>
+                            <field name="legal_entity_id"/>
+                            <field name="rate"/>
+                            <field name="currency_id"/>
+                            <field name="scale"/>
+                            <field name="frequency"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="total_invoiced"/>
+                            <field name="is_time_based" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoices" name="invoices">
+                            <field name="invoice_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="issued_date"/>
+                                    <field name="status"/>
+                                    <field name="total" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="move_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Timesheets" name="timesheets" invisible="not is_time_based">
+                            <field name="timesheet_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="description"/>
+                                    <field name="quantity" sum="Hours"/>
+                                    <field name="status"/>
+                                    <field name="source"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deel Data" name="raw" groups="base.group_no_one">
+                            <group>
+                                <field name="deel_id"/>
+                                <field name="backend_id"/>
+                            </group>
+                            <field name="raw_data" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="deel_contract_view_search" model="ir.ui.view">
+        <field name="name">deel.contract.search</field>
+        <field name="model">deel.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="worker_name"/>
+                <field name="employee_id"/>
+                <field name="country_id"/>
+                <filter name="eor" string="EOR" domain="[('category', '=', 'eor')]"/>
+                <filter name="contractor" string="Contractors" domain="[('category', '=', 'contractor')]"/>
+                <filter name="payroll" string="Payroll" domain="[('category', '=', 'payroll')]"/>
+                <separator/>
+                <filter name="time_based" string="Time Based" domain="[('is_time_based', '=', True)]"/>
+                <filter name="no_employee" string="Not Linked to Employee" domain="[('employee_id', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_country" string="Country" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="deel_contract_view_graph" model="ir.ui.view">
+        <field name="name">deel.contract.graph</field>
+        <field name="model">deel.contract</field>
+        <field name="arch" type="xml">
+            <graph type="pie">
+                <field name="country_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_deel_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">deel.contract</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No Deel contracts yet</p>
+            <p>Run a synchronisation from the Deel dashboard to import EOR, contractor and payroll contracts.</p>
+        </field>
+    </record>
+</odoo>

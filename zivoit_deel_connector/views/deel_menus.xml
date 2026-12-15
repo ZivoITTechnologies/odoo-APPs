@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_deel_root" name="Deel" sequence="75"
+              web_icon="zivoit_deel_connector,static/description/icon.png"
+              groups="zivoit_deel_connector.group_deel_user"/>
+
+    <menuitem id="menu_deel_dashboard" name="Dashboard" parent="menu_deel_root"
+              action="action_deel_dashboard" sequence="1"/>
+
+    <menuitem id="menu_deel_workforce" name="Workforce" parent="menu_deel_root" sequence="10"/>
+    <menuitem id="menu_deel_contracts" name="Contracts" parent="menu_deel_workforce"
+              action="action_deel_contract" sequence="10"/>
+    <menuitem id="menu_deel_timesheets" name="Timesheets" parent="menu_deel_workforce"
+              action="action_deel_timesheet" sequence="20"/>
+    <menuitem id="menu_deel_time_off" name="Time Off" parent="menu_deel_workforce"
+              action="action_deel_time_off" sequence="30"/>
+    <menuitem id="menu_deel_legal_entities" name="Legal Entities" parent="menu_deel_workforce"
+              action="action_deel_legal_entity" sequence="40"/>
+
+    <menuitem id="menu_deel_finance" name="Finance" parent="menu_deel_root" sequence="20"/>
+    <menuitem id="menu_deel_invoices" name="Invoices" parent="menu_deel_finance"
+              action="action_deel_invoice" sequence="10"/>
+    <menuitem id="menu_deel_cost_analysis" name="Workforce Cost Analysis" parent="menu_deel_finance"
+              action="action_deel_cost_analysis" sequence="20"/>
+
+    <menuitem id="menu_deel_config" name="Configuration" parent="menu_deel_root" sequence="90"
+              groups="zivoit_deel_connector.group_deel_manager"/>
+    <menuitem id="menu_deel_backends" name="Connections" parent="menu_deel_config"
+              action="action_deel_backend" sequence="10"/>
+    <menuitem id="menu_deel_sync_wizard" name="Run Synchronisation" parent="menu_deel_config"
+              action="action_deel_sync_wizard" sequence="20"/>
+    <menuitem id="menu_deel_logs" name="Sync Logs" parent="menu_deel_config"
+              action="action_deel_sync_log" sequence="30"/>
+    <menuitem id="menu_deel_webhooks" name="Webhook Events" parent="menu_deel_config"
+              action="action_deel_webhook_event" sequence="40"/>
+</odoo>

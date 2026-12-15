@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="deel_sync_log_view_list" model="ir.ui.view">
+        <field name="name">deel.sync.log.list</field>
+        <field name="model">deel.sync.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0"
+                  decoration-danger="state == 'failed'" decoration-warning="state == 'warning'">
+                <field name="name"/>
+                <field name="create_date" string="Date"/>
+                <field name="backend_id" optional="hide"/>
+                <field name="operation"/>
+                <field name="trigger"/>
+                <field name="created_count" sum="Created"/>
+                <field name="updated_count" sum="Updated"/>
+                <field name="failed_count" sum="Failed"/>
+                <field name="duration"/>
+                <field name="state" widget="badge" decoration-success="state == 'success'"
+                       decoration-warning="state == 'warning'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="deel_sync_log_view_form" model="ir.ui.view">
+        <field name="name">deel.sync.log.form</field>
+        <field name="model">deel.sync.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="backend_id"/>
+                            <field name="operation"/>
+                            <field name="trigger"/>
+                            <field name="state"/>
+                            <field name="create_date" string="Date"/>
+                        </group>
+                        <group>
+                            <field name="created_count"/>
+                            <field name="updated_count"/>
+                            <field name="failed_count"/>
+                            <field name="duration"/>
+                        </group>
+                    </group>
+                    <field name="message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="deel_sync_log_view_search" model="ir.ui.view">
+        <field name="name">deel.sync.log.search</field>
+        <field name="model">deel.sync.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="operation"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="warning" string="Warnings" domain="[('state', '=', 'warning')]"/>
+                <group>
+                    <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
+                    <filter name="group_trigger" string="Trigger" context="{'group_by': 'trigger'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_deel_sync_log" model="ir.actions.act_window">
+        <field name="name">Sync Logs</field>
+        <field name="res_model">deel.sync.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="deel_invoice_view_list" model="ir.ui.view">
+        <field name="name">deel.invoice.list</field>
+        <field name="model">deel.invoice</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <header>
+                    <button name="action_create_bill" type="object" string="Create Vendor Bills"
+                            groups="zivoit_deel_connector.group_deel_manager"/>
+                </header>
+                <field name="name"/>
+                <field name="invoice_type" optional="show"/>
+                <field name="contract_id"/>
+                <field name="country_id" optional="show"/>
+                <field name="issued_date"/>
+                <field name="due_date" optional="hide"/>
+                <field name="paid_date" optional="show"/>
+                <field name="amount" optional="hide"/>
+                <field name="deel_fee" optional="show"/>
+                <field name="total"/>
+                <field name="currency_id" optional="show"/>
+                <field name="total_company_currency" sum="Total" optional="show"/>
+                <field name="status" widget="badge" decoration-success="status == 'paid'"
+                       decoration-warning="status in ('pending', 'processing')"/>
+                <field name="move_id" optional="show"/>
+                <field name="bill_state" widget="badge" optional="show" decoration-success="bill_state == 'posted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="deel_invoice_view_form" model="ir.ui.view">
+        <field name="name">deel.invoice.form</field>
+        <field name="model">deel.invoice</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_create_bill" type="object" string="Create Vendor Bill" class="btn-primary"
+                            invisible="move_id" groups="zivoit_deel_connector.group_deel_manager"/>
+                    <button name="action_download_pdf" type="object" string="Download PDF from Deel" icon="fa-download"/>
+                    <field name="status" widget="badge"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_bill" type="object" class="oe_stat_button" icon="fa-pencil-square-o"
+                                invisible="not move_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Vendor Bill</span>
+                                <field name="bill_state" class="o_stat_value"/>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <field name="invoice_type" widget="badge"/>
+                    </div>
+                    <group>
+                        <group string="Invoice">
+                            <field name="contract_id"/>
+                            <field name="employee_id"/>
+                            <field name="partner_id"/>
+                            <field name="country_id"/>
+                            <field name="issued_date"/>
+                            <field name="due_date"/>
+                            <field name="paid_date"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="currency_id"/>
+                            <field name="amount"/>
+                            <field name="deel_fee"/>
+                            <field name="vat_total"/>
+                            <field name="total" class="fw-bold"/>
+                            <field name="total_company_currency"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="move_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deel Data" name="raw" groups="base.group_no_one">
+                            <group><field name="deel_id"/><field name="backend_id"/></group>
+                            <field name="raw_data" widget="ace" options="{'mode': 'json'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="deel_invoice_view_search" model="ir.ui.view">
+        <field name="name">deel.invoice.search</field>
+        <field name="model">deel.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="employee_id"/>
+                <field name="country_id"/>
+                <filter name="paid" string="Paid" domain="[('status', '=', 'paid')]"/>
+                <filter name="unpaid" string="Not Paid" domain="[('status', '!=', 'paid')]"/>
+                <separator/>
+                <filter name="no_bill" string="Without Vendor Bill" domain="[('move_id', '=', False)]"/>
+                <filter name="with_bill" string="With Vendor Bill" domain="[('move_id', '!=', False)]"/>
+                <separator/>
+                <filter name="deel_fee" string="Deel Fee Invoices" domain="[('invoice_type', '=', 'deel_fee')]"/>
+                <filter name="issued" string="Issued Date" date="issued_date"/>
+                <group>
+                    <filter name="group_month" string="Month" context="{'group_by': 'issued_date:month'}"/>
+                    <filter name="group_country" string="Country" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_category" string="Cost Category" context="{'group_by': 'contract_category'}"/>
+                    <filter name="group_currency" string="Currency" context="{'group_by': 'currency_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="deel_invoice_view_pivot" model="ir.ui.view">
+        <field name="name">deel.invoice.pivot</field>
+        <field name="model">deel.invoice</field>
+        <field name="arch" type="xml">
+            <pivot string="Workforce Cost Analysis">
+                <field name="contract_category" type="row"/>
+                <field name="issued_date" interval="month" type="col"/>
+                <field name="total_company_currency" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="deel_invoice_view_graph" model="ir.ui.view">
+        <field name="name">deel.invoice.graph</field>
+        <field name="model">deel.invoice</field>
+        <field name="arch" type="xml">
+            <graph string="Workforce Cost" type="bar" stacked="1">
+                <field name="issued_date" interval="month"/>
+                <field name="contract_category"/>
+                <field name="total_company_currency" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_deel_invoice" model="ir.actions.act_window">
+        <field name="name">Deel Invoices</field>
+        <field name="res_model">deel.invoice</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <record id="action_deel_cost_analysis" model="ir.actions.act_window">
+        <field name="name">Workforce Cost Analysis</field>
+        <field name="res_model">deel.invoice</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+</odoo>

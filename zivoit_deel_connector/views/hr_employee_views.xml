@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_deel" model="ir.ui.view">
+        <field name="name">hr.employee.form.deel</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_deel_contracts" type="object" class="oe_stat_button" icon="fa-globe"
+                        invisible="not deel_person_id" groups="hr.group_hr_user">
+                    <field name="deel_contract_count" widget="statinfo" string="Deel Contracts"/>
+                </button>
+            </div>
+            <page name="hr_settings" position="after">
+                <page name="deel" string="Deel" invisible="not deel_person_id"
+                      groups="hr.group_hr_user">
+                    <group>
+                        <group string="Deel Profile">
+                            <field name="deel_person_id"/>
+                            <field name="deel_backend_id"/>
+                            <field name="deel_hiring_type"/>
+                            <field name="deel_hiring_status"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="deel_start_date"/>
+                            <field name="deel_last_sync"/>
+                        </group>
+                    </group>
+                    <field name="deel_contract_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="rate"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="scale"/>
+                            <field name="status"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_search_deel" model="ir.ui.view">
+        <field name="name">hr.employee.search.deel</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="deel_workers" string="Managed in Deel" domain="[('deel_person_id', '!=', False)]"
+                        groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
