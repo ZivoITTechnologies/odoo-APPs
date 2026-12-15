@@ -3,7 +3,7 @@
 # License OPL-1 (https://www.odoo.com/documentation/19.0/legal/licenses.html)
 {
     'name': 'Deel Connector | Deel Odoo Integration | Deel HR Payroll EOR Contractor Sync',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'Two-way Deel ⇄ Odoo connector: sync Deel people, departments, legal entities, '
                'EOR & contractor contracts, invoices to vendor bills, timesheets, time off and '
                'real-time webhooks. Deel integration, Deel API, global payroll, employer of record.',
