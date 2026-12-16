@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pages -->
+    <record id="view_meta_page_list" model="ir.ui.view">
+        <field name="name">zivoit.meta.page.list</field>
+        <field name="model">zivoit.meta.page</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="page_id"/>
+                <field name="account_id"/>
+                <field name="category" optional="show"/>
+                <field name="form_count" string="Forms"/>
+                <field name="subscribed"/>
+                <field name="last_error" optional="show"/>
+                <button name="action_subscribe" type="object" string="Subscribe" icon="fa-plug"
+                        invisible="subscribed" groups="zivoit_meta_leads.group_meta_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_meta_page_form" model="ir.ui.view">
+        <field name="name">zivoit.meta.page.form</field>
+        <field name="model">zivoit.meta.page</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_fetch_forms" type="object" string="Sync Forms" class="btn-primary"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="action_subscribe" type="object" string="Subscribe Webhook" invisible="subscribed"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="action_unsubscribe" type="object" string="Unsubscribe" invisible="not subscribed"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Subscribed" bg_color="text-bg-success" invisible="not subscribed"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="page_id"/>
+                            <field name="account_id"/>
+                            <field name="category"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="page_access_token" password="True" groups="zivoit_meta_leads.group_meta_manager"/>
+                            <field name="last_error" invisible="not last_error"/>
+                        </group>
+                    </group>
+                    <field name="form_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="form_id"/>
+                            <field name="status"/>
+                            <field name="lead_count"/>
+                            <field name="sync_enabled" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_meta_page" model="ir.actions.act_window">
+        <field name="name">Facebook &amp; Instagram Pages</field>
+        <field name="res_model">zivoit.meta.page</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Forms -->
+    <record id="view_meta_form_list" model="ir.ui.view">
+        <field name="name">zivoit.meta.form.list</field>
+        <field name="model">zivoit.meta.form</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not sync_enabled">
+                <field name="name"/>
+                <field name="page_id"/>
+                <field name="account_id" optional="hide"/>
+                <field name="form_id" optional="show"/>
+                <field name="status" widget="badge" decoration-success="status == 'ACTIVE'"/>
+                <field name="team_id" optional="show"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="meta_leads_count" optional="hide"/>
+                <field name="lead_count"/>
+                <field name="last_lead_at" optional="show"/>
+                <field name="sync_enabled" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_meta_form_form" model="ir.ui.view">
+        <field name="name">zivoit.meta.form.form</field>
+        <field name="model">zivoit.meta.form</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_simulator" type="object" string="Send Test Lead" class="btn-primary"/>
+                    <button name="action_reset_mapping" type="object" string="Auto-map Questions"
+                            groups="zivoit_meta_leads.group_meta_manager"
+                            confirm="Reset every mapping line to the suggested target?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="lead_count" widget="statinfo" string="Leads"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Meta">
+                            <field name="form_id"/>
+                            <field name="account_id"/>
+                            <field name="page_id"/>
+                            <field name="status"/>
+                            <field name="locale"/>
+                            <field name="last_lead_at"/>
+                            <field name="last_error" invisible="not last_error"/>
+                        </group>
+                        <group string="CRM Overrides">
+                            <field name="sync_enabled" widget="boolean_toggle"/>
+                            <field name="lead_type"/>
+                            <field name="team_id" options="{'no_create': True}"/>
+                            <field name="user_id" options="{'no_create': True}"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Field Mapping" name="mapping">
+                            <field name="mapping_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="meta_label"/>
+                                    <field name="meta_key"/>
+                                    <field name="question_type" optional="hide"/>
+                                    <field name="target"/>
+                                    <field name="field_id" invisible="target != 'field'" required="target == 'field'"
+                                           options="{'no_create': True}"/>
+                                    <field name="field_type" optional="hide"/>
+                                </list>
+                            </field>
+                            <p class="text-muted small">Unmapped questions are stored as an answers table on the lead. Custom fields
+                                named <code>x_&lt;question_key&gt;</code> are detected automatically.</p>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_meta_form_search" model="ir.ui.view">
+        <field name="name">zivoit.meta.form.search</field>
+        <field name="model">zivoit.meta.form</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="page_id"/>
+                <filter name="enabled" string="Importing" domain="[('sync_enabled', '=', True)]"/>
+                <filter name="disabled" string="Not Importing" domain="[('sync_enabled', '=', False)]"/>
+                <group>
+                    <filter name="group_page" string="Page" context="{'group_by': 'page_id'}"/>
+                    <filter name="group_account" string="Connection" context="{'group_by': 'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_meta_form" model="ir.actions.act_window">
+        <field name="name">Lead Forms</field>
+        <field name="res_model">zivoit.meta.form</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lead form yet</p>
+            <p>Open a Meta connection and click "Sync Pages &amp; Forms".</p>
+        </field>
+    </record>
+</odoo>

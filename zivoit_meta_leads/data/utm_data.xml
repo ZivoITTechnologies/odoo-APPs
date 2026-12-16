@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="utm_source_instagram" model="utm.source">
+        <field name="name">Instagram</field>
+    </record>
+    <record id="utm_medium_paid_social" model="utm.medium">
+        <field name="name">Paid Social (Meta Lead Ads)</field>
+    </record>
+    <record id="crm_tag_meta_duplicate" model="crm.tag">
+        <field name="name">Meta Duplicate</field>
+        <field name="color">1</field>
+    </record>
+</odoo>

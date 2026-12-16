@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_meta_backfill_wizard_form" model="ir.ui.view">
+        <field name="name">zivoit.meta.backfill.wizard.form</field>
+        <field name="model">zivoit.meta.backfill.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Historical Leads">
+                <p class="text-muted">Download leads already collected on Meta (up to 90 days are kept by Meta).
+                    Leads already in Odoo are never duplicated.</p>
+                <group>
+                    <field name="account_id" options="{'no_create': True}"/>
+                    <field name="form_ids" widget="many2many_tags" placeholder="All enabled forms"/>
+                    <label for="date_from" string="Period"/>
+                    <div class="o_row">
+                        <field name="date_from"/> <span>to</span> <field name="date_to"/>
+                    </div>
+                    <field name="process_now"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_meta_backfill_wizard" model="ir.actions.act_window">
+        <field name="name">Import Historical Leads</field>
+        <field name="res_model">zivoit.meta.backfill.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

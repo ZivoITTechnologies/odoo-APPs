@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_meta_routing_rule_form" model="ir.ui.view">
+        <field name="name">zivoit.meta.routing.rule.form</field>
+        <field name="model">zivoit.meta.routing.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Hyderabad high budget"/></h1></div>
+                    <group>
+                        <group string="When (all filled conditions)">
+                            <field name="account_id" invisible="context.get('default_account_id')"/>
+                            <field name="form_ids" widget="many2many_tags"/>
+                            <field name="platform" widget="radio" options="{'horizontal': true}"/>
+                            <field name="campaign_contains"/>
+                            <label for="answer_key" string="Answer"/>
+                            <div class="o_row">
+                                <field name="answer_key" placeholder="question key"/>
+                                <field name="answer_operator" invisible="not answer_key"/>
+                                <field name="answer_value" invisible="not answer_key or answer_operator == 'set'"
+                                       placeholder="value"/>
+                            </div>
+                        </group>
+                        <group string="Then">
+                            <field name="team_id"/>
+                            <field name="user_ids" widget="many2many_avatar_user"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="matched_count" readonly="1"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_meta_routing_rule_list" model="ir.ui.view">
+        <field name="name">zivoit.meta.routing.rule.list</field>
+        <field name="model">zivoit.meta.routing.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="account_id"/>
+                <field name="form_ids" widget="many2many_tags"/>
+                <field name="platform"/>
+                <field name="team_id"/>
+                <field name="user_ids" widget="many2many_avatar_user"/>
+                <field name="matched_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_meta_routing_rule" model="ir.actions.act_window">
+        <field name="name">Routing Rules</field>
+        <field name="res_model">zivoit.meta.routing.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Route every Meta lead to the right person</p>
+            <p>Assign by form, platform, campaign or any answer (city, budget, product...), with round-robin across salespeople.</p>
+        </field>
+    </record>
+
+    <!-- CAPI events -->
+    <record id="view_meta_capi_event_list" model="ir.ui.view">
+        <field name="name">zivoit.meta.capi.event.list</field>
+        <field name="model">zivoit.meta.capi.event</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="state == 'failed'" decoration-muted="state == 'pending'">
+                <field name="create_date" string="Date"/>
+                <field name="lead_id"/>
+                <field name="event_name"/>
+                <field name="account_id" optional="hide"/>
+                <field name="attempts"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'"/>
+                <field name="response" optional="hide"/>
+                <button name="action_retry" type="object" string="Retry" icon="fa-repeat" invisible="state == 'sent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_meta_capi_event" model="ir.actions.act_window">
+        <field name="name">Conversions API Events</field>
+        <field name="res_model">zivoit.meta.capi.event</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

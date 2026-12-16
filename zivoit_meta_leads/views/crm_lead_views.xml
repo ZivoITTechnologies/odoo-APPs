@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_meta" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.zivoit.meta</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_open_meta_events" type="object" class="oe_stat_button" icon="fa-facebook-square"
+                        invisible="meta_event_count == 0">
+                    <field name="meta_event_count" widget="statinfo" string="Meta Events"/>
+                </button>
+            </div>
+            <page name="internal_notes" position="after">
+                <page name="meta_lead_ads" string="Meta Lead Ads" invisible="not meta_leadgen_id">
+                    <group>
+                        <group string="Attribution">
+                            <field name="meta_platform"/>
+                            <field name="meta_page_id"/>
+                            <field name="meta_form_id"/>
+                            <field name="meta_campaign_name"/>
+                            <field name="meta_adset_name"/>
+                            <field name="meta_ad_name"/>
+                            <field name="meta_is_organic"/>
+                        </group>
+                        <group string="Timing &amp; Feedback">
+                            <field name="meta_leadgen_id"/>
+                            <field name="meta_created_time"/>
+                            <field name="meta_response_seconds"/>
+                            <field name="meta_consents" invisible="not meta_consents"/>
+                            <field name="meta_capi_last_event" invisible="not meta_capi_last_event"/>
+                            <field name="meta_account_id"/>
+                        </group>
+                    </group>
+                    <separator string="Form Answers"/>
+                    <field name="meta_answers_html" nolabel="1"/>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="crm_lead_search_inherit_meta_leads" model="ir.ui.view">
+        <field name="name">crm.lead.search.leads.inherit.zivoit.meta</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <filter name="assigned_to_me" position="before">
+                <filter string="Meta Lead Ads" name="meta_leads" domain="[('meta_leadgen_id', '!=', False)]"/>
+                <filter string="Instagram" name="meta_instagram" domain="[('meta_platform', '=', 'ig')]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="crm_lead_search_inherit_meta_opps" model="ir.ui.view">
+        <field name="name">crm.lead.search.opps.inherit.zivoit.meta</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <filter name="assigned_to_me" position="before">
+                <filter string="Meta Lead Ads" name="meta_leads" domain="[('meta_leadgen_id', '!=', False)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_meta_crm_leads" model="ir.actions.act_window">
+        <field name="name">Meta Leads in CRM</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,kanban,form,graph,pivot</field>
+        <field name="domain">[('meta_leadgen_id', '!=', False)]</field>
+        <field name="search_view_id" ref="crm.view_crm_case_opportunities_filter"/>
+    </record>
+</odoo>

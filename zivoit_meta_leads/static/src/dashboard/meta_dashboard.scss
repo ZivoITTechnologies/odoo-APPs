@@ -1,0 +1,66 @@
+$zmd-navy: #0d1b3e;
+$zmd-blue: #2aa3e0;
+$zmd-ig: #d6249f;
+
+.o_zivo_meta_dashboard {
+    overflow: auto;
+    padding: 24px 28px 40px;
+    background: #f4f6fb;
+    font-size: 14px;
+
+    .o_zmd_header {
+        display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;
+        background: linear-gradient(120deg, $zmd-navy 0%, #16306b 100%);
+        color: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 20px;
+    }
+    .o_zmd_kicker { color: $zmd-blue; letter-spacing: .18em; font-size: 12px; font-weight: 600; }
+    .o_zmd_title { color: #fff; font-size: 26px; font-weight: 700; margin: 4px 0 0; }
+    .o_zmd_actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .o_zmd_period .btn-primary { background: $zmd-blue; border-color: $zmd-blue; }
+
+    .o_zmd_kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .o_zmd_kpi {
+        background: #fff; border-radius: 12px; padding: 16px 18px; cursor: pointer;
+        border: 1px solid #e3e8f2; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s;
+        &:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(13, 27, 62, .08); }
+    }
+    .o_zmd_kpi_label { color: #5b6785; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .o_zmd_kpi_value { color: $zmd-navy; font-size: 32px; font-weight: 800; line-height: 1.2; margin: 6px 0 2px; }
+    .o_zmd_kpi_sub { color: #6b7591; font-size: 13px; }
+    .o_zmd_kpi_primary { background: $zmd-blue; border-color: $zmd-blue;
+        .o_zmd_kpi_label, .o_zmd_kpi_sub { color: rgba(255, 255, 255, .9); }
+        .o_zmd_kpi_value { color: #fff; } }
+    .o_zmd_kpi_danger .o_zmd_kpi_value { color: #d63939; }
+    .o_zmd_kpi_success .o_zmd_kpi_value { color: #1f9d55; }
+
+    .o_zmd_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .o_zmd_span2 { grid-column: span 2; }
+    .o_zmd_span3 { grid-column: 1 / -1; }
+    @media (max-width: 992px) { .o_zmd_grid { grid-template-columns: 1fr; } .o_zmd_span2, .o_zmd_span3 { grid-column: span 1; } }
+    .o_zmd_card { background: #fff; border-radius: 12px; border: 1px solid #e3e8f2; padding: 16px 18px; }
+    .o_zmd_card_title { font-weight: 700; color: $zmd-navy; font-size: 15px; margin-bottom: 12px; }
+
+    .o_zmd_bars { display: flex; align-items: flex-end; gap: 4px; height: 200px; padding-top: 18px; }
+    .o_zmd_bar_col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+    .o_zmd_bar { width: 100%; max-width: 26px; background: linear-gradient(180deg, $zmd-blue, #1b6fb5); border-radius: 5px 5px 0 0; min-height: 0; }
+    .o_zmd_bar_val { font-size: 11px; font-weight: 700; color: $zmd-navy; }
+    .o_zmd_bar_lbl { font-size: 10px; color: #8892aa; margin-top: 4px; white-space: nowrap; }
+
+    .o_zmd_split { margin-bottom: 14px; }
+    .o_zmd_track { height: 8px; background: #eef1f7; border-radius: 6px; margin-top: 6px; overflow: hidden; }
+    .o_zmd_fill { height: 100%; border-radius: 6px; background: #8892aa; }
+    .o_zmd_fill_fb { background: #1877f2; }
+    .o_zmd_fill_ig { background: linear-gradient(90deg, #f58529, $zmd-ig, #515bd4); }
+
+    .o_zmd_table { width: 100%;
+        tr { cursor: pointer; border-bottom: 1px solid #eef1f7; &:hover { background: #f7f9fd; } }
+        td { padding: 8px 4px; vertical-align: middle; } }
+    .o_zmd_dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: #adb5bd; }
+    .o_zmd_dot_connected { background: #1f9d55; }
+    .o_zmd_dot_error { background: #d63939; }
+    .o_zmd_badge { padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #eef1f7; color: #5b6785; text-transform: capitalize; }
+    .o_zmd_badge_done, .o_zmd_badge_merged { background: #e3f6eb; color: #1f9d55; }
+    .o_zmd_badge_failed { background: #fde8e8; color: #d63939; }
+    .o_zmd_badge_pending { background: #fff4dc; color: #b7791f; }
+    .o_zmd_loading { padding: 40px; text-align: center; color: #6b7591; }
+}

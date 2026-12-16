@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_meta_account_form" model="ir.ui.view">
+        <field name="name">zivoit.meta.account.form</field>
+        <field name="model">zivoit.meta.account</field>
+        <field name="arch" type="xml">
+            <form string="Meta Connection">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection" class="btn-primary"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="action_fetch_pages" type="object" string="Sync Pages &amp; Forms"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="action_subscribe_pages" type="object" string="Subscribe Webhooks"
+                            invisible="sync_mode == 'polling' or page_count == 0"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="action_poll_now" type="object" string="Poll Now"
+                            invisible="state != 'connected' or form_count == 0"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="%(zivoit_meta_leads.action_meta_backfill_wizard)d" type="action" string="Import History"
+                            invisible="form_count == 0" context="{'default_account_id': id}"
+                            groups="zivoit_meta_leads.group_meta_manager"/>
+                    <button name="%(zivoit_meta_leads.action_meta_simulate_wizard)d" type="action" string="Send Test Lead"
+                            context="{'default_account_id': id}" invisible="not id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_pages" type="object" class="oe_stat_button" icon="fa-flag">
+                            <field name="page_count" widget="statinfo" string="Pages"/>
+                        </button>
+                        <button name="action_open_forms" type="object" class="oe_stat_button" icon="fa-wpforms">
+                            <field name="form_count" widget="statinfo" string="Lead Forms"/>
+                        </button>
+                        <button name="action_open_leads" type="object" class="oe_stat_button" icon="fa-handshake-o">
+                            <field name="lead_count" widget="statinfo" string="CRM Leads"/>
+                        </button>
+                        <button name="action_open_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="Events"/>
+                        </button>
+                        <button name="action_open_failed" type="object" class="oe_stat_button text-danger"
+                                icon="fa-exclamation-triangle" invisible="failed_count == 0">
+                            <field name="failed_count" widget="statinfo" string="Failed"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Connected" bg_color="text-bg-success" invisible="state != 'connected'"/>
+                    <widget name="web_ribbon" title="Error" bg_color="text-bg-danger" invisible="state != 'error'"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Zivo Demo - Meta Business"/></h1>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'error'">
+                        <field name="status_message" readonly="1"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="state != 'connected' or token_never_expires or not token_expires_at or token_days_left &gt; 7">
+                        The access token expires in <field name="token_days_left" class="oe_inline"/> day(s).
+                        Use a System User token or click "Extend Token".
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="token_owner" invisible="not token_owner"/>
+                            <field name="sync_mode" widget="radio"/>
+                            <field name="graph_version"/>
+                            <field name="last_poll_at" invisible="sync_mode == 'webhook'"/>
+                            <field name="token_expires_at" invisible="token_never_expires or not token_expires_at"/>
+                            <field name="token_never_expires" invisible="not token_never_expires"/>
+                            <field name="token_scopes" invisible="not token_scopes"/>
+                        </group>
+                        <group string="Meta App Credentials" groups="zivoit_meta_leads.group_meta_manager">
+                            <field name="app_id" placeholder="App ID from developers.facebook.com"/>
+                            <field name="app_secret" password="True"/>
+                            <field name="access_token" password="True"/>
+                            <div colspan="2" class="text-end" invisible="not access_token">
+                                <button name="action_exchange_token" type="object" string="Extend Token (60 days)"
+                                        class="btn-link p-0" icon="fa-clock-o"/>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Webhook" name="webhook" invisible="sync_mode == 'polling'"
+                              groups="zivoit_meta_leads.group_meta_manager">
+                            <group>
+                                <group>
+                                    <field name="webhook_url" widget="CopyClipboardChar"/>
+                                    <label for="verify_token"/>
+                                    <div class="o_row">
+                                        <field name="verify_token" widget="CopyClipboardChar"/>
+                                        <button name="action_regenerate_verify_token" type="object" icon="fa-refresh"
+                                                title="Generate a new verify token" class="btn-link"/>
+                                    </div>
+                                    <field name="use_appsecret_proof"/>
+                                    <field name="process_instantly"/>
+                                </group>
+                                <group>
+                                    <div class="text-muted" colspan="2">
+                                        <p class="mb-1"><b>Setup in 3 steps</b></p>
+                                        <ol class="ps-3 mb-0">
+                                            <li>In your Meta App &gt; Webhooks &gt; Page, paste the Callback URL and Verify Token, then subscribe to <code>leadgen</code>.</li>
+                                            <li>Click <b>Sync Pages &amp; Forms</b> then <b>Subscribe Webhooks</b>.</li>
+                                            <li>Use <b>Send Test Lead</b> or Meta's Lead Ads Testing Tool to confirm.</li>
+                                        </ol>
+                                        <p class="mt-2 mb-0">Every request is verified with the <code>X-Hub-Signature-256</code> HMAC of your App Secret.</p>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Sync Options" name="sync">
+                            <group>
+                                <group string="What to create">
+                                    <field name="lead_type" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="lead_name_template"/>
+                                    <field name="create_partner"/>
+                                    <field name="notify_salesperson"/>
+                                </group>
+                                <group string="Polling &amp; Queue">
+                                    <field name="first_poll_days" invisible="sync_mode == 'webhook'"/>
+                                    <field name="max_attempts"/>
+                                    <field name="retention_days"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="CRM Defaults" name="crm">
+                            <group>
+                                <group string="Assignment">
+                                    <field name="team_id" options="{'no_create': True}"/>
+                                    <field name="user_id" options="{'no_create': True}"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <field name="medium_id"/>
+                                </group>
+                                <group string="Duplicates &amp; Follow-up">
+                                    <field name="duplicate_policy"/>
+                                    <field name="duplicate_window_days"/>
+                                    <field name="duplicate_tag_id" invisible="duplicate_policy != 'create'"/>
+                                    <field name="activity_type_id"/>
+                                    <field name="activity_summary" invisible="not activity_type_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Routing Rules" name="rules">
+                            <p class="text-muted">The first matching rule (top to bottom) assigns the lead. Several salespeople = round-robin.</p>
+                            <field name="rule_ids" context="{'default_account_id': id}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="form_ids" widget="many2many_tags"/>
+                                    <field name="platform"/>
+                                    <field name="campaign_contains" optional="show"/>
+                                    <field name="answer_key" optional="show"/>
+                                    <field name="answer_operator" optional="hide"/>
+                                    <field name="answer_value" optional="show"/>
+                                    <field name="team_id"/>
+                                    <field name="user_ids" widget="many2many_avatar_user"/>
+                                    <field name="tag_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="matched_count" string="Matched"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Conversions API" name="capi">
+                            <group>
+                                <group string="Send CRM stages back to Meta">
+                                    <field name="capi_enabled"/>
+                                    <field name="capi_dataset_id" invisible="not capi_enabled" required="capi_enabled"/>
+                                    <field name="capi_access_token" password="True" invisible="not capi_enabled"
+                                           groups="zivoit_meta_leads.group_meta_manager"/>
+                                    <field name="capi_test_event_code" invisible="not capi_enabled"/>
+                                    <field name="capi_send_user_data" invisible="not capi_enabled"/>
+                                </group>
+                                <group>
+                                    <div class="text-muted" colspan="2">
+                                        Meta optimises delivery towards people who become <b>qualified</b> or
+                                        <b>won</b>, not just people who submit a form. Map your CRM stages to the
+                                        events configured in Events Manager &gt; CRM integration.
+                                    </div>
+                                </group>
+                            </group>
+                            <field name="capi_mapping_ids" invisible="not capi_enabled">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="trigger"/>
+                                    <field name="stage_id" invisible="trigger != 'stage'" required="trigger == 'stage'"/>
+                                    <field name="event_name"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Pages &amp; Forms" name="pages">
+                            <field name="page_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="page_id"/>
+                                    <field name="category"/>
+                                    <field name="form_count" string="Forms"/>
+                                    <field name="subscribed" widget="boolean"/>
+                                    <field name="last_error" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_meta_account_list" model="ir.ui.view">
+        <field name="name">zivoit.meta.account.list</field>
+        <field name="model">zivoit.meta.account</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'error'" decoration-muted="state == 'draft'">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="sync_mode"/>
+                <field name="page_count" string="Pages"/>
+                <field name="form_count" string="Forms"/>
+                <field name="lead_count" string="Leads"/>
+                <field name="failed_count" string="Failed"/>
+                <field name="token_expires_at" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_meta_account_kanban" model="ir.ui.view">
+        <field name="name">zivoit.meta.account.kanban</field>
+        <field name="model">zivoit.meta.account</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="state" widget="label_selection"
+                                   options="{'classes': {'draft': 'default', 'connected': 'success', 'error': 'danger'}}"/>
+                        </div>
+                        <field name="sync_mode" class="text-muted"/>
+                        <div class="d-flex gap-3 mt-2">
+                            <span><field name="form_count"/> forms</span>
+                            <span><field name="lead_count"/> leads</span>
+                            <span class="text-danger"><field name="failed_count"/> failed</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_meta_account_search" model="ir.ui.view">
+        <field name="name">zivoit.meta.account.search</field>
+        <field name="model">zivoit.meta.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="connected" string="Connected" domain="[('state', '=', 'connected')]"/>
+                <filter name="error" string="In Error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_meta_account" model="ir.actions.act_window">
+        <field name="name">Meta Connections</field>
+        <field name="res_model">zivoit.meta.account</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect your first Meta Business account</p>
+            <p>Enter your Meta App ID, App Secret and a System User token, then sync your Pages and Lead Forms.
+               Facebook and Instagram leads will reach Odoo CRM within seconds.</p>
+        </field>
+    </record>
+</odoo>

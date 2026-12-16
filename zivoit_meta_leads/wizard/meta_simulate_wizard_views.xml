@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_meta_simulate_wizard_form" model="ir.ui.view">
+        <field name="name">zivoit.meta.simulate.wizard.form</field>
+        <field name="model">zivoit.meta.simulate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send a Test Lead">
+                <p class="text-muted">Runs a lead through the full pipeline (mapping, routing, duplicates,
+                    activities) without calling Meta. The lead is flagged as a test lead.</p>
+                <group>
+                    <group string="Where">
+                        <field name="account_id" options="{'no_create': True}"/>
+                        <field name="form_id" options="{'no_create': True}"/>
+                        <field name="platform" widget="radio" options="{'horizontal': true}"/>
+                        <field name="campaign_name"/>
+                        <field name="adset_name"/>
+                        <field name="ad_name"/>
+                    </group>
+                    <group string="Answers">
+                        <field name="full_name"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="company_name"/>
+                        <field name="city"/>
+                        <field name="extra_answers" placeholder="question_key: answer"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send Test Lead" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_meta_simulate_wizard" model="ir.actions.act_window">
+        <field name="name">Send Test Lead</field>
+        <field name="res_model">zivoit.meta.simulate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
