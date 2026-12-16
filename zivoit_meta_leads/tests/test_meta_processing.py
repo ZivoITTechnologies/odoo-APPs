@@ -149,7 +149,7 @@ class TestMetaProcessing(MetaCommon):
     def test_13_custom_field_mapping(self):
         line = self.form.mapping_ids.filtered(lambda m: m.meta_key == 'budget')
         line.write({'target': 'field', 'field_id': self.env.ref('crm.field_crm_lead__expected_revenue').id})
-        log = self.ingest(meta_lead('M1', full_name='Rev', email='rev@example.com', budget='₹ 750,000'))
+        log = self.ingest(meta_lead('M1', full_name='Rev', email='rev@example.com', budget='Rs 750,000'))
         self.assertEqual(log.lead_id.expected_revenue, 750000.0)
 
     def test_14_polling_is_incremental(self):

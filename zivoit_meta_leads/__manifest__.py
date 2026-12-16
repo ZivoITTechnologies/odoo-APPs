@@ -2,7 +2,7 @@
 # Part of ZivoIT Technologies. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Meta Lead Ads Connector | Facebook & Instagram Leads to Odoo CRM | ZivoIT',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.5',
     'summary': 'Facebook & Instagram Lead Ads to Odoo CRM in real time: signed webhooks, '
                'polling and backfill, multi-page, per-form field mapping, routing rules with '
                'round-robin, duplicate merge, UTM attribution, Conversions API feedback and a '
@@ -30,7 +30,7 @@ Capture every Facebook and Instagram Lead Ad submission in Odoo CRM within secon
     'website': 'https://www.zivoit.com',
     'support': 'info@zivoit.com',
     'license': 'OPL-1',
-    'price': 29.0,
+    'price': 19.0,
     'currency': 'USD',
     'depends': ['crm', 'mail', 'utm', 'phone_validation'],
     'external_dependencies': {'python': ['requests']},

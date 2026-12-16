@@ -4,7 +4,7 @@
         <div class="o_action o_zivo_meta_dashboard">
             <div class="o_zmd_header">
                 <div>
-                    <div class="o_zmd_kicker">ZIVOIT · META LEAD ADS</div>
+                    <div class="o_zmd_kicker">ZIVOIT | META LEAD ADS</div>
                     <h1 class="o_zmd_title">Facebook &amp; Instagram Leads</h1>
                 </div>
                 <div class="o_zmd_actions">
@@ -28,14 +28,14 @@
                 </div>
             </div>
 
-            <div t-if="state.loading and !state.data" class="o_zmd_loading">Loading…</div>
+            <div t-if="state.loading and !state.data" class="o_zmd_loading">Loading...</div>
             <t t-if="state.data">
                 <t t-set="d" t-value="state.data"/>
                 <div class="o_zmd_kpis">
                     <div class="o_zmd_kpi o_zmd_kpi_primary" t-on-click="() => this.openLogs([['state', 'in', ['done', 'merged']]], 'Leads created')">
                         <span class="o_zmd_kpi_label">Leads created</span>
                         <span class="o_zmd_kpi_value" t-esc="d.kpi.created"/>
-                        <span class="o_zmd_kpi_sub"><t t-esc="d.kpi.today"/> today · <t t-esc="d.kpi.received"/> received</span>
+                        <span class="o_zmd_kpi_sub"><t t-esc="d.kpi.today"/> today | <t t-esc="d.kpi.received"/> received</span>
                     </div>
                     <div class="o_zmd_kpi" t-on-click="() => this.openLogs([], 'Lead Events')">
                         <span class="o_zmd_kpi_label">Success rate</span>
@@ -45,7 +45,7 @@
                     <div class="o_zmd_kpi">
                         <span class="o_zmd_kpi_label">Speed to lead</span>
                         <span class="o_zmd_kpi_value" t-esc="formatDuration(d.kpi.avg_response)"/>
-                        <span class="o_zmd_kpi_sub">submit on Meta → lead in Odoo</span>
+                        <span class="o_zmd_kpi_sub">from Meta form to Odoo lead</span>
                     </div>
                     <div class="o_zmd_kpi" t-on-click="() => this.openLogs([['state', 'in', ['merged', 'duplicate']]], 'Duplicates')">
                         <span class="o_zmd_kpi_label">Duplicates caught</span>
@@ -60,7 +60,7 @@
                     <div class="o_zmd_kpi o_zmd_kpi_success" t-on-click="() => this.openCrm([['stage_id.is_won', '=', true]])">
                         <span class="o_zmd_kpi_label">Won from Meta</span>
                         <span class="o_zmd_kpi_value" t-esc="d.kpi.won"/>
-                        <span class="o_zmd_kpi_sub"><t t-esc="formatMoney(d.kpi.won_revenue)"/> · <t t-esc="d.kpi.conversion"/>% conversion</span>
+                        <span class="o_zmd_kpi_sub"><t t-esc="formatMoney(d.kpi.won_revenue)"/> | <t t-esc="d.kpi.conversion"/>% conversion</span>
                     </div>
                 </div>
 
@@ -114,7 +114,7 @@
                                 <td>
                                     <span t-attf-class="o_zmd_dot o_zmd_dot_{{ a.state }}"/>
                                     <t t-esc="a.name"/>
-                                    <div class="text-muted small"><t t-esc="a.mode"/> · <t t-esc="a.forms"/> forms</div>
+                                    <div class="text-muted small"><t t-esc="a.mode"/> | <t t-esc="a.forms"/> forms</div>
                                 </td>
                                 <td class="text-end small">
                                     <t t-if="a.never">Token: never expires</t>
@@ -132,7 +132,7 @@
                                 <td class="small text-muted" t-esc="r.date"/>
                                 <td class="text-end"><span t-attf-class="o_zmd_badge o_zmd_badge_{{ r.state }}" t-esc="stateLabel(r.state)"/></td>
                             </tr>
-                            <tr t-if="!d.recent.length"><td class="text-muted">Waiting for the first lead…</td></tr>
+                            <tr t-if="!d.recent.length"><td class="text-muted">Waiting for the first lead...</td></tr>
                         </table>
                     </div>
                 </div>
