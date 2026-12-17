@@ -3,7 +3,7 @@
 # License OPL-1 (https://www.odoo.com/documentation/19.0/legal/licenses.html)
 {
     'name': 'Keka HR Odoo Connector | Keka HRMS Integration | Employees, Attendance, Leave Sync',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Human Resources',
     'summary': 'Two-way Keka HRMS and Odoo integration: sync employees, departments, '
                'job titles, locations, attendance, leave types, leave requests and leave '
