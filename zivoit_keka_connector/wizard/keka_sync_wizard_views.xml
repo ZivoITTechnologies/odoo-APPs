@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_keka_sync_wizard_form" model="ir.ui.view">
+        <field name="name">keka.sync.wizard.form</field>
+        <field name="model">keka.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Keka Import / Export">
+                <field name="connection_id" invisible="1"/>
+                <p class="text-muted">
+                    Choose what to synchronise now. Each item follows the direction configured on the
+                    connection (Keka to Odoo, Odoo to Keka or Two-way).
+                </p>
+                <group>
+                    <group string="Organisation">
+                        <field name="do_departments"/>
+                        <field name="do_jobs"/>
+                        <field name="do_locations"/>
+                        <field name="do_employees"/>
+                    </group>
+                    <group string="Time">
+                        <field name="do_leave_types"/>
+                        <field name="do_leaves"/>
+                        <field name="do_balances"/>
+                        <field name="do_attendance"/>
+                    </group>
+                    <group string="Period (attendance and leave)">
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="full_resync"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_run" type="object" string="Run Sync" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

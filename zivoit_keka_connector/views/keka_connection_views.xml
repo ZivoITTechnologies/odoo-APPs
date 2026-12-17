@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_keka_connection_form" model="ir.ui.view">
+        <field name="name">keka.connection.form</field>
+        <field name="model">keka.connection</field>
+        <field name="arch" type="xml">
+            <form string="Keka Connection">
+                <header>
+                    <button name="action_sync_now" type="object" string="Sync Now" class="btn-primary"
+                            invisible="state != 'connected'" groups="zivoit_keka_connector.group_keka_user"/>
+                    <button name="action_open_sync_wizard" type="object" string="Import / Export"
+                            invisible="state != 'connected'" groups="zivoit_keka_connector.group_keka_user"/>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            class="btn-primary" invisible="state == 'connected'"
+                            groups="zivoit_keka_connector.group_keka_manager"/>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            invisible="state != 'connected'" groups="zivoit_keka_connector.group_keka_manager"/>
+                    <button name="action_disconnect" type="object" string="Disconnect"
+                            invisible="state == 'draft'" groups="zivoit_keka_connector.group_keka_manager"
+                            confirm="Disconnect Odoo from Keka? Scheduled syncs will stop until you test the connection again."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_employees" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="employee_count" widget="statinfo" string="Employees"/>
+                        </button>
+                        <button name="action_view_departments" type="object" class="oe_stat_button" icon="fa-sitemap">
+                            <field name="department_count" widget="statinfo" string="Departments"/>
+                        </button>
+                        <button name="action_view_attendances" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="attendance_count" widget="statinfo" string="Attendance"/>
+                        </button>
+                        <button name="action_view_leaves" type="object" class="oe_stat_button" icon="fa-plane">
+                            <field name="leave_count" widget="statinfo" string="Leave Requests"/>
+                        </button>
+                        <button name="action_view_balances" type="object" class="oe_stat_button" icon="fa-balance-scale">
+                            <field name="balance_count" widget="statinfo" string="Balances"/>
+                        </button>
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-briefcase">
+                            <field name="job_count" widget="statinfo" string="Job Titles"/>
+                        </button>
+                        <button name="action_view_locations" type="object" class="oe_stat_button" icon="fa-map-marker">
+                            <field name="location_count" widget="statinfo" string="Locations"/>
+                        </button>
+                        <button name="action_view_leave_types" type="object" class="oe_stat_button" icon="fa-tags">
+                            <field name="leave_type_count" widget="statinfo" string="Leave Types"/>
+                        </button>
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="Logs"/>
+                        </button>
+                        <button name="action_view_errors" type="object" class="oe_stat_button text-danger"
+                                icon="fa-exclamation-triangle" invisible="error_count == 0">
+                            <field name="error_count" widget="statinfo" string="Errors"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Connected" bg_color="text-bg-success" invisible="state != 'connected'"/>
+                    <widget name="web_ribbon" title="Error" bg_color="text-bg-danger" invisible="state != 'error'"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Keka HR - India"/></h1>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'error' or not last_error">
+                        <field name="last_error" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Connection">
+                            <field name="keka_company" placeholder="acme"/>
+                            <field name="environment"/>
+                            <field name="tz"/>
+                            <field name="connected_on" invisible="not connected_on"/>
+                            <field name="last_sync_at" invisible="not last_sync_at"/>
+                            <field name="token_expiry" invisible="not token_expiry"/>
+                        </group>
+                        <group string="Keka API Credentials" groups="zivoit_keka_connector.group_keka_manager">
+                            <field name="client_id" placeholder="Global admin &gt; Integrations &gt; API access"/>
+                            <field name="client_secret" password="True"/>
+                            <field name="api_key" password="True"/>
+                            <field name="scope"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sync Options" name="sync_options">
+                            <group>
+                                <group string="What to Synchronise">
+                                    <field name="employee_sync"/>
+                                    <field name="sync_departments"/>
+                                    <field name="sync_job_titles"/>
+                                    <field name="sync_locations"/>
+                                    <field name="leave_type_sync"/>
+                                    <field name="leave_sync"/>
+                                    <field name="leave_balance_sync"/>
+                                    <field name="attendance_sync"/>
+                                </group>
+                                <group string="Rules">
+                                    <field name="match_employee_by"/>
+                                    <field name="sync_managers"/>
+                                    <field name="archive_relieved"/>
+                                    <field name="import_photos"/>
+                                    <field name="import_closed_leaves"/>
+                                    <field name="leave_type_validation"/>
+                                    <field name="skip_open_attendance"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Defaults" name="defaults">
+                            <group>
+                                <group string="Date Windows">
+                                    <field name="import_from_date"/>
+                                    <field name="attendance_days_back"/>
+                                    <field name="leave_days_back"/>
+                                    <field name="leave_days_ahead"/>
+                                </group>
+                                <group string="Scheduling">
+                                    <field name="auto_sync"/>
+                                    <field name="sync_interval" invisible="not auto_sync"/>
+                                    <field name="next_sync_at" invisible="not auto_sync"/>
+                                    <field name="last_employee_sync" readonly="1"/>
+                                    <field name="last_department_sync" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Attendance Push" name="punch_push" groups="zivoit_keka_connector.group_keka_manager">
+                            <div class="alert alert-info" role="status">
+                                Odoo check-ins and check-outs are sent to Keka through the
+                                <b>Attendance Log Ingestion API</b>. Ask Keka support for the server URL,
+                                the X-API-Key and the Device Identifier, then set Attendance to
+                                "Odoo to Keka" or "Two-way". Each employee needs a Keka Attendance Number.
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="ingestion_url" placeholder="https://cin01.a.keka.com/v1/logs"/>
+                                    <field name="ingestion_api_key" password="True"/>
+                                    <field name="device_identifier"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Advanced" name="advanced" groups="zivoit_keka_connector.group_keka_manager">
+                            <group>
+                                <group string="Endpoints">
+                                    <field name="use_custom_endpoints"/>
+                                    <field name="custom_base_url" invisible="not use_custom_endpoints"
+                                           placeholder="https://acme.keka.com/api/v1"/>
+                                    <field name="custom_token_url" invisible="not use_custom_endpoints"
+                                           placeholder="https://login.keka.com/connect/token"/>
+                                    <field name="api_base_url"/>
+                                    <field name="token_url"/>
+                                    <field name="grant_type"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Recent Logs" name="logs">
+                            <field name="log_ids" readonly="1">
+                                <list limit="15" decoration-danger="state == 'failed'"
+                                      decoration-warning="state == 'partial'" decoration-muted="state == 'skipped'">
+                                    <field name="started_at"/>
+                                    <field name="entity"/>
+                                    <field name="direction"/>
+                                    <field name="total_count"/>
+                                    <field name="created_count"/>
+                                    <field name="updated_count"/>
+                                    <field name="failed_count"/>
+                                    <field name="duration"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'success'"
+                                           decoration-danger="state == 'failed'" decoration-warning="state == 'partial'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_keka_connection_list" model="ir.ui.view">
+        <field name="name">keka.connection.list</field>
+        <field name="model">keka.connection</field>
+        <field name="arch" type="xml">
+            <list string="Keka Connections">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="keka_company"/>
+                <field name="environment"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="last_sync_at"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_keka_connection_kanban" model="ir.ui.view">
+        <field name="name">keka.connection.kanban</field>
+        <field name="model">keka.connection</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" create="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <field name="name" class="fw-bold fs-4"/>
+                                <div class="text-muted"><field name="keka_company"/> - <field name="environment"/></div>
+                            </div>
+                            <field name="state" widget="badge" decoration-success="state == 'connected'"
+                                   decoration-danger="state == 'error'"/>
+                        </div>
+                        <div class="row mt-3 text-center">
+                            <div class="col-4"><div class="fs-4"><field name="employee_count"/></div><small class="text-muted">Employees</small></div>
+                            <div class="col-4"><div class="fs-4"><field name="attendance_count"/></div><small class="text-muted">Attendance</small></div>
+                            <div class="col-4"><div class="fs-4"><field name="leave_count"/></div><small class="text-muted">Leaves</small></div>
+                        </div>
+                        <div class="mt-3 d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Last sync: <field name="last_sync_at"/></small>
+                            <button name="action_sync_now" type="object" class="btn btn-primary btn-sm"
+                                    invisible="state != 'connected'">Sync Now</button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_keka_connection_search" model="ir.ui.view">
+        <field name="name">keka.connection.search</field>
+        <field name="model">keka.connection</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="keka_company"/>
+                <filter name="connected" string="Connected" domain="[('state', '=', 'connected')]"/>
+                <filter name="error" string="In Error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_keka_connection" model="ir.actions.act_window">
+        <field name="name">Keka Connections</field>
+        <field name="res_model">keka.connection</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect Odoo to Keka HR</p>
+            <p>Enter your Keka company domain, Client ID, Client Secret and API Key
+               (Keka: Global admin settings &gt; Integrations &amp; Automations &gt; API access),
+               then click Test Connection.</p>
+        </field>
+    </record>
+</odoo>

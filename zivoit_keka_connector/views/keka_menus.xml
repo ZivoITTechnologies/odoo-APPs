@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_keka_root" name="Keka" sequence="76"
+              web_icon="zivoit_keka_connector,static/description/icon.png"
+              groups="zivoit_keka_connector.group_keka_user"/>
+
+    <menuitem id="menu_keka_connections" name="Connections" parent="menu_keka_root"
+              action="action_keka_connection" sequence="10"/>
+
+    <menuitem id="menu_keka_sync" name="Synchronisation" parent="menu_keka_root" sequence="20"/>
+    <menuitem id="menu_keka_logs" name="Sync Logs" parent="menu_keka_sync"
+              action="action_keka_sync_log" sequence="10"/>
+    <menuitem id="menu_keka_balances" name="Leave Balances" parent="menu_keka_sync"
+              action="action_keka_leave_balance" sequence="20"/>
+
+    <menuitem id="menu_keka_configuration" name="Configuration" parent="menu_keka_root" sequence="90"
+              groups="zivoit_keka_connector.group_keka_manager"/>
+    <menuitem id="menu_keka_config_connections" name="Keka Connections" parent="menu_keka_configuration"
+              action="action_keka_connection" sequence="10"/>
+</odoo>

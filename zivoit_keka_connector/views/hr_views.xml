@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Employee -->
+    <record id="view_employee_form_keka" model="ir.ui.view">
+        <field name="name">hr.employee.form.keka</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="keka" string="Keka" groups="hr.group_hr_user">
+                    <div class="d-flex gap-2 mb-3">
+                        <button name="action_keka_push" type="object" string="Create in Keka"
+                                class="btn-primary" icon="fa-cloud-upload"
+                                invisible="keka_id" groups="zivoit_keka_connector.group_keka_user"/>
+                        <button name="action_keka_push" type="object" string="Push Changes to Keka"
+                                class="btn-primary" icon="fa-cloud-upload"
+                                invisible="not keka_id or not keka_push_pending"
+                                groups="zivoit_keka_connector.group_keka_user"/>
+                        <button name="action_keka_refresh" type="object" string="Refresh from Keka"
+                                class="btn-secondary" icon="fa-refresh"
+                                invisible="not keka_id" groups="zivoit_keka_connector.group_keka_user"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not keka_push_error">
+                        <field name="keka_push_error" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Keka Identity">
+                            <field name="keka_connection_id"/>
+                            <field name="keka_id"/>
+                            <field name="keka_employee_number"/>
+                            <field name="keka_attendance_number"/>
+                            <field name="keka_first_name"/>
+                            <field name="keka_last_name"/>
+                        </group>
+                        <group string="Keka Status">
+                            <field name="keka_employment_status"/>
+                            <field name="keka_joining_date"/>
+                            <field name="keka_exit_date"/>
+                            <field name="keka_last_sync"/>
+                            <field name="keka_create_in_keka" invisible="keka_id"/>
+                            <field name="keka_push_pending" invisible="not keka_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_filter_keka" model="ir.ui.view">
+        <field name="name">hr.employee.search.keka</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='message_needaction']" position="before">
+                <filter name="keka_linked" string="Linked to Keka" domain="[('keka_id', '!=', False)]"/>
+                <filter name="keka_not_linked" string="Not in Keka" domain="[('keka_id', '=', False)]"/>
+                <filter name="keka_pending" string="Keka Changes to Push" domain="[('keka_push_pending', '=', True)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Time off -->
+    <record id="hr_leave_view_form_keka" model="ir.ui.view">
+        <field name="name">hr.leave.form.keka</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_keka_push" type="object" string="Push to Keka" icon="fa-cloud-upload"
+                        invisible="keka_id or not id or state in ('refuse', 'cancel')"
+                        groups="zivoit_keka_connector.group_keka_user"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="keka_id" invisible="1"/>
+                <field name="keka_connection_id" invisible="1"/>
+                <div colspan="2" class="mt-2" invisible="not keka_id and not keka_push_state">
+                    <span class="badge text-bg-info me-2" invisible="not keka_id">Keka</span>
+                    <field name="keka_status" class="oe_inline me-2" invisible="not keka_status"/>
+                    <field name="keka_push_state" class="oe_inline" widget="badge"
+                           decoration-success="keka_push_state == 'done'"
+                           decoration-danger="keka_push_state == 'failed'"/>
+                </div>
+                <div colspan="2" class="alert alert-danger mt-2" role="alert" invisible="not keka_push_error">
+                    <field name="keka_push_error" nolabel="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_tree_keka" model="ir.ui.view">
+        <field name="name">hr.leave.list.keka</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="keka_status" optional="show"/>
+                <field name="keka_push_state" optional="hide" widget="badge"
+                       decoration-success="keka_push_state == 'done'" decoration-danger="keka_push_state == 'failed'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Time off type -->
+    <record id="edit_holiday_status_form_keka" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.keka</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='leave_validation_type']" position="after">
+                <field name="keka_id" invisible="not keka_id"/>
+                <field name="keka_is_paid" invisible="not keka_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Attendance -->
+    <record id="view_attendance_tree_keka" model="ir.ui.view">
+        <field name="name">hr.attendance.list.keka</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="keka_effective_hours" widget="float_time" optional="show" string="Keka Effective"/>
+                <field name="keka_day_type" optional="hide"/>
+                <field name="keka_id" column_invisible="True"/>
+                <field name="keka_in_pushed" optional="hide"/>
+                <field name="keka_out_pushed" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_attendance_view_form_keka" model="ir.ui.view">
+        <field name="name">hr.attendance.form.keka</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Keka" invisible="not keka_id and not keka_in_pushed">
+                    <group>
+                        <field name="keka_connection_id"/>
+                        <field name="keka_id" invisible="not keka_id"/>
+                        <field name="keka_day_type" invisible="not keka_id"/>
+                    </group>
+                    <group>
+                        <field name="keka_effective_hours" widget="float_time" invisible="not keka_id"/>
+                        <field name="keka_gross_hours" widget="float_time" invisible="not keka_id"/>
+                        <field name="keka_in_pushed" invisible="keka_id"/>
+                        <field name="keka_out_pushed" invisible="keka_id"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Department / job / work location -->
+    <record id="view_department_form_keka" model="ir.ui.view">
+        <field name="name">hr.department.form.keka</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='manager_id']" position="after">
+                <field name="keka_id" invisible="not keka_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

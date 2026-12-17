@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_keka_connection_user,keka.connection user,model_keka_connection,group_keka_user,1,0,0,0
+access_keka_connection_manager,keka.connection manager,model_keka_connection,group_keka_manager,1,1,1,1
+access_keka_sync_log_user,keka.sync.log user,model_keka_sync_log,group_keka_user,1,0,0,0
+access_keka_sync_log_manager,keka.sync.log manager,model_keka_sync_log,group_keka_manager,1,1,1,1
+access_keka_sync_log_line_user,keka.sync.log.line user,model_keka_sync_log_line,group_keka_user,1,0,0,0
+access_keka_sync_log_line_manager,keka.sync.log.line manager,model_keka_sync_log_line,group_keka_manager,1,1,1,1
+access_keka_leave_balance_hr,keka.leave.balance hr,model_keka_leave_balance,hr.group_hr_user,1,0,0,0
+access_keka_leave_balance_manager,keka.leave.balance manager,model_keka_leave_balance,group_keka_manager,1,1,1,1
+access_keka_sync_wizard_user,keka.sync.wizard user,model_keka_sync_wizard,group_keka_user,1,1,1,1

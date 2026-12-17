@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_keka_leave_balance_list" model="ir.ui.view">
+        <field name="name">keka.leave.balance.list</field>
+        <field name="model">keka.leave.balance</field>
+        <field name="arch" type="xml">
+            <list string="Keka Leave Balances" create="0" edit="0">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="keka_leave_type_name"/>
+                <field name="annual_quota" sum="Total"/>
+                <field name="accrued" sum="Total"/>
+                <field name="consumed" sum="Total"/>
+                <field name="available" sum="Total" decoration-bf="1"
+                       decoration-danger="available &lt; 0"/>
+                <field name="last_sync" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_keka_leave_balance_pivot" model="ir.ui.view">
+        <field name="name">keka.leave.balance.pivot</field>
+        <field name="model">keka.leave.balance</field>
+        <field name="arch" type="xml">
+            <pivot string="Keka Leave Balances">
+                <field name="employee_id" type="row"/>
+                <field name="keka_leave_type_name" type="col"/>
+                <field name="available" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_keka_leave_balance_search" model="ir.ui.view">
+        <field name="name">keka.leave.balance.search</field>
+        <field name="model">keka.leave.balance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="keka_leave_type_name"/>
+                <filter name="negative" string="Negative Balance" domain="[('available', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_type" string="Leave Type" context="{'group_by': 'keka_leave_type_name'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_keka_leave_balance" model="ir.actions.act_window">
+        <field name="name">Leave Balances</field>
+        <field name="res_model">keka.leave.balance</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No leave balance imported from Keka yet</p>
+        </field>
+    </record>
+</odoo>
