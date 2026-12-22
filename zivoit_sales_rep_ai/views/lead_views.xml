@@ -1,0 +1,64 @@
+<odoo>
+    <record id="view_lead_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.sales.rep.ai</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_sr_outreach" type="object" class="oe_stat_button" icon="fa-paper-plane-o" invisible="not sr_outreach_count" groups="zivoit_sales_rep_ai.group_user">
+                    <field name="sr_outreach_count" widget="statinfo" string="Outreach"/>
+                </button>
+                <button name="action_sr_conversations" type="object" class="oe_stat_button" icon="fa-comments-o" invisible="not sr_conversation_count" groups="zivoit_sales_rep_ai.group_user">
+                    <field name="sr_conversation_count" widget="statinfo" string="Chats"/>
+                </button>
+            </div>
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Sales Rep AI" name="sales_rep_ai" groups="zivoit_sales_rep_ai.group_user">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button name="action_sr_draft_email" type="object" string="Draft email" class="btn-primary"/>
+                        <button name="action_sr_draft_linkedin" type="object" string="Draft LinkedIn note" class="btn-secondary"/>
+                        <button name="action_sr_call_brief" type="object" string="Call brief" class="btn-secondary"/>
+                        <button name="action_sr_proposal" type="object" string="Draft proposal" class="btn-secondary"/>
+                        <button name="action_sr_ai_call" type="object" string="Agent calls now" class="btn-secondary" invisible="not sr_callback_requested" confirm="The agent will phone this contact now. Continue?"/>
+                        <button name="action_sr_score" type="object" string="Score again" class="btn-secondary"/>
+                        <button name="action_sr_do_not_contact" type="object" string="Do not contact" class="btn-secondary" confirm="This stops every channel for this contact. Continue?"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sr_service_id"/>
+                            <field name="sr_signal"/>
+                            <field name="sr_callback_requested"/>
+                            <field name="sr_inbound"/>
+                            <field name="sr_first_reply_at" readonly="1" invisible="not sr_first_reply_at"/>
+                        </group>
+                        <group>
+                            <field name="sr_score" widget="progressbar"/>
+                            <field name="sr_reasons" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Discovery">
+                        <field name="sr_need" nolabel="1" colspan="2" placeholder="What the client needs"/>
+                        <field name="sr_answer_ids" nolabel="1" colspan="2">
+                            <list editable="bottom"><field name="question_id" domain="[('service_id', '=', parent.sr_service_id)]" options="{'no_create': True}"/><field name="value"/></list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_lead_list" model="ir.ui.view">
+        <field name="name">crm.lead.list.sales.rep.ai</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <list default_order="sr_score desc, id desc">
+                <field name="create_date" string="Received"/><field name="partner_name" string="Client"/><field name="contact_name" string="Contact"/><field name="sr_service_id"/><field name="sr_signal" optional="show"/><field name="sr_score"/><field name="sr_inbound" optional="hide"/><field name="sr_callback_requested" optional="hide"/><field name="country_id" optional="hide"/><field name="user_id" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+        <field name="priority">99</field>
+    </record>
+    <record id="action_leads" model="ir.actions.act_window">
+        <field name="name">Leads by fit</field><field name="res_model">crm.lead</field><field name="view_mode">list,form</field>
+        <field name="domain">[('won_status', '=', 'pending')]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_lead_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('crm.crm_lead_view_form')})]"/>
+    </record>
+</odoo>

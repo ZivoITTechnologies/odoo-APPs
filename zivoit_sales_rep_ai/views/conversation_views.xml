@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_conversation_form" model="ir.ui.view">
+        <field name="name">sales.rep.conversation.form</field>
+        <field name="model">sales.rep.conversation</field>
+        <field name="arch" type="xml">
+            <form string="Conversation" create="0" edit="0">
+                <header><button name="action_open_lead" type="object" string="Open lead" class="btn-primary" invisible="not lead_id"/></header>
+                <sheet>
+                    <group>
+                        <group><field name="channel"/><field name="direction"/><field name="lead_id"/></group>
+                        <group><field name="create_date" string="Started"/><field name="service_id"/><field name="unknown_count"/></group>
+                    </group>
+                    <field name="message_ids" invisible="channel == 'phone' and not message_ids"><list decoration-danger="not known"><field name="author"/><field name="body"/><field name="known"/></list></field>
+                    <group string="Call transcript" invisible="not transcript"><field name="transcript" nolabel="1" colspan="2"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_conversation_list" model="ir.ui.view">
+        <field name="name">sales.rep.conversation.list</field>
+        <field name="model">sales.rep.conversation</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="create_date" string="Started"/><field name="name"/><field name="channel"/><field name="service_id"/><field name="message_count" string="Messages"/><field name="unknown_count" decoration-danger="unknown_count > 0"/><field name="lead_id"/></list>
+        </field>
+    </record>
+    <record id="view_conversation_search" model="ir.ui.view">
+        <field name="name">sales.rep.conversation.search</field>
+        <field name="model">sales.rep.conversation</field>
+        <field name="arch" type="xml">
+            <search><field name="lead_id"/><filter name="unknown" string="Has unanswered questions" domain="[('unknown_count', '>', 0)]"/><filter name="phone" string="Phone" domain="[('channel', '=', 'phone')]"/><filter name="lead" string="Became a lead" domain="[('lead_id', '!=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_conversation" model="ir.actions.act_window">
+        <field name="name">Conversations</field><field name="res_model">sales.rep.conversation</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

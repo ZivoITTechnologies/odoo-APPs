@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_signal_list" model="ir.ui.view">
+        <field name="name">sales.rep.signal.list</field>
+        <field name="model">sales.rep.signal</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'dismissed'">
+                <field name="published"/><field name="name"/><field name="kind"/><field name="service_id"/><field name="link" widget="url" text="Open"/><field name="state" widget="badge"/>
+                <button name="action_create_lead" type="object" string="Create lead" icon="fa-plus" invisible="state != 'new'"/>
+                <button name="action_dismiss" type="object" string="Dismiss" icon="fa-times" invisible="state != 'new'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_signal_form" model="ir.ui.view">
+        <field name="name">sales.rep.signal.form</field>
+        <field name="model">sales.rep.signal</field>
+        <field name="arch" type="xml">
+            <form string="Signal">
+                <header><button name="action_create_lead" type="object" string="Create lead" class="btn-primary" invisible="state != 'new'"/><button name="action_dismiss" type="object" string="Dismiss" invisible="state != 'new'"/><field name="state" widget="statusbar"/></header>
+                <sheet><group><field name="name"/><field name="link" widget="url"/><field name="kind"/><field name="service_id"/><field name="published"/><field name="lead_id" invisible="not lead_id"/><field name="summary"/></group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_signal_search" model="ir.ui.view">
+        <field name="name">sales.rep.signal.search</field>
+        <field name="model">sales.rep.signal</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><filter name="new" string="New" domain="[('state', '=', 'new')]"/><group><filter name="by_kind" string="Type" context="{'group_by': 'kind'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_signal" model="ir.actions.act_window">
+        <field name="name">Signals</field><field name="res_model">sales.rep.signal</field><field name="view_mode">list,form</field><field name="context">{'search_default_new': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No buying signals yet</p><p>Add a tender, job or project feed under Signal sources, or enter one by hand.</p></field>
+    </record>
+    <record id="view_feed_form" model="ir.ui.view">
+        <field name="name">sales.rep.feed.form</field>
+        <field name="model">sales.rep.feed</field>
+        <field name="arch" type="xml">
+            <form string="Signal source">
+                <header><button name="action_run" type="object" string="Check now" class="btn-primary" invisible="not id"/></header>
+                <sheet><group><field name="name"/><field name="url" placeholder="https://…"/><field name="kind"/><field name="include_words"/><field name="exclude_words"/><field name="active" widget="boolean_toggle"/><field name="last_run"/><field name="last_error" invisible="not last_error"/></group></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_feed_list" model="ir.ui.view">
+        <field name="name">sales.rep.feed.list</field>
+        <field name="model">sales.rep.feed</field>
+        <field name="arch" type="xml"><list decoration-danger="last_error"><field name="name"/><field name="kind"/><field name="url"/><field name="last_run"/><field name="last_error"/></list></field>
+    </record>
+    <record id="action_feed" model="ir.actions.act_window">
+        <field name="name">Signal sources</field><field name="res_model">sales.rep.feed</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

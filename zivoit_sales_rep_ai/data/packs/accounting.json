@@ -1,0 +1,63 @@
+{
+  "services": [
+    {
+      "name": "Bookkeeping",
+      "summary": "Keep your books accurate and up to date each month",
+      "description": "We record your sales, purchases and bank entries, and send you clear monthly figures.",
+      "problem": "books that are months behind",
+      "keywords": "bookkeeping, books, bookkeeper, monthly accounts",
+      "base_hours_min": 6,
+      "base_hours_max": 12,
+      "questions": [
+        {
+          "name": "How many transactions do you have in a month?",
+          "kind": "number",
+          "hours_low": 0.02,
+          "hours_high": 0.04
+        },
+        {
+          "name": "Which accounting software do you use?",
+          "kind": "text"
+        },
+        {
+          "name": "Are your books up to date now?",
+          "kind": "yesno"
+        }
+      ]
+    },
+    {
+      "name": "Payroll",
+      "summary": "Pay your team correctly and on time",
+      "description": "We calculate pay and deductions, and prepare payslips and payroll filings.",
+      "problem": "payroll taking days every month",
+      "keywords": "payroll, salaries, payslip, payslips",
+      "base_hours_min": 4,
+      "base_hours_max": 8,
+      "questions": [
+        {
+          "name": "How many employees do you pay?",
+          "kind": "number",
+          "hours_low": 0.1,
+          "hours_high": 0.25
+        },
+        {
+          "name": "How often do you run payroll?",
+          "kind": "choice",
+          "choices": "Weekly, Every two weeks, Monthly"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "name": "How do we start?",
+      "other_wordings": "What are the first steps?",
+      "answer": "We start with a short call, look at your current books and send a written proposal."
+    },
+    {
+      "name": "Which documents do you need?",
+      "other_wordings": "What papers should I send?",
+      "answer": "Usually bank statements, sales and purchase invoices, and your last accounts. We confirm the list after the first call."
+    }
+  ]
+}

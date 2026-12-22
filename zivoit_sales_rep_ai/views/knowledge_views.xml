@@ -1,0 +1,116 @@
+<odoo>
+    <record id="view_service_form" model="ir.ui.view">
+        <field name="name">sales.rep.service.form</field>
+        <field name="model">sales.rep.service</field>
+        <field name="arch" type="xml">
+            <form string="Service">
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="summary"/>
+                        <field name="problem"/>
+                        <field name="keywords"/>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Discovery questions" name="questions">
+                            <field name="question_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="kind"/>
+                                    <field name="choices" readonly="kind != 'choice'"/>
+                                    <field name="required"/>
+                                    <field name="hours_low" readonly="kind not in ('number', 'yesno')"/>
+                                    <field name="hours_high" readonly="kind not in ('number', 'yesno')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Rate card" name="rates">
+                            <group>
+                                <group>
+                                    <field name="currency_id" groups="base.group_multi_currency"/>
+                                    <field name="hourly_rate"/>
+                                    <field name="base_hours_min"/>
+                                    <field name="base_hours_max"/>
+                                </group>
+                                <group><field name="price_note"/></group>
+                            </group>
+                        </page>
+                        <page string="Delivery team" name="team">
+                            <group>
+                                <field name="staff_ids" widget="many2many_avatar_user"/>
+                                <field name="weekly_hours"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <group><field name="company_id" groups="base.group_multi_company"/><field name="active" invisible="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_service_list" model="ir.ui.view">
+        <field name="name">sales.rep.service.list</field>
+        <field name="model">sales.rep.service</field>
+        <field name="arch" type="xml">
+            <list><field name="sequence" widget="handle"/><field name="name"/><field name="summary"/><field name="currency_id" column_invisible="1"/><field name="hourly_rate"/><field name="staff_ids" widget="many2many_avatar_user"/></list>
+        </field>
+    </record>
+    <record id="action_service" model="ir.actions.act_window">
+        <field name="name">Services</field><field name="res_model">sales.rep.service</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_proof_form" model="ir.ui.view">
+        <field name="name">sales.rep.proof.form</field>
+        <field name="model">sales.rep.proof</field>
+        <field name="arch" type="xml">
+            <form string="Past project">
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="industry"/><field name="service_ids" widget="many2many_tags"/></group>
+                        <group><field name="client_name"/><field name="can_name_client"/><field name="approved" widget="boolean_toggle"/></group>
+                    </group>
+                    <group><field name="result"/></group>
+                    <group><field name="company_id" groups="base.group_multi_company"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_proof_list" model="ir.ui.view">
+        <field name="name">sales.rep.proof.list</field>
+        <field name="model">sales.rep.proof</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not approved"><field name="name"/><field name="industry"/><field name="result"/><field name="can_name_client"/><field name="approved" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_proof" model="ir.actions.act_window">
+        <field name="name">Past projects</field><field name="res_model">sales.rep.proof</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a past project</p><p>The agent mentions only approved projects, and names a client only if they agreed.</p></field>
+    </record>
+
+    <record id="view_faq_form" model="ir.ui.view">
+        <field name="name">sales.rep.faq.form</field>
+        <field name="model">sales.rep.faq</field>
+        <field name="arch" type="xml">
+            <form string="Answer">
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group><field name="other_wordings"/><field name="answer"/><field name="approved" widget="boolean_toggle"/><field name="company_id" groups="base.group_multi_company"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_faq_list" model="ir.ui.view">
+        <field name="name">sales.rep.faq.list</field>
+        <field name="model">sales.rep.faq</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not approved"><field name="sequence" widget="handle"/><field name="name"/><field name="answer"/><field name="approved" widget="boolean_toggle"/></list>
+        </field>
+    </record>
+    <record id="action_faq" model="ir.actions.act_window">
+        <field name="name">Answers</field><field name="res_model">sales.rep.faq</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

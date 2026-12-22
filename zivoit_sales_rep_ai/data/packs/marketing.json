@@ -1,0 +1,64 @@
+{
+  "services": [
+    {
+      "name": "Search and content marketing",
+      "summary": "Help the right people find you through search",
+      "description": "We research what your clients search for, improve your pages and publish useful content.",
+      "problem": "a website that brings few enquiries",
+      "keywords": "seo, search ranking, content marketing, blog, google ranking",
+      "base_hours_min": 30,
+      "base_hours_max": 60,
+      "questions": [
+        {
+          "name": "What is your website address?",
+          "kind": "text"
+        },
+        {
+          "name": "Who is your ideal client?",
+          "kind": "text"
+        },
+        {
+          "name": "Do you publish content now?",
+          "kind": "yesno"
+        }
+      ]
+    },
+    {
+      "name": "Paid advertising",
+      "summary": "Run and improve ads that bring enquiries you can measure",
+      "description": "We plan, write and manage paid ads, and report the enquiries they bring.",
+      "problem": "ad money spent without clear results",
+      "keywords": "ads, ppc, google ads, facebook ads, paid advertising, campaigns",
+      "base_hours_min": 16,
+      "base_hours_max": 30,
+      "questions": [
+        {
+          "name": "Where do you advertise today?",
+          "kind": "text"
+        },
+        {
+          "name": "What counts as a good enquiry for you?",
+          "kind": "text"
+        },
+        {
+          "name": "How many campaigns do you run?",
+          "kind": "number",
+          "hours_low": 3,
+          "hours_high": 6
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "name": "How do you report results?",
+      "other_wordings": "Will I get reports?\nHow do I see what is working?",
+      "answer": "You get a regular report that shows enquiries, where they came from and what we will change next."
+    },
+    {
+      "name": "How do we start?",
+      "other_wordings": "What are the first steps?",
+      "answer": "We start with a short call and a review of your current marketing, then send a written plan."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<odoo>
+    <record id="view_outreach_form" model="ir.ui.view">
+        <field name="name">sales.rep.outreach.form</field>
+        <field name="model">sales.rep.outreach</field>
+        <field name="arch" type="xml">
+            <form string="Outreach" create="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve and send" class="btn-primary" groups="zivoit_sales_rep_ai.group_manager" invisible="state not in ('draft', 'to_approve', 'failed') or gate_blocked or channel != 'email'" confirm="This emails the client now. Continue?"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" groups="zivoit_sales_rep_ai.group_manager" invisible="state not in ('draft', 'to_approve', 'failed') or gate_blocked or channel == 'email'"/>
+                    <button name="action_submit" type="object" string="Ask for approval" invisible="state not in ('draft', 'failed')"/>
+                    <button name="action_open_linkedin" type="object" string="Open LinkedIn" class="btn-primary" invisible="state != 'ready' or channel != 'linkedin'"/>
+                    <button name="action_mark_done" type="object" string="I sent it" invisible="state != 'ready' or channel != 'linkedin'"/>
+                    <button name="action_mark_done" type="object" string="I made the call" class="btn-primary" invisible="state != 'ready' or channel != 'human_call'"/>
+                    <button name="action_shorten" type="object" string="Make it shorter" invisible="state not in ('draft', 'to_approve') or channel != 'email'"/>
+                    <button name="action_reset" type="object" string="Back to draft" invisible="state not in ('cancelled', 'failed', 'ready')"/>
+                    <button name="action_cancel" type="object" string="Cancel message" invisible="state in ('sent', 'replied', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,sent,replied"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not failure"><field name="failure"/></div>
+                    <group>
+                        <group><field name="lead_id" readonly="1"/><field name="channel" readonly="1"/><field name="kind" readonly="1"/><field name="why" readonly="1"/></group>
+                        <group><field name="gate_blocked" invisible="1"/><field name="gate_note" invisible="not gate_note" decoration-danger="gate_blocked"/><field name="proof_id" readonly="1" invisible="not proof_id"/><field name="approved_by" invisible="not approved_by"/><field name="sent_at" invisible="not sent_at"/><field name="replied_at" invisible="not replied_at"/></group>
+                    </group>
+                    <group><field name="subject" readonly="state in ('sent', 'replied')"/><field name="body" readonly="state in ('sent', 'replied')"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_outreach_list" model="ir.ui.view">
+        <field name="name">sales.rep.outreach.list</field>
+        <field name="model">sales.rep.outreach</field>
+        <field name="arch" type="xml">
+            <list create="0"><field name="lead_id"/><field name="partner_name"/><field name="channel"/><field name="subject"/><field name="why" optional="hide"/><field name="sent_at"/><field name="state" widget="badge" decoration-warning="state == 'to_approve'" decoration-success="state in ('sent', 'replied')" decoration-danger="state == 'failed'"/></list>
+        </field>
+    </record>
+    <record id="view_outreach_search" model="ir.ui.view">
+        <field name="name">sales.rep.outreach.search</field>
+        <field name="model">sales.rep.outreach</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="subject"/><field name="lead_id"/>
+                <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'to_approve')]"/>
+                <filter name="ready" string="Ready for a person" domain="[('state', '=', 'ready')]"/>
+                <filter name="sent" string="Sent" domain="[('state', 'in', ('sent', 'replied'))]"/>
+                <separator/>
+                <filter name="email" string="Email" domain="[('channel', '=', 'email')]"/>
+                <filter name="linkedin" string="LinkedIn" domain="[('channel', '=', 'linkedin')]"/>
+                <filter name="call" string="Calls" domain="[('channel', '=', 'human_call')]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/><filter name="by_channel" string="Channel" context="{'group_by': 'channel'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_outreach" model="ir.actions.act_window">
+        <field name="name">Outreach</field><field name="res_model">sales.rep.outreach</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No messages yet</p><p>Open a lead and press Draft email, or ask the agent to draft one.</p></field>
+    </record>
+</odoo>

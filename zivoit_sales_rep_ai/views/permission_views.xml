@@ -1,0 +1,59 @@
+<odoo>
+    <record id="view_permission_list" model="ir.ui.view">
+        <field name="name">sales.rep.permission.list</field>
+        <field name="model">sales.rep.permission</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="status == 'denied'"><field name="create_date" string="Recorded"/><field name="email"/><field name="phone"/><field name="channel"/><field name="status"/><field name="basis"/><field name="evidence"/><field name="valid_until"/></list>
+        </field>
+    </record>
+    <record id="view_permission_form" model="ir.ui.view">
+        <field name="name">sales.rep.permission.form</field>
+        <field name="model">sales.rep.permission</field>
+        <field name="arch" type="xml">
+            <form string="Permission">
+                <sheet>
+                    <p class="text-muted">Entries cannot be changed or deleted. To correct one, add a newer entry.</p>
+                    <group>
+                        <group><field name="email" readonly="id"/><field name="phone" readonly="id"/><field name="lead_id" readonly="id"/></group>
+                        <group><field name="channel" readonly="id"/><field name="status" readonly="id"/><field name="basis" readonly="id"/><field name="valid_until" readonly="id"/></group>
+                    </group>
+                    <group><field name="evidence" readonly="id"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_permission_search" model="ir.ui.view">
+        <field name="name">sales.rep.permission.search</field>
+        <field name="model">sales.rep.permission</field>
+        <field name="arch" type="xml">
+            <search><field name="email"/><field name="phone"/><filter name="denied" string="Do not contact" domain="[('status', '=', 'denied')]"/><filter name="allowed" string="Allowed" domain="[('status', '=', 'allowed')]"/></search>
+        </field>
+    </record>
+    <record id="action_permission" model="ir.actions.act_window">
+        <field name="name">Permission record</field><field name="res_model">sales.rep.permission</field><field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_country_rule_list" model="ir.ui.view">
+        <field name="name">sales.rep.country.rule.list</field>
+        <field name="model">sales.rep.country.rule</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="channel"/><field name="needs_permission"/><field name="note"/><field name="confirmed"/></list>
+        </field>
+    </record>
+    <record id="view_country_rule_form" model="ir.ui.view">
+        <field name="name">sales.rep.country.rule.form</field>
+        <field name="model">sales.rep.country.rule</field>
+        <field name="arch" type="xml">
+            <form string="Country rule">
+                <sheet>
+                    <p class="text-muted">These starting rules are research, not legal advice. Tick the confirmation once your lawyer has checked one.</p>
+                    <group><field name="name"/><field name="country_ids" widget="many2many_tags"/><field name="channel"/><field name="needs_permission"/><field name="note"/><field name="source_url" widget="url"/><field name="confirmed"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_country_rule" model="ir.actions.act_window">
+        <field name="name">Country rules</field><field name="res_model">sales.rep.country.rule</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a country rule</p><p>Without a rule, the agent does not contact new people in that country.</p></field>
+    </record>
+</odoo>

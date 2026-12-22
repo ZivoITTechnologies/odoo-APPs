@@ -1,0 +1,306 @@
+{
+  "services": [
+    {
+      "name": "Odoo implementation",
+      "summary": "Set up Odoo around how your business runs, from first workshop to go-live",
+      "description": "We set up Odoo for you: we study how you work, configure the modules you need, move your data, train your team and support the go-live.",
+      "problem": "orders, stock and accounts living in separate tools",
+      "keywords": "odoo, new erp, erp implementation, implement erp, erp system, erp software",
+      "base_hours_min": 120,
+      "base_hours_max": 200,
+      "questions": [
+        {
+          "name": "What do you use today?",
+          "kind": "text"
+        },
+        {
+          "name": "How many people will use the system?",
+          "kind": "number",
+          "hours_low": 1,
+          "hours_high": 2
+        },
+        {
+          "name": "Which areas do you need, for example sales, stock, accounts or manufacturing?",
+          "kind": "text"
+        },
+        {
+          "name": "Do you need old data moved across?",
+          "kind": "yesno",
+          "hours_low": 20,
+          "hours_high": 60
+        },
+        {
+          "name": "When do you want to go live?",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "ERP migration and upgrade",
+      "summary": "Move from an older Odoo version or another ERP without losing your history",
+      "description": "We move companies from older Odoo versions and other ERPs to a current Odoo version. We test the move on a copy first, check the data with you, then switch over.",
+      "problem": "an old version that is slow, unsupported or hard to change",
+      "keywords": "migration, migrate, upgrade, move from, switch from, old version, netsuite, tally, sap",
+      "base_hours_min": 80,
+      "base_hours_max": 160,
+      "questions": [
+        {
+          "name": "Which system and version are you on now?",
+          "kind": "text"
+        },
+        {
+          "name": "How many custom modules or reports do you have?",
+          "kind": "number",
+          "hours_low": 6,
+          "hours_high": 14
+        },
+        {
+          "name": "How many people use it?",
+          "kind": "number",
+          "hours_low": 0.5,
+          "hours_high": 1
+        },
+        {
+          "name": "When do you want to go live?",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "Custom module development",
+      "summary": "Build Odoo features that the standard apps do not have",
+      "description": "We build custom Odoo modules, reports and automations, and test them before they reach your live system.",
+      "problem": "work that still happens in spreadsheets because the system can't do it",
+      "keywords": "custom module, customization, customisation, custom report, custom development, custom software, developer",
+      "base_hours_min": 24,
+      "base_hours_max": 60,
+      "questions": [
+        {
+          "name": "What should the feature do?",
+          "kind": "text"
+        },
+        {
+          "name": "Which Odoo version do you use?",
+          "kind": "text"
+        },
+        {
+          "name": "Does it need to connect to another system?",
+          "kind": "yesno",
+          "hours_low": 16,
+          "hours_high": 40
+        },
+        {
+          "name": "When do you want to go live?",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "System integration",
+      "summary": "Connect Odoo with your shop, bank, courier or accounting tools",
+      "description": "We connect Odoo with other systems such as online shops, accounting tools, couriers and payment services, so data is entered once.",
+      "problem": "typing the same data into two systems",
+      "keywords": "integration, integrate, connector, api, sync, shopify, quickbooks, xero",
+      "base_hours_min": 40,
+      "base_hours_max": 80,
+      "questions": [
+        {
+          "name": "Which systems should be connected?",
+          "kind": "text"
+        },
+        {
+          "name": "Should data flow both ways?",
+          "kind": "yesno",
+          "hours_low": 12,
+          "hours_high": 24
+        },
+        {
+          "name": "When do you want to go live?",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "Support and maintenance",
+      "summary": "Ongoing help, fixes and small changes for your live system",
+      "description": "We look after live systems: we answer user questions, fix problems and make small changes under an agreed support plan.",
+      "problem": "waiting days for help when something breaks",
+      "keywords": "support, maintenance, amc, helpdesk, bug fix",
+      "base_hours_min": 10,
+      "base_hours_max": 20,
+      "questions": [
+        {
+          "name": "Which system needs support?",
+          "kind": "text"
+        },
+        {
+          "name": "How many people use it?",
+          "kind": "number",
+          "hours_low": 0.2,
+          "hours_high": 0.4
+        },
+        {
+          "name": "What problems do you see most often?",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "summary": "Find and fix weak points in your systems and network",
+      "description": "We review your systems for weak points, explain the risks in plain words and help you fix them.",
+      "problem": "not knowing where their systems are exposed",
+      "keywords": "cybersecurity, cyber security, security audit, security testing, penetration test, vapt",
+      "base_hours_min": 30,
+      "base_hours_max": 60,
+      "questions": [
+        {
+          "name": "What would you like reviewed, for example a website, network or application?",
+          "kind": "text"
+        },
+        {
+          "name": "How many systems are included?",
+          "kind": "number",
+          "hours_low": 6,
+          "hours_high": 12
+        },
+        {
+          "name": "When do you want to go live?",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "Jira and Atlassian services",
+      "summary": "Set up Jira and Confluence so teams can plan and track work",
+      "description": "We set up Jira and Confluence, design workflows, move projects across and train your teams.",
+      "problem": "project work scattered across chat and email",
+      "keywords": "jira, confluence, atlassian, jira migration, jira setup",
+      "base_hours_min": 24,
+      "base_hours_max": 48,
+      "questions": [
+        {
+          "name": "How many people will use Jira?",
+          "kind": "number",
+          "hours_low": 0.3,
+          "hours_high": 0.6
+        },
+        {
+          "name": "Are you starting fresh or changing an existing setup?",
+          "kind": "choice",
+          "choices": "Starting fresh, Changing an existing setup"
+        },
+        {
+          "name": "When do you want to go live?",
+          "kind": "text"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "name": "How does a project start?",
+      "other_wordings": "What are the first steps?\nWhat happens after I contact you?\nHow do we get started?",
+      "answer": "We start with a short call to understand what you need. Then we send a written scope and an estimate, and work begins once you agree."
+    },
+    {
+      "name": "How long does an implementation take?",
+      "other_wordings": "How long will the project take?\nWhat is the timeline?\nHow many weeks to go live?",
+      "answer": "It depends on the number of users, modules and how much data moves. After the first call we give you a written plan with dates."
+    },
+    {
+      "name": "Do you train our team?",
+      "other_wordings": "Is training included?\nWill you teach our staff to use it?",
+      "answer": "Yes. We train the people who will use the system before go-live."
+    },
+    {
+      "name": "Do you support us after go-live?",
+      "other_wordings": "What happens after go live?\nIs there support once the project ends?",
+      "answer": "Yes. We can support you after go-live under a separate support plan."
+    },
+    {
+      "name": "Can you work remotely?",
+      "other_wordings": "Do you work with clients in other countries?\nDo you travel to our office?",
+      "answer": "Yes, we work with clients remotely by video call and screen share. Visits can be discussed for each project."
+    },
+    {
+      "name": "How do you keep our data safe?",
+      "other_wordings": "Is my data secure with you?\nWho can see our data?",
+      "answer": "Only the people working on your project get access, and we test on a copy rather than your live system. A colleague can share the details."
+    },
+    {
+      "name": "Are you an official Odoo partner?",
+      "other_wordings": "Is ZivoIT an Odoo partner?\nWhat is your Odoo partner level?\nAre you certified by Odoo?",
+      "answer": "Yes, ZivoIT Technologies is an official Odoo partner at Ready level."
+    },
+    {
+      "name": "Where are you based?",
+      "other_wordings": "Where is your office?\nWhat is your location?\nWhich city are you in?",
+      "answer": "ZivoIT Technologies is based in Cherlapally, Hyderabad, India."
+    },
+    {
+      "name": "How big is your team?",
+      "other_wordings": "How many people work at ZivoIT?\nHow many employees do you have?\nTeam size",
+      "answer": "We have a team of 23 people in India."
+    },
+    {
+      "name": "Which industries do you work with?",
+      "other_wordings": "What industries do you serve?\nDo you have experience in manufacturing?\nDo you work with pharma companies?\nDo you work with distributors or trading companies?",
+      "answer": "We have delivered projects for medical, pharma, manufacturing, distribution, trading and EPC companies."
+    },
+    {
+      "name": "Do you work with ERPs other than Odoo?",
+      "other_wordings": "Do you do SAP?\nDo you work with Zoho or Microsoft Dynamics?\nWhich ERP systems do you know?",
+      "answer": "Yes. Besides Odoo, we work with SAP, Acumatica, Zoho and Microsoft Dynamics."
+    },
+    {
+      "name": "How can I contact you?",
+      "other_wordings": "What is your email address?\nWhat is your website?",
+      "answer": "You can write to info@zivoit.com or visit www.zivoit.com. I can also book a call for you now."
+    },
+    {
+      "name": "Do you have apps on the Odoo App Store?",
+      "other_wordings": "Which Odoo apps have you made?\nDo you sell Odoo apps?",
+      "answer": "Yes, ZivoIT publishes its own apps on the Odoo App Store. Search there for ZivoIT."
+    }
+  ],
+  "proofs": [
+    {
+      "name": "Dynolt Technologies: Odoo 19",
+      "client_name": "Dynolt Technologies",
+      "result": "completed an Odoo 19 implementation that is now live, over about 7 months",
+      "services": [
+        "Odoo implementation"
+      ]
+    },
+    {
+      "name": "Endosys Technologies: ERP project",
+      "client_name": "Endosys Technologies",
+      "result": "delivered a project over about 8 months",
+      "services": [
+        "Odoo implementation"
+      ]
+    },
+    {
+      "name": "Zunax Energy: Odoo 18",
+      "client_name": "Zunax Energy",
+      "result": "are improving an Odoo 18 system in an ongoing engagement",
+      "services": [
+        "Custom module development",
+        "Support and maintenance"
+      ]
+    }
+  ],
+  "pronunciations": [
+    {
+      "word": "ZivoIT",
+      "heard_as": "zero it, zivo it, zevo it, xivo it, zebo it",
+      "say_as": "Zee-vo I T"
+    },
+    {
+      "word": "Odoo",
+      "heard_as": "oh do, o do, udu, odo",
+      "say_as": "Oh-doo"
+    }
+  ]
+}

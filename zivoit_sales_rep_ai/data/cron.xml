@@ -1,0 +1,28 @@
+<odoo>
+    <data noupdate="1">
+        <record id="cron_new_leads" model="ir.cron">
+            <field name="name">Sales Rep AI: score and answer new leads</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="state">code</field>
+            <field name="code">model._sr_cron_new_leads()</field>
+            <field name="interval_number">3</field>
+            <field name="interval_type">minutes</field>
+        </record>
+        <record id="cron_followups" model="ir.cron">
+            <field name="name">Sales Rep AI: draft follow-ups</field>
+            <field name="model_id" ref="model_sales_rep_outreach"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_followups()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+        <record id="cron_feeds" model="ir.cron">
+            <field name="name">Sales Rep AI: check signal sources</field>
+            <field name="model_id" ref="model_sales_rep_feed"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_run()</field>
+            <field name="interval_number">2</field>
+            <field name="interval_type">hours</field>
+        </record>
+    </data>
+</odoo>

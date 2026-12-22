@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="zivoit_sales_rep_ai.OutreachCard">
+        <div class="zsr_card">
+            <button class="zsr_card_head" t-on-click="() => this.toggleCard(card)" t-att-aria-expanded="card.open ? 'true' : 'false'">
+                <i t-attf-class="fa fa-fw {{ channelIcon(card) }}"/>
+                <span class="zsr_card_text"><b t-out="card.title"/><small t-out="card.subtitle"/></span>
+                <i t-attf-class="fa fa-chevron-{{ card.open ? 'up' : 'down' }}"/>
+            </button>
+            <div t-if="card.open" class="zsr_card_body">
+                <p class="zsr_body_text" t-out="card.body"/>
+                <p t-if="card.gate" t-att-class="card.blocked ? 'zsr_gate zsr_gate_block' : 'zsr_gate'" t-out="card.gate"/>
+            </div>
+            <div class="zsr_card_actions" t-if="card.state === 'to_approve' or card.state === 'draft' or card.state === 'failed' or card.state === 'ready'">
+                <button t-if="state.data.manager and !card.blocked and card.state !== 'ready'" class="btn btn-primary btn-sm" t-on-click="() => this.approve(card)" t-out="card.channel === 'email' ? 'Approve and send' : 'Approve'"/>
+                <span t-if="card.state === 'failed' and !card.blocked" class="zsr_blocked">Not sent</span>
+                <span t-if="card.blocked" class="zsr_blocked"><i class="fa fa-ban"/> A rule is not met</span>
+                <button class="btn btn-link btn-sm" t-on-click="() => this.openRecord(card)">Open</button>
+            </div>
+            <div t-elif="card.state" class="zsr_card_actions"><span class="zsr_state" t-out="card.state"/><button class="btn btn-link btn-sm" t-on-click="() => this.openRecord(card)">Open</button></div>
+        </div>
+    </t>
+
+    <t t-name="zivoit_sales_rep_ai.Console">
+        <div class="zsr">
+            <div t-if="!state.data.agent" class="zsr_empty">
+                <h1>Meet your AI sales rep</h1>
+                <p>Give it a name and choose whose calendar it books into.</p>
+                <button t-if="state.data.manager" class="btn btn-primary btn-lg" t-on-click="openSettings">Create sales rep</button>
+                <p t-else="">Ask your Sales Rep AI manager to set it up.</p>
+            </div>
+            <div t-else="" class="zsr_grid">
+                <main class="zsr_main">
+                    <div class="zsr_tiles">
+                        <button t-foreach="state.data.tiles" t-as="tile" t-key="tile.key" class="zsr_tile" t-att-disabled="!tile.ask" t-on-click="() => this.ask(tile.ask)">
+                            <strong t-out="tile.value"/><span t-out="tile.label"/>
+                        </button>
+                    </div>
+                    <div class="zsr_log" t-ref="log" aria-live="polite">
+                        <div t-if="!state.lines.length" class="zsr_hello">
+                            <h1>Hello <t t-out="state.data.user"/>. What do you want to know?</h1>
+                            <div class="zsr_chips">
+                                <button t-foreach="suggestions" t-as="text" t-key="text_index" class="zsr_chip" t-on-click="() => this.ask(text)" t-out="text"/>
+                            </div>
+                        </div>
+                        <t t-foreach="state.lines" t-as="line" t-key="line.id">
+                            <div t-attf-class="zsr_line zsr_{{ line.who }}">
+                                <p t-out="line.text"/>
+                                <t t-foreach="line.cards or []" t-as="card" t-key="card.model + card.id">
+                                    <t t-if="card.type === 'outreach'" t-call="zivoit_sales_rep_ai.OutreachCard"/>
+                                    <button t-else="" class="zsr_card zsr_card_link" t-on-click="() => this.openRecord(card)">
+                                        <span class="zsr_card_text"><b t-out="card.title"/><small t-out="card.subtitle"/><small t-if="card.note" t-out="card.note"/></span>
+                                        <span t-if="card.score !== undefined" class="zsr_score" title="Fit score out of 100" t-out="card.score"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="zsr_talk">
+                        <button t-attf-class="zsr_mic zsr_mic_{{ state.phase }}" t-on-click="toggleMic" t-att-aria-label="status" t-att-disabled="state.phase === 'thinking'">
+                            <i t-attf-class="fa {{ state.phase === 'speaking' ? 'fa-volume-up' : 'fa-microphone' }}"/>
+                        </button>
+                        <form class="zsr_form" t-on-submit.prevent="onSubmit">
+                            <span class="zsr_status" t-out="status"/>
+                            <div class="zsr_input">
+                                <input t-ref="input" type="text" maxlength="500" t-model="state.text" aria-label="Type a question" placeholder="Or type a question"/>
+                                <button type="submit" class="btn btn-primary" t-att-disabled="!state.text.trim()">Ask</button>
+                                <button type="button" class="btn btn-light" t-on-click="toggleMute" t-att-aria-label="state.mute ? 'Turn voice on' : 'Turn voice off'" t-att-title="state.mute ? 'Turn voice on' : 'Turn voice off'"><i t-attf-class="fa {{ state.mute ? 'fa-volume-off' : 'fa-volume-up' }}"/></button>
+                            </div>
+                        </form>
+                    </div>
+                </main>
+                <aside class="zsr_side">
+                    <section t-if="state.data.setup.length">
+                        <h2>Finish setup</h2>
+                        <button t-foreach="state.data.setup" t-as="step" t-key="step.action" class="zsr_step" t-att-class="{zsr_done: step.done}" t-on-click="() => this.openSetup(step)">
+                            <i t-attf-class="fa {{ step.done ? 'fa-check-circle' : 'fa-circle-o' }}"/><span t-out="step.label"/>
+                        </button>
+                    </section>
+                    <section>
+                        <h2>Waiting for approval</h2>
+                        <p t-if="!state.data.waiting.length" class="zsr_none">Nothing is waiting.</p>
+                        <t t-foreach="state.data.waiting" t-as="card" t-key="card.id" t-call="zivoit_sales_rep_ai.OutreachCard"/>
+                    </section>
+                    <section t-if="state.data.ready.length">
+                        <h2>Yours to do</h2>
+                        <t t-foreach="state.data.ready" t-as="card" t-key="card.id" t-call="zivoit_sales_rep_ai.OutreachCard"/>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,64 @@
+<odoo>
+    <data noupdate="1">
+        <record id="rule_in_call" model="sales.rep.country.rule">
+            <field name="name">India: calls by a person</field>
+            <field name="channel">human_call</field>
+            <field name="country_ids" eval="[(4, ref('base.in'))]"/>
+            <field name="needs_permission" eval="False"/>
+            <field name="note">India: promotional calls must use a 140-series number and respect Do Not Disturb.</field>
+            <field name="source_url">https://trai.gov.in/sites/default/files/2026-07/PR_No91of2026.pdf</field>
+        </record>
+        <record id="rule_in_email" model="sales.rep.country.rule">
+            <field name="name">India: email</field>
+            <field name="channel">email</field>
+            <field name="country_ids" eval="[(4, ref('base.in'))]"/>
+            <field name="needs_permission" eval="False"/>
+            <field name="note">India: confirm the email rules with your lawyer before regular outreach.</field>
+        </record>
+        <record id="rule_us_call" model="sales.rep.country.rule">
+            <field name="name">United States: calls by a person</field>
+            <field name="channel">human_call</field>
+            <field name="country_ids" eval="[(4, ref('base.us'))]"/>
+            <field name="needs_permission" eval="False"/>
+            <field name="note">US: call business lines only, 8 am to 9 pm local time. Some states are stricter.</field>
+            <field name="source_url">https://skipcall.io/en/blog/tcpa-rule-changes-november-2026.md</field>
+        </record>
+        <record id="rule_us_email" model="sales.rep.country.rule">
+            <field name="name">United States: email</field>
+            <field name="channel">email</field>
+            <field name="country_ids" eval="[(4, ref('base.us'))]"/>
+            <field name="needs_permission" eval="False"/>
+            <field name="note">US: every message must carry your address and a way to stop. Confirm the details with your lawyer.</field>
+        </record>
+        <record id="rule_uk_call" model="sales.rep.country.rule">
+            <field name="name">United Kingdom: calls by a person</field>
+            <field name="channel">human_call</field>
+            <field name="country_ids" eval="[(4, ref('base.uk'))]"/>
+            <field name="needs_permission" eval="False"/>
+            <field name="note">UK: check the number against the TPS and CTPS no-call lists first.</field>
+            <field name="source_url">https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/</field>
+        </record>
+        <record id="rule_uk_email" model="sales.rep.country.rule">
+            <field name="name">United Kingdom: email to companies</field>
+            <field name="channel">email</field>
+            <field name="country_ids" eval="[(4, ref('base.uk'))]"/>
+            <field name="needs_permission" eval="False"/>
+            <field name="note">UK: companies only. Sole traders and some partnerships need consent.</field>
+            <field name="source_url">https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/</field>
+        </record>
+        <record id="rule_eu_call" model="sales.rep.country.rule">
+            <field name="name">European Union: calls by a person</field>
+            <field name="channel">human_call</field>
+            <field name="country_ids" eval="[(4, ref('base.at')), (4, ref('base.be')), (4, ref('base.bg')), (4, ref('base.hr')), (4, ref('base.cy')), (4, ref('base.cz')), (4, ref('base.dk')), (4, ref('base.ee')), (4, ref('base.fi')), (4, ref('base.fr')), (4, ref('base.de')), (4, ref('base.gr')), (4, ref('base.hu')), (4, ref('base.ie')), (4, ref('base.it')), (4, ref('base.lv')), (4, ref('base.lt')), (4, ref('base.lu')), (4, ref('base.mt')), (4, ref('base.nl')), (4, ref('base.pl')), (4, ref('base.pt')), (4, ref('base.ro')), (4, ref('base.sk')), (4, ref('base.si')), (4, ref('base.es')), (4, ref('base.se'))]"/>
+            <field name="needs_permission" eval="True"/>
+            <field name="note">Rules differ by country, so this starts with the strict setting.</field>
+        </record>
+        <record id="rule_eu_email" model="sales.rep.country.rule">
+            <field name="name">European Union: email</field>
+            <field name="channel">email</field>
+            <field name="country_ids" eval="[(4, ref('base.at')), (4, ref('base.be')), (4, ref('base.bg')), (4, ref('base.hr')), (4, ref('base.cy')), (4, ref('base.cz')), (4, ref('base.dk')), (4, ref('base.ee')), (4, ref('base.fi')), (4, ref('base.fr')), (4, ref('base.de')), (4, ref('base.gr')), (4, ref('base.hu')), (4, ref('base.ie')), (4, ref('base.it')), (4, ref('base.lv')), (4, ref('base.lt')), (4, ref('base.lu')), (4, ref('base.mt')), (4, ref('base.nl')), (4, ref('base.pl')), (4, ref('base.pt')), (4, ref('base.ro')), (4, ref('base.sk')), (4, ref('base.si')), (4, ref('base.es')), (4, ref('base.se'))]"/>
+            <field name="needs_permission" eval="True"/>
+            <field name="note">Rules differ by country, so this starts with the strict setting.</field>
+        </record>
+    </data>
+</odoo>

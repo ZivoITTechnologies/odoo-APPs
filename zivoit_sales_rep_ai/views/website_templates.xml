@@ -1,0 +1,25 @@
+<odoo>
+    <template id="widget" inherit_id="website.layout" name="Sales Rep AI widget">
+        <xpath expr="//div[@id='wrapwrap']" position="after">
+            <t t-if="not editable and website">
+                <t t-set="sr_agent" t-value="request.env['sales.rep.agent'].sudo()._get_agent(website.company_id)"/>
+                <div t-if="sr_agent and sr_agent.widget_enabled" id="zsr_widget" class="d-print-none" t-att-data-name="sr_agent.name" t-att-data-business="sr_agent.business_name" t-att-data-language="sr_agent.language"/>
+            </t>
+        </xpath>
+    </template>
+    <template id="stop_page" name="Stop emails">
+        <t t-call="website.layout">
+            <div class="container py-5" style="max-width: 560px">
+                <t t-if="done">
+                    <h1 class="h3">You won't hear from us again</h1>
+                    <p><t t-out="business"/> has added you to its do-not-contact list for email, calls and LinkedIn.</p>
+                </t>
+                <form t-else="" method="post">
+                    <h1 class="h3">Stop messages from <t t-out="business"/>?</h1>
+                    <p>This stops email, calls and LinkedIn messages.</p>
+                    <button type="submit" class="btn btn-primary">Stop contacting me</button>
+                </form>
+            </div>
+        </t>
+    </template>
+</odoo>
