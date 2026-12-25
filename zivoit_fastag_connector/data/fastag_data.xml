@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="service_type_toll" model="fleet.service.type">
+        <field name="name">FASTag Toll</field>
+        <field name="category">service</field>
+    </record>
+
+    <record id="alert_duplicate" model="zivoit.fastag.alert.type">
+        <field name="name">Charged twice</field>
+        <field name="code">duplicate</field>
+        <field name="color">1</field>
+        <field name="sequence">1</field>
+        <field name="description">Same vehicle, plaza and amount within a few minutes.</field>
+    </record>
+    <record id="alert_overcharge" model="zivoit.fastag.alert.type">
+        <field name="name">Above known rate</field>
+        <field name="code">overcharge</field>
+        <field name="color">2</field>
+        <field name="sequence">2</field>
+        <field name="description">The toll is higher than the plaza rate for the class of the tag.</field>
+    </record>
+    <record id="alert_class" model="zivoit.fastag.alert.type">
+        <field name="name">Wrong vehicle class</field>
+        <field name="code">class</field>
+        <field name="color">9</field>
+        <field name="sequence">3</field>
+        <field name="description">The plaza charged another vehicle class than the class of the tag.</field>
+    </record>
+    <record id="alert_speed" model="zivoit.fastag.alert.type">
+        <field name="name">Impossible journey</field>
+        <field name="code">speed</field>
+        <field name="color">5</field>
+        <field name="sequence">4</field>
+        <field name="description">Two plazas too far apart for the time between the crossings.</field>
+    </record>
+    <record id="alert_off_trip" model="zivoit.fastag.alert.type">
+        <field name="name">Outside a trip</field>
+        <field name="code">off_trip</field>
+        <field name="color">3</field>
+        <field name="sequence">5</field>
+        <field name="description">The vehicle crossed a plaza while it was not on a trip.</field>
+    </record>
+    <record id="alert_unmatched" model="zivoit.fastag.alert.type">
+        <field name="name">Unknown vehicle</field>
+        <field name="code">unmatched</field>
+        <field name="color">4</field>
+        <field name="sequence">6</field>
+        <field name="description">No tag and no vehicle of the fleet matches the crossing.</field>
+    </record>
+
+    <data noupdate="1">
+        <record id="sequence_trip" model="ir.sequence">
+            <field name="name">FASTag Trip</field>
+            <field name="code">zivoit.fastag.trip</field>
+            <field name="prefix">TRIP/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="sequence_dispute" model="ir.sequence">
+            <field name="name">FASTag Dispute</field>
+            <field name="code">zivoit.fastag.dispute</field>
+            <field name="prefix">DSP/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="product_toll" model="product.product">
+            <field name="name">Toll Charges</field>
+            <field name="default_code">TOLL</field>
+            <field name="type">service</field>
+            <field name="list_price">0</field>
+            <field name="purchase_ok" eval="False"/>
+            <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        </record>
+        <record id="cron_sync" model="ir.cron">
+            <field name="name">FASTag: synchronise transactions and balances</field>
+            <field name="model_id" ref="model_zivoit_fastag_account"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_sync()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+        <record id="cron_daily" model="ir.cron">
+            <field name="name">FASTag: balances, dispute deadlines and journal entries</field>
+            <field name="model_id" ref="model_zivoit_fastag_account"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_daily()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>

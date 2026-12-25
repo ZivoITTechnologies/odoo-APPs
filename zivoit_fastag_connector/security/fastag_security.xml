@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_fastag" model="res.groups.privilege">
+        <field name="name">FASTag</field>
+        <field name="sequence">18</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+    <record id="group_user" model="res.groups">
+        <field name="name">User: Tolls, trips and disputes</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_fastag"/>
+        <field name="implied_ids" eval="[(4, ref('fleet.fleet_group_user'))]"/>
+    </record>
+    <record id="group_manager" model="res.groups">
+        <field name="name">Administrator: Accounts and API keys</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_fastag"/>
+        <field name="implied_ids" eval="[(4, ref('group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="rule_account_company" model="ir.rule">
+            <field name="name">FASTag account: multi-company</field>
+            <field name="model_id" ref="model_zivoit_fastag_account"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_tag_company" model="ir.rule">
+            <field name="name">FASTag: multi-company</field>
+            <field name="model_id" ref="model_zivoit_fastag_tag"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_transaction_company" model="ir.rule">
+            <field name="name">FASTag transaction: multi-company</field>
+            <field name="model_id" ref="model_zivoit_fastag_transaction"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_dispute_company" model="ir.rule">
+            <field name="name">FASTag dispute: multi-company</field>
+            <field name="model_id" ref="model_zivoit_fastag_dispute"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_trip_company" model="ir.rule">
+            <field name="name">FASTag trip: multi-company</field>
+            <field name="model_id" ref="model_zivoit_fastag_trip"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_log_company" model="ir.rule">
+            <field name="name">FASTag sync log: multi-company</field>
+            <field name="model_id" ref="model_zivoit_fastag_sync_log"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

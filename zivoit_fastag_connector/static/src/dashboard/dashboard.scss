@@ -1,0 +1,67 @@
+.o_fastag_dashboard {
+    overflow: auto;
+
+    .o_fastag_tiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 1rem;
+    }
+
+    .o_fastag_tile,
+    .o_fastag_card {
+        background-color: $o-view-background-color;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        color: $body-color;
+    }
+
+    .o_fastag_tile {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 14px 16px;
+        text-align: start;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $o-brand-primary;
+        }
+    }
+
+    .o_fastag_value {
+        font-size: 1.65rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .o_fastag_label,
+    .o_fastag_hint {
+        color: $text-muted;
+        font-size: 0.85rem;
+    }
+
+    .o_fastag_hint.o_fastag_warn,
+    .o_fastag_warn {
+        color: map-get($theme-colors, "danger");
+    }
+
+    .o_fastag_card {
+        height: 100%;
+        padding: 16px;
+
+        h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        tbody tr[class],
+        tbody tr {
+            cursor: pointer;
+        }
+    }
+
+    .o_fastag_chart {
+        height: 280px;
+        position: relative;
+    }
+}

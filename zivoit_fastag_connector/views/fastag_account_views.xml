@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_kanban" model="ir.ui.view">
+        <field name="name">zivoit.fastag.account.kanban</field>
+        <field name="model">zivoit.fastag.account</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="currency_id"/>
+                <field name="provider"/>
+                <field name="is_low"/>
+                <field name="daily_spend"/>
+                <field name="review_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between mb-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="state" widget="label_selection" options="{'classes': {'draft': 'default', 'connected': 'success', 'error': 'danger'}}" invisible="provider == 'file'"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Wallet balance</span>
+                            <span t-att-class="record.is_low.raw_value ? 'fw-bold text-danger' : 'fw-bold'"><field name="wallet_total"/></span>
+                        </div>
+                        <div class="d-flex justify-content-between" t-if="record.daily_spend.raw_value">
+                            <span>Days left</span><field name="days_left"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Suggested recharge</span><field name="suggested_recharge"/>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>FASTags</span><field name="tag_count"/>
+                        </div>
+                        <footer class="pt-2">
+                            <button name="action_sync" type="object" class="btn btn-primary btn-sm me-1" invisible="provider == 'file'">Sync Now</button>
+                            <button name="action_import_statement" type="object" class="btn btn-secondary btn-sm me-1">Import Statement</button>
+                            <button name="action_view_transactions" type="object" class="btn btn-link btn-sm" context="{'to_review': 1}" t-if="record.review_count.raw_value"><field name="review_count"/> to review</button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_account_list" model="ir.ui.view">
+        <field name="name">zivoit.fastag.account.list</field>
+        <field name="model">zivoit.fastag.account</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_low">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="issuer_id"/>
+                <field name="provider"/>
+                <field name="tag_count" string="FASTags"/>
+                <field name="wallet_total"/>
+                <field name="days_left"/>
+                <field name="suggested_recharge"/>
+                <field name="last_sync"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'" decoration-danger="state == 'error'" invisible="provider == 'file'"/>
+                <field name="is_low" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_form" model="ir.ui.view">
+        <field name="name">zivoit.fastag.account.form</field>
+        <field name="model">zivoit.fastag.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_sync" type="object" string="Sync Now" class="btn-primary" invisible="provider == 'file'"/>
+                    <button name="action_import_statement" type="object" string="Import Statement" class="btn-primary" invisible="provider != 'file'"/>
+                    <button name="action_import_statement" type="object" string="Import Statement" invisible="provider == 'file'"/>
+                    <button name="action_test_connection" type="object" string="Test Connection" invisible="provider == 'file'" groups="zivoit_fastag_connector.group_manager"/>
+                    <button name="action_post_entries" type="object" string="Post to Accounting" invisible="not unposted_count" groups="account.group_account_invoice"/>
+                    <field name="state" widget="statusbar" invisible="provider == 'file'"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not last_error"><field name="last_error" readonly="1"/></div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not is_low">
+                    The wallet is below its limit. Suggested recharge: <field name="suggested_recharge" class="fw-bold oe_inline"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-road">
+                            <field name="transaction_count" widget="statinfo" string="Transactions"/>
+                        </button>
+                        <button name="action_view_transactions" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" context="{'to_review': 1}" invisible="not review_count">
+                            <field name="review_count" widget="statinfo" string="To Review"/>
+                        </button>
+                        <button name="action_view_tags" type="object" class="oe_stat_button" icon="fa-tags">
+                            <field name="tag_count" widget="statinfo" string="FASTags"/>
+                        </button>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="unposted_count" invisible="1"/>
+                    <field name="is_low" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Fleet wallet, main branch"/></h1>
+                    </div>
+                    <group>
+                        <group string="Account">
+                            <field name="issuer_id"/>
+                            <field name="provider"/>
+                            <field name="user_id"/>
+                            <field name="tz"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Wallet">
+                            <field name="balance_mode"/>
+                            <field name="balance" invisible="balance_mode == 'tag'"/>
+                            <field name="wallet_total" invisible="balance_mode != 'tag'"/>
+                            <field name="balance_date" invisible="balance_mode == 'tag'"/>
+                            <field name="min_balance" invisible="balance_mode == 'tag'"/>
+                            <field name="low_tag_count" invisible="balance_mode != 'tag'"/>
+                            <field name="daily_spend"/>
+                            <field name="days_left" invisible="not daily_spend"/>
+                            <field name="target_days"/>
+                            <field name="suggested_recharge"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="API Connection" name="api" invisible="provider == 'file'" groups="zivoit_fastag_connector.group_manager">
+                            <group>
+                                <group string="Credentials">
+                                    <field name="auth_type"/>
+                                    <field name="api_key_header" invisible="auth_type != 'header'" required="auth_type == 'header' and provider != 'file'"/>
+                                    <field name="api_key" password="True" invisible="auth_type not in ('bearer', 'header')"/>
+                                    <field name="api_username" invisible="auth_type != 'basic'"/>
+                                    <field name="api_password" password="True" invisible="auth_type != 'basic'"/>
+                                    <field name="api_headers" placeholder='{"X-Client-Id": "123"}'/>
+                                </group>
+                                <group string="Schedule">
+                                    <field name="auto_sync"/>
+                                    <field name="sync_hours" invisible="not auto_sync"/>
+                                    <field name="overlap_days"/>
+                                    <field name="last_sync"/>
+                                </group>
+                                <group string="Transactions Request">
+                                    <field name="api_method"/>
+                                    <field name="api_url" placeholder="https://api.example.com/fastag/transactions"/>
+                                    <field name="request_mode"/>
+                                    <field name="api_body"/>
+                                    <field name="api_date_format"/>
+                                    <field name="page_size"/>
+                                </group>
+                                <group string="Balance Request">
+                                    <field name="balance_url" placeholder="Leave empty when the provider has no balance service"/>
+                                    <field name="balance_body" invisible="not balance_url"/>
+                                    <field name="path_balance" invisible="not balance_url" placeholder="data.balance"/>
+                                    <field name="path_tag_status" invisible="not balance_url" placeholder="data.tag_status"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Response Mapping" name="mapping" groups="zivoit_fastag_connector.group_manager">
+                            <p class="text-muted">Write the key of the provider answer for each value. Use dots for nested keys, for example <code>plaza.name</code>. The same keys are used for webhooks.</p>
+                            <group>
+                                <group>
+                                    <field name="path_rows"/>
+                                    <field name="map_reference"/>
+                                    <field name="map_date"/>
+                                    <field name="map_amount"/>
+                                    <field name="map_vehicle_number"/>
+                                    <field name="map_tag_number"/>
+                                    <field name="map_type"/>
+                                    <field name="map_status"/>
+                                </group>
+                                <group>
+                                    <field name="map_plaza_name"/>
+                                    <field name="map_plaza_code"/>
+                                    <field name="map_vehicle_class"/>
+                                    <field name="map_lane"/>
+                                    <field name="map_closing_balance"/>
+                                    <field name="skip_statuses"/>
+                                    <field name="reversed_statuses"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Webhook" name="webhook" groups="zivoit_fastag_connector.group_manager">
+                            <group>
+                                <group>
+                                    <field name="webhook_enabled"/>
+                                    <field name="webhook_secret" password="True" invisible="not webhook_enabled"/>
+                                    <field name="webhook_header" invisible="not webhook_enabled"/>
+                                </group>
+                            </group>
+                            <group invisible="not webhook_enabled">
+                                <field name="webhook_url" widget="CopyClipboardChar"/>
+                            </group>
+                            <button name="action_new_webhook_token" type="object" string="Create a New Address" class="btn-secondary" invisible="not webhook_enabled" confirm="The current address will stop working. Continue?"/>
+                        </page>
+                        <page string="Accounting" name="accounting">
+                            <group>
+                                <group string="Accounts">
+                                    <field name="journal_id"/>
+                                    <field name="wallet_account_id"/>
+                                    <field name="expense_account_id"/>
+                                    <field name="recharge_account_id"/>
+                                </group>
+                                <group string="Posting">
+                                    <field name="entry_period"/>
+                                    <field name="auto_post"/>
+                                    <field name="service_log_mode"/>
+                                </group>
+                            </group>
+                            <button name="action_create_default_accounts" type="object" string="Create Missing Accounts" class="btn-secondary" invisible="journal_id and wallet_account_id and expense_account_id and recharge_account_id" groups="account.group_account_manager"/>
+                        </page>
+                        <page string="Sync Logs" name="logs">
+                            <field name="log_ids" readonly="1">
+                                <list decoration-danger="state == 'failed'" decoration-warning="state == 'partial'" limit="20">
+                                    <field name="date"/><field name="source"/><field name="state" widget="badge" decoration-success="state == 'success'" decoration-warning="state == 'partial'" decoration-danger="state == 'failed'"/>
+                                    <field name="received"/><field name="created"/><field name="known"/><field name="errors"/><field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_search" model="ir.ui.view">
+        <field name="name">zivoit.fastag.account.search</field>
+        <field name="model">zivoit.fastag.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="issuer_id"/>
+                <filter string="With Error" name="error" domain="[('state', '=', 'error')]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fastag_account" model="ir.actions.act_window">
+        <field name="name">FASTag Accounts</field>
+        <field name="res_model">zivoit.fastag.account</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first FASTag account</p>
+            <p>Create one account for each issuer bank or fleet wallet.</p>
+        </field>
+    </record>
+</odoo>

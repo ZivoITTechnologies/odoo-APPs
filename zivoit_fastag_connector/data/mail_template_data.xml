@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_dispute" model="mail.template">
+        <field name="name">FASTag: toll dispute to the issuer</field>
+        <field name="model_id" ref="model_zivoit_fastag_dispute"/>
+        <field name="subject">Toll dispute {{ object.name }}: {{ object.vehicle_id.license_plate or '' }} at {{ object.plaza_id.name or 'toll plaza' }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="partner_to">{{ object.issuer_id.id or '' }}</field>
+        <field name="report_template_ids" eval="[(4, ref('action_report_dispute'))]"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear FASTag support team,</p>
+    <p>Please review the toll deduction below and refund the disputed amount. The full details are in the attached letter.</p>
+    <ul>
+        <li>Transaction: <t t-out="object.transaction_id.reference or ''"/></li>
+        <li>Vehicle: <t t-out="object.vehicle_id.license_plate or ''"/></li>
+        <li>Toll plaza: <t t-out="object.plaza_id.name or ''"/></li>
+        <li>Date and time: <t t-out="format_datetime(object.transaction_date, tz=object.account_id.tz, dt_format='dd MMM yyyy HH:mm')"/></li>
+        <li>Amount claimed: <t t-out="format_amount(object.amount_claimed, object.currency_id)"/></li>
+    </ul>
+    <p>Please reply with the ticket number of this complaint.</p>
+    <p>Regards,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+</odoo>

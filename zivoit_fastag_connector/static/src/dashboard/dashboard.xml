@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="zivoit_fastag_connector.Dashboard">
+        <Layout display="{ controlPanel: {} }" className="'o_fastag_dashboard'">
+            <t t-set="data" t-value="state.data"/>
+            <div class="p-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="mb-0">Toll overview</h2>
+                    <div class="d-flex gap-2">
+                        <div class="btn-group" role="group" aria-label="Period">
+                            <button t-foreach="periods" t-as="period" t-key="period.days" type="button"
+                                class="btn" t-att-class="state.days === period.days ? 'btn-primary' : 'btn-secondary'"
+                                t-on-click="() => this.load(period.days)" t-out="period.label"/>
+                        </div>
+                        <button type="button" class="btn btn-secondary" t-on-click="importStatement">Import Statement</button>
+                    </div>
+                </div>
+
+                <div class="o_fastag_tiles mb-3">
+                    <button type="button" class="o_fastag_tile" t-on-click="() => this.openCosts()">
+                        <span class="o_fastag_label">Net toll cost</span>
+                        <span class="o_fastag_value" t-out="money(data.spend, true)"/>
+                        <span class="o_fastag_hint">
+                            <t t-if="data.change === null">No earlier period to compare</t>
+                            <t t-elif="data.change > 0"><t t-out="data.change"/>% more than the previous period</t>
+                            <t t-else=""><t t-out="Math.abs(data.change)"/>% less than the previous period</t>
+                        </span>
+                    </button>
+                    <button type="button" class="o_fastag_tile" t-on-click="() => this.openCosts([['type', '=', 'toll']])">
+                        <span class="o_fastag_label">Crossings</span>
+                        <span class="o_fastag_value" t-out="data.crossings"/>
+                        <span class="o_fastag_hint"><t t-out="money(data.average)"/> on average</span>
+                    </button>
+                    <button type="button" class="o_fastag_tile" t-on-click="openAccounts">
+                        <span class="o_fastag_label">Wallet balance</span>
+                        <span class="o_fastag_value" t-out="money(data.wallet, true)"/>
+                        <span class="o_fastag_hint" t-att-class="{ 'o_fastag_warn': data.low_wallets }">
+                            <t t-if="data.low_wallets"><i class="fa fa-exclamation-triangle me-1"/><t t-out="data.low_wallets"/> below the limit</t>
+                            <t t-else="">All wallets above the limit</t>
+                        </span>
+                    </button>
+                    <button type="button" class="o_fastag_tile" t-on-click="() => this.openReview()">
+                        <span class="o_fastag_label">Tolls to review</span>
+                        <span class="o_fastag_value" t-out="data.to_review"/>
+                        <span class="o_fastag_hint"><t t-out="money(data.at_risk)"/> in question</span>
+                    </button>
+                    <button type="button" class="o_fastag_tile" t-on-click="openRefunds">
+                        <span class="o_fastag_label">Refunds received</span>
+                        <span class="o_fastag_value" t-out="money(data.refunds, true)"/>
+                        <span class="o_fastag_hint"><t t-out="data.refund_count"/> refunds</span>
+                    </button>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-xl-7">
+                        <section class="o_fastag_card">
+                            <h3>Net toll cost over time</h3>
+                            <div class="o_fastag_chart"><canvas t-ref="trend" role="img" aria-label="Net toll cost over time"/></div>
+                        </section>
+                    </div>
+                    <div class="col-12 col-xl-5">
+                        <section class="o_fastag_card">
+                            <h3>Vehicles with the highest toll</h3>
+                            <div t-if="data.vehicles.length" class="o_fastag_chart"><canvas t-ref="vehicles" role="img" aria-label="Vehicles with the highest toll"/></div>
+                            <p t-else="" class="text-muted">No toll in this period.</p>
+                        </section>
+                    </div>
+                    <div class="col-12 col-xl-4">
+                        <section class="o_fastag_card">
+                            <h3>Wallets</h3>
+                            <table class="table table-sm mb-0">
+                                <thead><tr><th>Account</th><th class="text-end">Balance</th><th class="text-end">Days left</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="data.accounts" t-as="account" t-key="account.id" t-on-click="() => this.openAccount(account.id)">
+                                        <td><t t-out="account.name"/><i t-if="account.low" class="fa fa-exclamation-triangle o_fastag_warn ms-2" title="Low balance"/></td>
+                                        <td class="text-end" t-out="money(account.balance)"/>
+                                        <td class="text-end" t-out="account.days_left === null ? '-' : account.days_left"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                    <div class="col-12 col-xl-4">
+                        <section class="o_fastag_card">
+                            <h3>Why tolls need a review</h3>
+                            <table class="table table-sm mb-0">
+                                <thead><tr><th>Alert</th><th class="text-end">Tolls</th><th class="text-end">In question</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="data.alerts" t-as="alert" t-key="alert.id" t-on-click="() => this.openReview(alert.id)">
+                                        <td t-out="alert.name"/><td class="text-end" t-out="alert.count"/><td class="text-end" t-out="money(alert.amount)"/>
+                                    </tr>
+                                    <tr t-if="!data.alerts.length"><td colspan="3" class="text-muted">Nothing to review.</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                    <div class="col-12 col-xl-4">
+                        <section class="o_fastag_card">
+                            <h3>Most expensive plazas</h3>
+                            <table class="table table-sm mb-0">
+                                <thead><tr><th>Toll plaza</th><th class="text-end">Crossings</th><th class="text-end">Toll</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="data.plazas" t-as="plaza" t-key="plaza.id" t-on-click="() => this.openPlaza(plaza.id)">
+                                        <td t-out="plaza.name"/><td class="text-end" t-out="plaza.count"/><td class="text-end" t-out="money(plaza.amount)"/>
+                                    </tr>
+                                    <tr t-if="!data.plazas.length"><td colspan="3" class="text-muted">No toll in this period.</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </Layout>
+    </t>
+</templates>

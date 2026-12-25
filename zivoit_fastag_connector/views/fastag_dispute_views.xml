@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dispute_list" model="ir.ui.view">
+        <field name="name">zivoit.fastag.dispute.list</field>
+        <field name="model">zivoit.fastag.dispute</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_urgent">
+                <field name="name"/><field name="vehicle_id"/><field name="plaza_id"/><field name="transaction_date"/>
+                <field name="reason"/><field name="amount_claimed" sum="Claimed"/><field name="amount_refunded" sum="Refunded"/>
+                <field name="deadline"/><field name="issuer_ticket"/>
+                <field name="state" widget="badge" decoration-info="state == 'raised'" decoration-success="state == 'refunded'" decoration-danger="state == 'rejected'" decoration-muted="state == 'cancelled'"/>
+                <field name="is_urgent" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_dispute_form" model="ir.ui.view">
+        <field name="name">zivoit.fastag.dispute.form</field>
+        <field name="model">zivoit.fastag.dispute</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send_letter" type="object" string="Send by Email" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_send_letter" type="object" string="Send Reminder" invisible="state != 'raised'"/>
+                    <button name="action_print_letter" type="object" string="Print Letter"/>
+                    <button name="action_raise" type="object" string="Mark as Sent" invisible="state != 'draft'"/>
+                    <button name="action_reject" type="object" string="Rejected by Issuer" invisible="state != 'raised'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'raised')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,raised,refunded"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not is_urgent">
+                    Send this dispute before <field name="deadline" class="oe_inline fw-bold" readonly="1"/>. Issuers can decline late claims.
+                </div>
+                <sheet>
+                    <field name="is_urgent" invisible="1"/><field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Transaction">
+                            <field name="transaction_id" readonly="state != 'draft'"/>
+                            <field name="vehicle_id"/><field name="plaza_id"/><field name="transaction_date"/>
+                            <field name="account_id"/><field name="issuer_id"/>
+                        </group>
+                        <group string="Claim">
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="amount_claimed" readonly="state != 'draft'"/>
+                            <field name="deadline" readonly="state != 'draft'"/>
+                            <field name="date_raised"/>
+                            <field name="issuer_ticket"/><field name="helpline_ticket"/>
+                            <field name="refund_id" invisible="not refund_id"/>
+                            <field name="amount_refunded" invisible="not refund_id"/>
+                        </group>
+                    </group>
+                    <group string="Explanation"><field name="description" nolabel="1" colspan="2" readonly="state not in ('draft', 'raised')"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_dispute_kanban" model="ir.ui.view">
+        <field name="name">zivoit.fastag.dispute.kanban</field>
+        <field name="model">zivoit.fastag.dispute</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" group_create="0">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between"><field name="name" class="fw-bold"/><field name="amount_claimed" class="fw-bold"/></div>
+                        <field name="vehicle_id"/><field name="plaza_id"/>
+                        <div class="d-flex justify-content-between text-muted"><field name="reason"/><field name="deadline"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_dispute_search" model="ir.ui.view">
+        <field name="name">zivoit.fastag.dispute.search</field>
+        <field name="model">zivoit.fastag.dispute</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="vehicle_id"/><field name="plaza_id"/><field name="issuer_ticket"/><field name="transaction_id"/>
+                <filter string="Open" name="open" domain="[('state', 'in', ('draft', 'raised'))]"/>
+                <filter string="Refunded" name="refunded" domain="[('state', '=', 'refunded')]"/>
+                <group>
+                    <filter string="Status" name="by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Reason" name="by_reason" context="{'group_by': 'reason'}"/>
+                    <filter string="FASTag Account" name="by_account" context="{'group_by': 'account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_fastag_dispute" model="ir.actions.act_window">
+        <field name="name">Disputes</field>
+        <field name="res_model">zivoit.fastag.dispute</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No disputes</p>
+            <p>Open a dispute from a toll that looks wrong.</p>
+        </field>
+    </record>
+</odoo>

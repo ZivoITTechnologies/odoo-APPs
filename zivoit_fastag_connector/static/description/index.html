@@ -1,0 +1,658 @@
+<section style="font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#1f2a44;background-color:#ffffff;max-width:1140px;margin:0 auto;padding:16px;">
+<div style="background-color:#eef5fb;border:1px solid #c9d6e6;border-top:6px solid #1fa8dd;border-radius:12px;padding:38px 36px;margin-bottom:24px;">
+<p style="color:#11628f;letter-spacing:3px;font-size:14px;font-weight:700;margin:0 0 10px 0;">ODOO 19 &#124; COMMUNITY AND ENTERPRISE</p>
+<h1 style="font-size:38px;font-weight:700;line-height:1.25;margin:0 0 14px 0;color:#0b1a3e;">FASTag Odoo Connector</h1>
+<p style="font-size:18px;color:#1f2a44;line-height:1.7;margin:0 0 20px 0;">Bring every FASTag toll into Odoo by API, webhook or bank statement. Know the toll cost of each vehicle, driver and trip, claim back wrong deductions, keep wallets funded and post the expense to accounting.</p>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">API and webhook</span>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">Excel and CSV statements</span>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">Double deduction alerts</span>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">Refund claims</span>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">Trip billing</span>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">Wallet balance</span>
+<span style="display:inline-block;background-color:#ffffff;color:#0b1a3e;border:1px solid #7fb9d8;border-radius:20px;padding:6px 16px;margin:0 6px 8px 0;font-size:14px;font-weight:600;">Journal entries</span>
+</div>
+<table style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 0 24px 0;">
+<tbody>
+<tr>
+<td style="width:25%;background-color:#eef5fb;border:1px solid #c9d6e6;border-radius:10px;padding:18px 12px;text-align:center;vertical-align:top;">
+<div style="font-size:26px;font-weight:700;color:#0b1a3e;">3 ways</div>
+<div style="font-size:14px;color:#34415c;line-height:1.5;">to bring tolls in: API, webhook, file</div>
+</td>
+<td style="width:25%;background-color:#eef5fb;border:1px solid #c9d6e6;border-radius:10px;padding:18px 12px;text-align:center;vertical-align:top;">
+<div style="font-size:26px;font-weight:700;color:#0b1a3e;">6 checks</div>
+<div style="font-size:14px;color:#34415c;line-height:1.5;">on every toll that arrives</div>
+</td>
+<td style="width:25%;background-color:#eef5fb;border:1px solid #c9d6e6;border-radius:10px;padding:18px 12px;text-align:center;vertical-align:top;">
+<div style="font-size:26px;font-weight:700;color:#0b1a3e;">1 click</div>
+<div style="font-size:14px;color:#34415c;line-height:1.5;">from a wrong toll to a claim letter</div>
+</td>
+<td style="width:25%;background-color:#eef5fb;border:1px solid #c9d6e6;border-radius:10px;padding:18px 12px;text-align:center;vertical-align:top;">
+<div style="font-size:26px;font-weight:700;color:#0b1a3e;">52</div>
+<div style="font-size:14px;color:#34415c;line-height:1.5;">automated tests included</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div style="background-color:#eef5fb;border-left:6px solid #1fa8dd;border-radius:8px;padding:20px 26px;margin:0 0 10px 0;">
+<p style="color:#11628f;letter-spacing:2px;font-size:13px;font-weight:700;margin:0 0 6px 0;">IN BRIEF</p>
+<p style="font-size:16px;line-height:1.75;margin:0;color:#1f2a44;">Toll is deducted in seconds, but the bank statement does not say which trip, driver or customer it belongs to, and nobody has time to look for double deductions line by line. This connector does that work inside Odoo Fleet and Invoicing. It is made for transporters, logistics and delivery companies, cab and bus operators, rental fleets and any business in India that runs its own vehicles.</p>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 01</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Who Uses It and What For</h2>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:22%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Role</th>
+<th style="width:78%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">What the connector does for them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Fleet manager</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Sees toll per vehicle and driver, vehicles that cost more than planned, and wallets that run low before a truck stops at a plaza.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Transport desk</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Gets the toll of each trip against its budget, and bills it to the customer with the consignment number.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Accounts team</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Posts tolls, recharges and refunds in one entry per day or month, split by vehicle, and compares the wallet with the bank.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Operations and audit</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Works through a short list of suspicious tolls, sends claims before the deadline and follows each refund.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Owner</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Opens one dashboard with toll cost, trend, wallet balance and money that can be claimed back.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 02</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Key Features</h2>
+<table style="width:100%;border-collapse:separate;border-spacing:0 12px;">
+<tbody>
+<tr>
+<td style="width:50%;vertical-align:top;padding:0 6px 0 0;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Three ways to import</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Scheduled API sync, webhook for providers that push tolls, and Excel or CSV statements from the bank portal. Use one, or combine them on the same wallet.</p>
+</div>
+</td>
+<td style="width:50%;vertical-align:top;padding:0 0 0 6px;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">No duplicates</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Each transaction reference is stored once per wallet. Statements without a reference get a stable one, so importing a file again adds nothing.</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width:50%;vertical-align:top;padding:0 6px 0 0;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Automatic matching</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Tag number, registration number, driver history and trip dates connect each crossing with the right records. Vehicles added later pick up their earlier tolls.</p>
+</div>
+</td>
+<td style="width:50%;vertical-align:top;padding:0 0 0 6px;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Toll checks</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Charged twice, above known rate, wrong vehicle class, impossible journey, outside a trip and unknown vehicle, each explained in plain words.</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width:50%;vertical-align:top;padding:0 6px 0 0;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Disputes and refunds</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Claim letter in PDF, email to the issuer, ticket numbers, deadline, reminder, and automatic matching of the refund.</p>
+</div>
+</td>
+<td style="width:50%;vertical-align:top;padding:0 0 0 6px;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Wallets that stay funded</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">One shared wallet or one wallet per vehicle. Balance, average daily toll, days left, suggested recharge and a low balance activity for the person in charge.</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width:50%;vertical-align:top;padding:0 6px 0 0;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Trip toll and billing</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Toll cost against budget for each trip and a customer invoice with optional markup. Tolls in question are not billed.</p>
+</div>
+</td>
+<td style="width:50%;vertical-align:top;padding:0 0 0 6px;">
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:18px 20px;min-height:104px;">
+<h3 style="font-size:18px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">Fleet and accounting</h3>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Costs in Odoo Fleet, journal entries with vehicle and analytic account, and a clear link from each toll to its entry.</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 03</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">How It Works</h2>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:22%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Step</th>
+<th style="width:78%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">1. Bring in</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The API is read on your schedule, the provider calls the webhook, or you upload a statement.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">2. Match</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Plaza, tag, vehicle, driver and trip are found. New plazas are created.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">3. Check</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The toll is compared with earlier crossings, plaza rates, the class of the tag and the distance between plazas.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">4. Act</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Wrong tolls go to the review list. Open a dispute, send the letter and follow the refund.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">5. Account</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The cost reaches Odoo Fleet, the trip and, when you choose, the journal and the customer invoice.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 04</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Comparison: Ways to Manage FASTag Expenses</h2>
+<p style="font-size:16px;line-height:1.7;color:#34415c;background-color:#ffffff;margin:0 0 18px 0;">What you get from the bank portal, a spreadsheet, standard Odoo Fleet and this connector. Bank portals differ, so check what yours offers.</p>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:24%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Need</th>
+<th style="width:18%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Bank FASTag portal</th>
+<th style="width:16%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Spreadsheet</th>
+<th style="width:17%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Odoo Fleet alone</th>
+<th style="width:25%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#bfe3f6;border:1px solid #c9d6e6;">FASTag Odoo Connector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Toll transactions in Odoo</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No, download only</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Copy and paste</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Typed by hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, by API, webhook or file</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Several issuer banks together</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No, one portal per bank</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, one account per wallet</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Protection against duplicate import</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Not applicable</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Toll cost per vehicle</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Usually, as a list</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">With formulas</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">After manual entry</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, automatic</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Toll cost per driver</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, from driver history</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Toll cost per trip and budget</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Double deduction alert</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No, you search for it</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, with explanation</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Wrong class and wrong rate alert</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Impossible journey alert</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, from plaza coordinates</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Dispute letter and deadline</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Online form, varies</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, PDF, email and reminder</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Refund matched with the claim</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Low balance warning</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">SMS, varies</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, as an Odoo activity</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Days left and recharge suggestion</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">With formulas</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Journal entries per vehicle</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Typed by hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Typed by hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, daily or monthly</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Toll billed to the customer</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">By hand</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">Yes, from the trip</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Recharge the wallet</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Yes</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#e6f5fc;border:1px solid #c9d6e6;">No, recharge in your bank or payment app</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 05</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Toll Checks in Detail</h2>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:22%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Alert</th>
+<th style="width:55%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">When it appears</th>
+<th style="width:23%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Charged twice</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The same vehicle, plaza and amount within a few minutes.</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">15 minutes</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Above known rate</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The toll is higher than the plaza rate for the class of the tag.</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">2 percent tolerance</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Wrong vehicle class</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The plaza charged another class than the class of the tag, for example VC12 instead of VC7.</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Always on when the class is in the data</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Impossible journey</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Two plazas are too far apart for the time between the crossings. This can point to a cloned tag. Needs plaza coordinates.</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">120 km/h</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Outside a trip</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">The vehicle crossed a plaza without a running trip.</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Off</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Unknown vehicle</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">No tag and no vehicle in the fleet matches the crossing.</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Always on</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 06</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Screenshots and How to Use Each Screen</h2>
+<p style="font-size:16px;line-height:1.7;color:#34415c;background-color:#ffffff;margin:0 0 18px 0;">All screens are from Odoo 19 with sample data.</p>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">1. Dashboard: the toll position of the whole fleet</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Net toll cost, crossings, wallet balance, tolls to review and refunds for 30 days, 90 days or 12 months. Click a tile, a bar or a table row to open the transactions behind it.</p>
+<img src="screenshots/01_dashboard.png" alt="Dashboard: the toll position of the whole fleet" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">2. FASTag accounts: one card per wallet</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Create one account for each issuer bank or fleet wallet. Each card shows the balance, the days of toll it still covers, the suggested recharge and the tolls that wait for a review.</p>
+<img src="screenshots/02_fastag_accounts.png" alt="FASTag accounts: one card per wallet" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">3. API connection with a ready preset</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Choose IDSPay and the address, parameters and answer keys are filled in for you: add your API key and test the connection. Choose Other REST API to connect another provider with your own settings.</p>
+<img src="screenshots/03_api_connection.png" alt="API connection with a ready preset" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">4. Response mapping without code</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Write the key that your provider uses for each value. Dots reach nested keys. Failed and pending deductions are skipped, and reversed ones become a toll and a refund.</p>
+<img src="screenshots/04_response_mapping.png" alt="Response mapping without code" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">5. Webhook for providers that push tolls</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Switch on the webhook, copy the private address and give it to your provider. An optional signing secret rejects messages that do not come from them.</p>
+<img src="screenshots/05_webhook.png" alt="Webhook for providers that push tolls" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">6. Bank statement import: columns are recognised</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Upload the Excel or CSV statement from your bank portal. The heading row is found below the account details, each column gets a meaning, and your corrections are remembered for the next file.</p>
+<img src="screenshots/06_import_columns.png" alt="Bank statement import: columns are recognised" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">7. Bank statement import: result</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">See how many transactions are new, already known or not readable, and how many alerts were found. Import the same file twice and nothing is duplicated.</p>
+<img src="screenshots/07_import_result.png" alt="Bank statement import: result" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">8. Transactions: every crossing in one list</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Date, vehicle, driver, plaza, trip, alerts and amount. Filter, group, export, or select rows to post, dispute, clear or match them again.</p>
+<img src="screenshots/08_transactions.png" alt="Transactions: every crossing in one list" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">9. To Review: only the tolls that look wrong</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Double deductions, wrong vehicle class, tolls above the known rate and impossible journeys are collected in one queue.</p>
+<img src="screenshots/09_tolls_to_review.png" alt="To Review: only the tolls that look wrong" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">10. Transaction: the reason in plain words</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">The form explains why the toll was flagged and links to the first deduction, the trip, the Fleet cost and the journal entry. Open a dispute or mark the toll as correct.</p>
+<img src="screenshots/10_transaction.png" alt="Transaction: the reason in plain words" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">11. Dispute: filled in from the alert</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Reason, claim amount, explanation and deadline are ready. Add the ticket number of the issuer and the docket number of the 1033 helpline.</p>
+<img src="screenshots/11_dispute.png" alt="Dispute: filled in from the alert" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">12. Dispute email with the letter attached</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Send the claim to the issuer from Odoo. The email holds the transaction details and the PDF letter, and the dispute moves to Sent to Issuer.</p>
+<img src="screenshots/12_dispute_email.png" alt="Dispute email with the letter attached" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">13. Dispute letter (PDF)</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Transaction reference, tag, vehicle, class, plaza, time to the second, claim and explanation on one page.</p>
+<img src="screenshots/13_dispute_letter.png" alt="Dispute letter (PDF)" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">14. Refund matched with its dispute</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">When the refund arrives in the wallet, the connector finds the open dispute of the same vehicle and amount and closes it.</p>
+<img src="screenshots/14_dispute_refunded.png" alt="Refund matched with its dispute" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">15. Trips: toll cost against budget</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Crossings between departure and arrival are attached to the trip. Compare the toll with the budget and see trips that cost more than planned.</p>
+<img src="screenshots/15_trips.png" alt="Trips: toll cost against budget" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">16. Trip: bill the right toll to the customer</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">A toll in question is left out of the billable amount, so the customer does not pay for a double deduction. Add a markup if your contract allows it.</p>
+<img src="screenshots/16_trip.png" alt="Trip: bill the right toll to the customer" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">17. Customer invoice created from the trip</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">One click creates a draft invoice with route, vehicle and number of crossings. Taxes stay under the control of your accountant.</p>
+<img src="screenshots/17_customer_invoice.png" alt="Customer invoice created from the trip" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">18. Accounting setup</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Choose the journal and accounts, or let the connector create the missing ones. Post one entry per day or per month, by hand or automatically every night.</p>
+<img src="screenshots/18_accounting_setup.png" alt="Accounting setup" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">19. Journal entry per vehicle</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Toll expense is split by vehicle with its analytic account and balanced against the FASTag wallet. Recharges and refunds are included.</p>
+<img src="screenshots/19_journal_entry.png" alt="Journal entry per vehicle" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">20. Vehicle form in Odoo Fleet</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">The toll of the month is on the vehicle, its tags are on the FASTag tab, and the cost is part of the standard Fleet services and cost reports.</p>
+<img src="screenshots/20_vehicle.png" alt="Vehicle form in Odoo Fleet" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">21. FASTags: class, status and balance</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">One line per tag with vehicle, class, status, balance and toll of the month. Tags below their limit are shown in red.</p>
+<img src="screenshots/21_fastags.png" alt="FASTags: class, status and balance" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">22. Toll analysis</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Pivot and graph by vehicle, driver, plaza, trip, account, type, day or month. Export to Excel with the standard Odoo button.</p>
+<img src="screenshots/22_toll_analysis.png" alt="Toll analysis" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">23. Vehicle toll statement (PDF)</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Totals per vehicle and every crossing of the period. Useful for owners of attached vehicles, for auditors and for driver settlements.</p>
+<img src="screenshots/23_vehicle_toll_statement.png" alt="Vehicle toll statement (PDF)" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">24. Sync log</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Each sync, webhook call and file import is logged with the number of rows, the result and the exact reason for every row that failed.</p>
+<img src="screenshots/24_sync_log.png" alt="Sync log" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">25. Toll plazas and rates</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Plazas are created from the first crossing. Enter the rate per vehicle class, or let the connector learn it from your own history.</p>
+<img src="screenshots/25_toll_plaza.png" alt="Toll plazas and rates" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">26. Settings</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">Set the time window for double deductions, the rate tolerance, the highest plausible speed, the dispute deadline and the reminder.</p>
+<img src="screenshots/26_settings.png" alt="Settings" style="width:100%;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:6px;"/>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:12px;padding:20px;margin:0 0 24px 0;">
+<h3 style="font-size:20px;font-weight:700;color:#0b1a3e;margin:0 0 6px 0;">27. On the phone</h3>
+<p style="font-size:16px;line-height:1.65;color:#34415c;margin:0 0 14px 0;">The dashboard and the transactions adapt to a small screen, so tolls can be checked away from the desk.</p>
+<table style="width:100%;">
+<tbody>
+<tr>
+<td style="width:50%;text-align:center;padding:0 8px;">
+<img src="screenshots/27_mobile_dashboard.png" alt="Dashboard on a phone" style="width:300px;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:10px;"/>
+</td>
+<td style="width:50%;text-align:center;padding:0 8px;">
+<img src="screenshots/28_mobile_transactions.png" alt="Transactions on a phone" style="width:300px;max-width:100%;height:auto;border:1px solid #c9d6e6;border-radius:10px;"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 07</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Set Up in Six Steps</h2>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:22%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Step</th>
+<th style="width:78%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">1. Install</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Install the app. Odoo Fleet and Invoicing are installed with it if needed.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">2. Create the account</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">FASTag, Wallets, FASTag Accounts, New. Choose the issuer bank and whether vehicles share one wallet.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">3. Register the tags</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Add the tag number, vehicle and vehicle class of each tag.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">4. Connect</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Add the API key and click Test Connection, or give the webhook address to your provider, or click Import Statement.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">5. Set the balance</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Type the current wallet balance once, unless your statement or API sends it. The connector follows it from there.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">6. Accounting</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">On the Accounting tab, choose the accounts or click Create Missing Accounts, then choose daily or monthly entries.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 08</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Data Sources and Requirements</h2>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:22%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Source</th>
+<th style="width:78%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Statement file</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Excel (.xlsx, .xls) or CSV from your issuer portal with at least a date, an amount and a vehicle, tag or plaza column. PDF statements are not supported.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">IDSPay API</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Your own IDSPay subscription and API key. The preset follows the request and answer format that IDSPay publishes.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Other REST API</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">A provider that answers in JSON with a list of toll transactions that includes the amount. Bearer token, API key header, or user and password. GET or POST, with optional pages.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Webhook</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">A provider that can send JSON by POST to your Odoo address over HTTPS.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Costs outside this app</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">API subscriptions, bank fees and FASTag recharges are not included in the price of the app.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 09</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Technical Details</h2>
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:15px;border:1px solid #c9d6e6;margin:0 0 10px 0;">
+<thead>
+<tr>
+<th style="width:22%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Topic</th>
+<th style="width:78%;padding:12px 14px;text-align:left;font-weight:700;color:#0b1a3e;background-color:#dce8f5;border:1px solid #c9d6e6;">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Odoo version</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Odoo 19, Community and Enterprise. On Premise and Odoo.sh. Odoo Online does not accept custom modules.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Technical name</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">zivoit_fastag_connector</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Dependencies</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Fleet, Invoicing and the standard bridge between them (account_fleet). Python: requests, openpyxl and xlrd, which are part of the Odoo requirements.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Security</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">User and Administrator groups, company rules, API keys visible to administrators only, HTTPS required, signed webhooks, and no credentials in logs.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Reliability</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">Retries with waiting time on busy servers, several days read again on each sync for late tolls, and one bad row never stops an import.</td>
+</tr>
+<tr>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;font-weight:700;color:#0b1a3e;background-color:#eef5fb;border:1px solid #c9d6e6;">Quality</td>
+<td style="padding:11px 14px;vertical-align:top;line-height:1.55;color:#34415c;background-color:#ffffff;border:1px solid #c9d6e6;">52 automated tests cover import, checks, disputes, trips, accounting, API errors, webhooks and access rights, including a run with 5,000 rows.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color:#11628f;background-color:#ffffff;letter-spacing:2px;font-size:13px;font-weight:700;margin:44px 0 4px 0;">SECTION 10</p>
+<h2 style="font-size:28px;font-weight:700;margin:0 0 12px 0;color:#0b1a3e;background-color:#ffffff;line-height:1.3;">Frequently Asked Questions</h2>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">Is there one official API for all FASTag banks?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">No. Each issuer or data provider has its own access. That is why the connector offers a preset, a configurable REST connection, a webhook and statement import. The statement import works without any API.</p>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">Can I recharge a FASTag from Odoo?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">No. The connector tells you when to recharge and how much. You pay in your bank or payment app, and the recharge then appears in Odoo with the next import.</p>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">Can I use it with more than one bank?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">Yes. Create one FASTag account per bank or wallet. The dashboard shows them together.</p>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">Where do the toll rates come from?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">You enter them, or the connector learns them from your own crossings. There is no rate list in the app, because rates are revised.</p>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">How long do I have to dispute a toll?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">The default is 30 days after the crossing. Confirm the limit with your issuer and change it in the settings if needed.</p>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">What happens to tolls that arrive late?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">They are matched with the trip and driver of that day, and the balance and alerts are updated.</p>
+</div>
+<div style="background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:16px 20px;margin:0 0 10px 0;">
+<p style="font-size:16px;font-weight:700;color:#0b1a3e;margin:0 0 4px 0;">Can it connect to my own trip or transport module?</p>
+<p style="font-size:15px;line-height:1.65;color:#34415c;margin:0;">The app has its own simple trips. ZivoIT can link it to your transport management module as a custom service.</p>
+</div>
+<div style="background-color:#eef5fb;border:1px solid #c9d6e6;border-top:6px solid #1fa8dd;border-radius:12px;padding:34px 36px;margin:40px 0 12px 0;">
+<p style="color:#11628f;letter-spacing:3px;font-size:14px;font-weight:700;margin:0 0 6px 0;">LET US TALK</p>
+<h2 style="font-size:28px;font-weight:700;color:#0b1a3e;margin:0 0 10px 0;">Need help, a demo or a customisation?</h2>
+<p style="font-size:16px;color:#1f2a44;line-height:1.7;margin:0 0 20px 0;">ZivoIT Technologies is an official Odoo Ready Partner in Hyderabad, India, delivering Odoo implementations, migrations and integrations. Write to us for installation help, a live demo or custom features.</p>
+<table style="width:100%;border-collapse:separate;border-spacing:8px 0;">
+<tbody>
+<tr>
+<td style="width:33%;background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:14px 16px;">
+<div style="color:#11628f;font-size:13px;letter-spacing:2px;font-weight:700;">EMAIL</div>
+<a href="mailto:info@zivoit.com" style="color:#0b1a3e;font-size:17px;font-weight:600;text-decoration:none;">info@zivoit.com</a>
+</td>
+<td style="width:33%;background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:14px 16px;">
+<div style="color:#11628f;font-size:13px;letter-spacing:2px;font-weight:700;">PHONE / WHATSAPP</div>
+<a href="tel:+919866571616" style="color:#0b1a3e;font-size:17px;font-weight:600;text-decoration:none;">+91 98665 71616</a>
+</td>
+<td style="width:33%;background-color:#ffffff;border:1px solid #c9d6e6;border-radius:10px;padding:14px 16px;">
+<div style="color:#11628f;font-size:13px;letter-spacing:2px;font-weight:700;">WEBSITE</div>
+<a href="https://www.zivoit.com" style="color:#0b1a3e;font-size:17px;font-weight:600;text-decoration:none;">www.zivoit.com</a>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:#34415c;margin:18px 0 0 0;line-height:1.6;">ZivoIT Technologies (Shrisampadha Private Limited), Cherlapally, Hyderabad, India. FASTag, IDSPay and Odoo are trademarks of their respective owners. This app is developed by ZivoIT Technologies and is not affiliated with or endorsed by them.</p>
+</div>
+</section>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fastag_dashboard" model="ir.actions.client">
+        <field name="name">FASTag Dashboard</field>
+        <field name="tag">zivoit_fastag_dashboard</field>
+    </record>
+
+    <menuitem id="menu_root" name="FASTag" web_icon="zivoit_fastag_connector,static/description/icon.png" groups="group_user" sequence="221"/>
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="action_fastag_dashboard" sequence="1"/>
+    <menuitem id="menu_tolls" name="Tolls" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_transaction" name="Transactions" parent="menu_tolls" action="action_fastag_transaction" sequence="1"/>
+    <menuitem id="menu_review" name="To Review" parent="menu_tolls" action="action_fastag_review" sequence="2"/>
+    <menuitem id="menu_dispute" name="Disputes" parent="menu_tolls" action="action_fastag_dispute" sequence="3"/>
+    <menuitem id="menu_trip" name="Trips" parent="menu_root" action="action_fastag_trip" sequence="20"/>
+    <menuitem id="menu_wallets" name="Wallets" parent="menu_root" sequence="30"/>
+    <menuitem id="menu_account" name="FASTag Accounts" parent="menu_wallets" action="action_fastag_account" sequence="1"/>
+    <menuitem id="menu_tag" name="FASTags" parent="menu_wallets" action="action_fastag_tag" sequence="2"/>
+    <menuitem id="menu_import" name="Import Statement" parent="menu_wallets" action="action_fastag_import" sequence="3"/>
+    <menuitem id="menu_sync" name="Sync a Period" parent="menu_wallets" action="action_fastag_sync" sequence="4"/>
+    <menuitem id="menu_log" name="Sync Logs" parent="menu_wallets" action="action_fastag_log" sequence="5"/>
+    <menuitem id="menu_reporting" name="Reporting" parent="menu_root" sequence="40"/>
+    <menuitem id="menu_analysis" name="Toll Analysis" parent="menu_reporting" action="action_fastag_analysis" sequence="1"/>
+    <menuitem id="menu_statement" name="Vehicle Toll Statement" parent="menu_reporting" action="action_fastag_statement" sequence="2"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" action="action_fastag_settings" groups="base.group_system" sequence="1"/>
+    <menuitem id="menu_plaza" name="Toll Plazas" parent="menu_config" action="action_fastag_plaza" sequence="2"/>
+</odoo>

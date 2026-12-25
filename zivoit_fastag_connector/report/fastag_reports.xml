@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_dispute" model="ir.actions.report">
+        <field name="name">Dispute Letter</field>
+        <field name="model">zivoit.fastag.dispute</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">zivoit_fastag_connector.report_dispute</field>
+        <field name="report_file">zivoit_fastag_connector.report_dispute</field>
+        <field name="print_report_name">'Toll dispute %s' % (object.name.replace('/', '-'))</field>
+        <field name="binding_model_id" ref="model_zivoit_fastag_dispute"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_dispute">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="address">
+                        <t t-if="doc.issuer_id"><div t-field="doc.issuer_id" t-options='{"widget": "contact", "fields": ["name", "address", "email"], "no_marker": True}'/></t>
+                    </t>
+                    <t t-set="layout_document_title">Toll dispute <span t-field="doc.name"/></t>
+                    <div class="page">
+                        <p>Subject: request for refund of a FASTag deduction, vehicle <strong t-out="doc.vehicle_id.license_plate or doc.transaction_id.vehicle_number"/></p>
+                        <p>Dear Sir or Madam,</p>
+                        <p>We dispute the toll deduction below. Please check it and credit the amount claimed to our FASTag wallet.</p>
+                        <table class="table table-sm table-bordered">
+                            <tbody>
+                                <tr><td class="w-50">Transaction reference</td><td t-out="doc.transaction_id.reference"/></tr>
+                                <tr><td>FASTag number</td><td t-out="doc.transaction_id.tag_id.name or doc.transaction_id.tag_number or '-'"/></tr>
+                                <tr><td>Vehicle number</td><td t-out="doc.vehicle_id.license_plate or doc.transaction_id.vehicle_number or '-'"/></tr>
+                                <tr><td>Vehicle class of the tag</td><td><span t-if="doc.transaction_id.tag_id.vehicle_class" t-field="doc.transaction_id.tag_id.vehicle_class"/><span t-else="">-</span></td></tr>
+                                <tr t-if="doc.transaction_id.charged_class"><td>Vehicle class charged</td><td><span t-field="doc.transaction_id.charged_class"/></td></tr>
+                                <tr><td>Toll plaza</td><td t-out="doc.plaza_id.name or '-'"/></tr>
+                                <tr><td>Date and time</td><td><span t-out="doc.transaction_date" t-options='{"widget": "datetime", "tz_name": doc.account_id.tz, "format": "dd MMM yyyy HH:mm:ss"}'/></td></tr>
+                                <tr><td>Amount deducted</td><td><span t-field="doc.transaction_id.amount"/></td></tr>
+                                <tr><td><strong>Amount claimed</strong></td><td><strong t-field="doc.amount_claimed"/></td></tr>
+                                <tr><td>Reason</td><td><span t-field="doc.reason"/></td></tr>
+                                <tr t-if="doc.issuer_ticket"><td>Issuer ticket number</td><td><span t-field="doc.issuer_ticket"/></td></tr>
+                                <tr t-if="doc.helpline_ticket"><td>1033 docket number</td><td><span t-field="doc.helpline_ticket"/></td></tr>
+                            </tbody>
+                        </table>
+                        <t t-if="doc.description"><p><strong>Explanation</strong></p><p t-field="doc.description"/></t>
+                        <t t-if="doc.transaction_id.duplicate_of_id">
+                            <p>First deduction for the same crossing: <span t-out="doc.transaction_id.duplicate_of_id.reference"/>, <span t-out="doc.transaction_id.duplicate_of_id.date" t-options='{"widget": "datetime", "tz_name": doc.account_id.tz, "format": "dd MMM yyyy HH:mm:ss"}'/>, <span t-field="doc.transaction_id.duplicate_of_id.amount"/>.</p>
+                        </t>
+                        <p>Please confirm the ticket number and the expected date of the refund.</p>
+                        <p class="mt-4">Yours faithfully,<br/><br/>For <span t-field="doc.company_id.name"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_statement" model="ir.actions.report">
+        <field name="name">Vehicle Toll Statement</field>
+        <field name="model">zivoit.fastag.statement</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">zivoit_fastag_connector.report_statement</field>
+        <field name="report_file">zivoit_fastag_connector.report_statement</field>
+        <field name="print_report_name">'Toll statement %s to %s' % (object.date_from, object.date_to)</field>
+    </record>
+    <template id="report_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="doc.company_id"/>
+                    <t t-set="sections" t-value="doc._sections()"/>
+                    <div class="page">
+                        <h2>Vehicle Toll Statement</h2>
+                        <p>From <span t-field="doc.date_from"/> to <span t-field="doc.date_to"/></p>
+                        <table class="table table-sm">
+                            <thead><tr><th>Vehicle</th><th class="text-end">Crossings</th><th class="text-end">Tolls</th><th class="text-end">Refunds</th><th class="text-end">Net cost</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="sections" t-as="section">
+                                    <td t-out="section['vehicle'].license_plate or section['vehicle'].name or 'Unknown vehicle'"/>
+                                    <td class="text-end" t-out="section['crossings']"/>
+                                    <td class="text-end"><span t-out="section['tolls']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    <td class="text-end"><span t-out="section['refunds']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    <td class="text-end"><span t-out="section['total']" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>Total</td>
+                                    <td class="text-end" t-out="sum(s['crossings'] for s in sections)"/>
+                                    <td class="text-end"><span t-out="sum(s['tolls'] for s in sections)" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    <td class="text-end"><span t-out="sum(s['refunds'] for s in sections)" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    <td class="text-end"><span t-out="sum(s['total'] for s in sections)" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-if="doc.show_lines" t-foreach="sections" t-as="section">
+                            <h4 class="mt-4" t-out="section['vehicle'].license_plate or section['vehicle'].name or 'Unknown vehicle'"/>
+                            <table class="table table-sm">
+                                <thead><tr><th>Date and time</th><th>Toll plaza</th><th>Reference</th><th>Type</th><th>Trip</th><th class="text-end">Net cost</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="section['lines']" t-as="line">
+                                        <td><span t-out="line.date" t-options='{"widget": "datetime", "tz_name": line.account_id.tz, "format": "dd MMM yyyy HH:mm"}'/></td>
+                                        <td t-out="line.plaza_id.name or line.vehicle_number"/>
+                                        <td t-out="line.reference"/>
+                                        <td><span t-field="line.type"/></td>
+                                        <td t-out="line.trip_id.name or ''"/>
+                                        <td class="text-end"><span t-field="line.expense_amount"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

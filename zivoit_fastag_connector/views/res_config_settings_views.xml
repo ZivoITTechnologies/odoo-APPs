@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_settings_fastag" model="ir.ui.view">
+        <field name="name">res.config.settings.fastag</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="FASTag" string="FASTag" name="zivoit_fastag_connector" groups="zivoit_fastag_connector.group_manager">
+                    <block title="Toll Checks" name="fastag_checks">
+                        <setting string="Double deduction" company_dependent="1" help="Flag a second toll of the same vehicle, plaza and amount.">
+                            <div class="content-group mt16">Within <field name="fastag_duplicate_minutes" class="text-center" style="width: 4rem"/> minutes</div>
+                        </setting>
+                        <setting string="Rate tolerance" company_dependent="1" help="Flag a toll above the known plaza rate for the class of the tag.">
+                            <div class="content-group mt16">More than <field name="fastag_tolerance" class="text-center" style="width: 4rem"/> % above the rate</div>
+                        </setting>
+                        <setting string="Impossible journey" company_dependent="1" help="Flag two plazas too far apart for the time between them. Needs plaza coordinates. Use 0 to switch it off.">
+                            <div class="content-group mt16">Faster than <field name="fastag_max_speed" class="text-center" style="width: 4rem"/> km/h</div>
+                        </setting>
+                        <setting company_dependent="1" string="Tolls outside a trip" help="Flag a crossing when the vehicle has no running trip.">
+                            <field name="fastag_flag_off_trip"/>
+                        </setting>
+                    </block>
+                    <block title="Disputes" name="fastag_disputes">
+                        <setting string="Dispute deadline" company_dependent="1" help="Time to send a dispute, counted from the crossing. Confirm the limit with your issuer.">
+                            <div class="content-group mt16"><field name="fastag_dispute_days" class="text-center" style="width: 4rem"/> days after the crossing</div>
+                        </setting>
+                        <setting string="Reminder" company_dependent="1" help="Create an activity for disputes that are still drafts.">
+                            <div class="content-group mt16"><field name="fastag_reminder_days" class="text-center" style="width: 4rem"/> days before the deadline</div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_fastag_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'zivoit_fastag_connector', 'bin_size': False}</field>
+    </record>
+</odoo>

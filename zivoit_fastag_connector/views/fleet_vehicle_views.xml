@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vehicle_form_fastag" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.fastag</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fastag" type="object" class="oe_stat_button" icon="fa-road" groups="zivoit_fastag_connector.group_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="fastag_month_toll"/></span>
+                        <span class="o_stat_text">Toll This Month</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="FASTag" name="fastag" groups="zivoit_fastag_connector.group_user">
+                    <group><group><field name="fastag_analytic_id" groups="analytic.group_analytic_accounting"/></group></group>
+                    <field name="fastag_tag_ids" context="{'default_vehicle_id': id}">
+                        <list>
+                            <field name="name"/><field name="account_id"/><field name="vehicle_class"/>
+                            <field name="status" widget="badge" decoration-success="status == 'active'" decoration-danger="status == 'hotlist'"/>
+                            <field name="balance" invisible="balance_mode != 'tag'"/><field name="month_toll"/>
+                            <field name="balance_mode" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

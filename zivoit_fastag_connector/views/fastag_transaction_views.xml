@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_transaction_list" model="ir.ui.view">
+        <field name="name">zivoit.fastag.transaction.list</field>
+        <field name="model">zivoit.fastag.transaction</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="review_state == 'to_review'" decoration-muted="type == 'recharge'">
+                <header>
+                    <button name="action_post_entries" type="object" string="Post to Accounting" groups="account.group_account_invoice"/>
+                    <button name="action_dispute" type="object" string="Open Dispute" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_clear" type="object" string="Mark as Correct" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_rematch" type="object" string="Match Again" groups="zivoit_fastag_connector.group_user"/>
+                </header>
+                <field name="date" string="Date"/>
+                <field name="vehicle_id" optional="hide"/>
+                <field name="vehicle_number" string="Vehicle No." width="115px"/>
+                <field name="driver_id" optional="show"/>
+                <field name="plaza_id"/>
+                <field name="lane" optional="hide"/>
+                <field name="type" widget="badge" decoration-info="type == 'toll'" decoration-success="type == 'refund'" decoration-muted="type in ('recharge', 'fee', 'parking')"/>
+                <field name="trip_id" optional="show" width="125px"/>
+                <field name="alert_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="review_state" widget="badge" optional="hide" decoration-warning="review_state == 'to_review'" decoration-danger="review_state == 'disputed'" decoration-success="review_state == 'cleared'" invisible="review_state == 'none'"/>
+                <field name="reference" optional="show" width="140px"/>
+                <field name="account_id" optional="hide"/>
+                <field name="tag_id" optional="hide"/>
+                <field name="charged_class" optional="hide"/>
+                <field name="amount"/>
+                <field name="expense_amount" sum="Net cost" optional="hide"/>
+                <field name="amount_at_risk" sum="In question" optional="hide"/>
+                <field name="closing_balance" optional="hide" invisible="not has_closing_balance"/>
+                <field name="has_closing_balance" column_invisible="1"/>
+                <field name="is_posted" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_transaction_form" model="ir.ui.view">
+        <field name="name">zivoit.fastag.transaction.form</field>
+        <field name="model">zivoit.fastag.transaction</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_dispute" type="object" string="Open Dispute" class="btn-primary" invisible="review_state != 'to_review'" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_clear" type="object" string="Mark as Correct" invisible="review_state != 'to_review'" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_reopen" type="object" string="Review Again" invisible="review_state != 'cleared'" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_dispute" type="object" string="Open Dispute" invisible="review_state != 'none' or type not in ('toll', 'parking')" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_rematch" type="object" string="Match Again" invisible="vehicle_id" groups="zivoit_fastag_connector.group_user"/>
+                    <button name="action_post_entries" type="object" string="Post to Accounting" invisible="is_posted or not id" groups="account.group_account_invoice"/>
+                    <field name="review_state" widget="statusbar" statusbar_visible="none,to_review,disputed,cleared"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning mb-3" role="alert" invisible="not alert_note or review_state == 'cleared'">
+                        <field name="alert_note" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="reference"/>
+                        <h1><field name="reference" readonly="log_id" placeholder="Reference of the issuer"/></h1>
+                        <field name="alert_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_open': True}" invisible="not alert_ids"/>
+                    </div>
+                    <group>
+                        <group string="Crossing">
+                            <field name="type" readonly="is_posted"/>
+                            <field name="date" readonly="is_posted"/>
+                            <field name="plaza_id"/>
+                            <field name="lane"/>
+                            <field name="charged_class"/>
+                            <field name="reversal_of_id" invisible="type != 'refund'" domain="[('type', '=', 'toll')]"/>
+                            <field name="duplicate_of_id" invisible="not duplicate_of_id"/>
+                        </group>
+                        <group string="Vehicle">
+                            <field name="account_id" readonly="is_posted or log_id"/>
+                            <field name="tag_id" domain="[('account_id', '=', account_id)]"/>
+                            <field name="vehicle_id" readonly="is_posted"/>
+                            <field name="vehicle_number" readonly="log_id"/>
+                            <field name="driver_id"/>
+                            <field name="trip_id" domain="[('vehicle_id', '=', vehicle_id)]"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="has_closing_balance" invisible="1"/>
+                            <field name="amount" readonly="is_posted"/>
+                            <field name="expense_amount"/>
+                            <field name="amount_at_risk" invisible="not amount_at_risk"/>
+                            <field name="closing_balance" readonly="1" invisible="not has_closing_balance"/>
+                        </group>
+                        <group string="Bookkeeping">
+                            <field name="service_log_id"/>
+                            <field name="move_id" groups="account.group_account_invoice,account.group_account_readonly"/>
+                            <field name="is_posted"/>
+                            <field name="log_id" readonly="1"/>
+                            <field name="provider_status" readonly="1" invisible="not provider_status"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Disputes" name="disputes" invisible="not dispute_ids">
+                            <field name="dispute_ids" readonly="1">
+                                <list>
+                                    <field name="name"/><field name="reason"/><field name="amount_claimed"/>
+                                    <field name="deadline"/><field name="state" widget="badge"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Refunds" name="refunds" invisible="not reversal_ids">
+                            <field name="reversal_ids" readonly="1">
+                                <list>
+                                    <field name="date"/><field name="reference"/><field name="amount"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_transaction_kanban" model="ir.ui.view">
+        <field name="name">zivoit.fastag.transaction.kanban</field>
+        <field name="model">zivoit.fastag.transaction</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="vehicle_number" class="fw-bold fs-5"/>
+                            <field name="amount" class="fw-bold"/>
+                        </div>
+                        <field name="plaza_id"/>
+                        <div class="d-flex justify-content-between text-muted">
+                            <field name="date"/>
+                            <field name="type"/>
+                        </div>
+                        <field name="alert_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_transaction_pivot" model="ir.ui.view">
+        <field name="name">zivoit.fastag.transaction.pivot</field>
+        <field name="model">zivoit.fastag.transaction</field>
+        <field name="arch" type="xml">
+            <pivot string="Toll Analysis" sample="1">
+                <field name="vehicle_id" type="row"/>
+                <field name="date_day" interval="month" type="col"/>
+                <field name="expense_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_transaction_graph" model="ir.ui.view">
+        <field name="name">zivoit.fastag.transaction.graph</field>
+        <field name="model">zivoit.fastag.transaction</field>
+        <field name="arch" type="xml">
+            <graph string="Toll Analysis" type="bar" stacked="0" sample="1">
+                <field name="vehicle_id"/>
+                <field name="expense_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_transaction_search" model="ir.ui.view">
+        <field name="name">zivoit.fastag.transaction.search</field>
+        <field name="model">zivoit.fastag.transaction</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vehicle_number" string="Vehicle" filter_domain="['|', ('vehicle_number', 'ilike', self), ('vehicle_id', 'ilike', self)]"/>
+                <field name="reference"/>
+                <field name="plaza_id"/>
+                <field name="driver_id"/>
+                <field name="trip_id"/>
+                <field name="tag_id"/>
+                <field name="alert_ids"/>
+                <filter string="To Review" name="to_review" domain="[('review_state', '=', 'to_review')]"/>
+                <filter string="Disputed" name="disputed" domain="[('review_state', '=', 'disputed')]"/>
+                <filter string="Unknown Vehicle" name="no_vehicle" domain="[('vehicle_id', '=', False), ('type', '!=', 'recharge')]"/>
+                <separator/>
+                <filter string="Tolls" name="tolls" domain="[('type', '=', 'toll')]"/>
+                <filter string="Refunds" name="refunds" domain="[('type', '=', 'refund')]"/>
+                <filter string="Recharges" name="recharges" domain="[('type', '=', 'recharge')]"/>
+                <filter string="Costs" name="costs" domain="[('type', '!=', 'recharge')]"/>
+                <separator/>
+                <filter string="Outside a Trip" name="no_trip" domain="[('trip_id', '=', False), ('type', '=', 'toll')]"/>
+                <filter string="Not in Accounting" name="unposted" domain="[('is_posted', '=', False)]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Vehicle" name="by_vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Driver" name="by_driver" context="{'group_by': 'driver_id'}"/>
+                    <filter string="Toll Plaza" name="by_plaza" context="{'group_by': 'plaza_id'}"/>
+                    <filter string="Trip" name="by_trip" context="{'group_by': 'trip_id'}"/>
+                    <filter string="FASTag Account" name="by_account" context="{'group_by': 'account_id'}"/>
+                    <filter string="Type" name="by_type" context="{'group_by': 'type'}"/>
+                    <filter string="Alert" name="by_alert" context="{'group_by': 'alert_ids'}"/>
+                    <filter string="Day" name="by_day" context="{'group_by': 'date_day:day'}"/>
+                    <filter string="Month" name="by_month" context="{'group_by': 'date_day:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fastag_transaction" model="ir.actions.act_window">
+        <field name="name">Transactions</field>
+        <field name="res_model">zivoit.fastag.transaction</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="search_view_id" ref="view_transaction_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No toll transactions yet</p>
+            <p>Synchronise a FASTag account or import a bank statement to see each crossing here.</p>
+        </field>
+    </record>
+    <record id="action_fastag_review" model="ir.actions.act_window">
+        <field name="name">To Review</field>
+        <field name="res_model">zivoit.fastag.transaction</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="domain">[('review_state', '=', 'to_review')]</field>
+        <field name="search_view_id" ref="view_transaction_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to review</p>
+            <p>Double deductions, wrong classes and other suspicious tolls appear here.</p>
+        </field>
+    </record>
+    <record id="action_fastag_analysis" model="ir.actions.act_window">
+        <field name="name">Toll Analysis</field>
+        <field name="res_model">zivoit.fastag.transaction</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_transaction_search"/>
+        <field name="context">{'search_default_costs': 1}</field>
+    </record>
+</odoo>
