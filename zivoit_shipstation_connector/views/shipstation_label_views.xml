@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shipstation_label_form" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.label.form</field>
+        <field name="model">zivoit.shipstation.label</field>
+        <field name="arch" type="xml">
+            <form string="Label" create="0" edit="0">
+                <header>
+                    <button name="action_print" type="object" string="Print Label" class="btn-primary" invisible="state == 'voided'"/>
+                    <button name="action_print_form" type="object" string="Customs Form" invisible="not form_attachment_id"/>
+                    <button name="action_track" type="object" string="Refresh Tracking" invisible="state != 'done' or is_test"/>
+                    <button name="action_open_tracking" type="object" string="Carrier Page" invisible="not tracking_url"/>
+                    <button name="action_open_portal" type="object" string="Customer Page" invisible="state != 'done'"/>
+                    <button name="action_create_return" type="object" string="Return Label" invisible="state != 'done' or is_return" groups="stock.group_stock_user"/>
+                    <button name="action_void" type="object" string="Void" confirm="Void this label and ask for a refund?" invisible="state == 'voided' or tracking_status in ('in_transit', 'out_for_delivery', 'delivered')" groups="stock.group_stock_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="done,voided"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Voided" bg_color="text-bg-danger" invisible="state != 'voided'"/>
+                    <widget name="web_ribbon" title="Test" bg_color="text-bg-warning" invisible="not is_test or state == 'voided'"/>
+                    <widget name="web_ribbon" title="Return" bg_color="text-bg-info" invisible="not is_return or is_test or state == 'voided'"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="carrier_label"/></span>
+                        <h1><field name="tracking_number" placeholder="No tracking number"/></h1>
+                        <field name="tracking_status" widget="badge" decoration-success="tracking_status == 'delivered'" decoration-info="tracking_status in ('accepted', 'in_transit', 'out_for_delivery')" decoration-danger="tracking_status in ('exception', 'attempted')" decoration-muted="tracking_status == 'unknown'"/>
+                        <span class="text-danger ms-2" invisible="not is_late">Late</span>
+                        <span class="ms-2"><field name="tracking_message" class="oe_inline"/></span>
+                    </div>
+                    <group>
+                        <group string="Shipment">
+                            <field name="picking_id"/><field name="sale_id"/><field name="partner_id"/><field name="ship_date"/>
+                            <field name="estimated_date"/><field name="delivered_at"/><field name="outbound_id" invisible="not is_return"/>
+                            <field name="manifest_id"/><field name="is_return" invisible="1"/><field name="is_test" invisible="1"/><field name="tracking_url" invisible="1"/>
+                        </group>
+                        <group string="Cost">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="cost"/><field name="insurance_cost"/><field name="total_cost" class="fw-bold"/>
+                            <field name="quoted_cost"/>
+                            <field name="difference" decoration-danger="difference &gt; 0" decoration-success="difference &lt; 0"/>
+                            <field name="attachment_id" readonly="1"/><field name="form_attachment_id" readonly="1" invisible="not form_attachment_id"/>
+                            <field name="origin"/><field name="external_id"/><field name="account_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tracking" name="tracking">
+                            <field name="event_ids" readonly="1">
+                                <list create="0" delete="0"><field name="date"/><field name="status" widget="badge" decoration-success="status == 'delivered'" decoration-danger="status in ('exception', 'attempted')" decoration-info="status in ('accepted', 'in_transit', 'out_for_delivery')"/><field name="description"/><field name="location"/><field name="signer" optional="show"/></list>
+                            </field>
+                        </page>
+                        <page string="Return Labels" name="returns" invisible="is_return or not return_ids">
+                            <field name="return_ids" readonly="1"><list><field name="tracking_number"/><field name="carrier_label"/><field name="currency_id" column_invisible="1"/><field name="total_cost"/><field name="tracking_status"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_shipstation_label_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.label.list</field>
+        <field name="model">zivoit.shipstation.label</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-muted="state == 'voided'">
+                <header>
+                    <button name="action_print" type="object" string="Print in One Document" class="btn-primary"/>
+                    <button name="action_track" type="object" string="Refresh Tracking"/>
+                </header>
+                <field name="ship_date"/><field name="tracking_number"/><field name="carrier_label"/><field name="picking_id"/><field name="sale_id" optional="show"/>
+                <field name="partner_id" optional="show"/><field name="country_id" optional="hide"/>
+                <field name="tracking_status" widget="badge" decoration-success="tracking_status == 'delivered'" decoration-info="tracking_status in ('accepted', 'in_transit', 'out_for_delivery')" decoration-danger="tracking_status in ('exception', 'attempted')"/>
+                <field name="estimated_date" optional="show"/><field name="is_late" optional="hide"/><field name="is_return" optional="hide"/><field name="origin" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="quoted_cost" optional="hide"/><field name="total_cost" sum="Total"/><field name="difference" optional="hide"/>
+                <field name="state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shipstation_label_search" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.label.search</field>
+        <field name="model">zivoit.shipstation.label</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tracking_number"/><field name="picking_id"/><field name="sale_id"/><field name="partner_id"/><field name="carrier_label"/>
+                <filter name="active_labels" string="Active" domain="[('state', '!=', 'voided')]"/>
+                <filter name="voided" string="Voided" domain="[('state', '=', 'voided')]"/>
+                <separator/>
+                <filter name="in_transit" string="In Transit" domain="[('state', '=', 'done'), ('tracking_status', 'in', ('unknown', 'accepted', 'in_transit', 'out_for_delivery'))]"/>
+                <filter name="problem" string="Problems" domain="[('state', '=', 'done'), ('tracking_status', 'in', ('exception', 'attempted'))]"/>
+                <filter name="late" string="Late" domain="[('is_late', '=', True)]"/>
+                <filter name="delivered" string="Delivered" domain="[('tracking_status', '=', 'delivered')]"/>
+                <separator/>
+                <filter name="returns" string="Returns" domain="[('is_return', '=', True)]"/>
+                <filter name="over_quote" string="Cost Above Quote" domain="[('difference', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="ship_date" date="ship_date"/>
+                <group>
+                    <filter name="group_carrier" string="Carrier" context="{'group_by': 'carrier_id'}"/>
+                    <filter name="group_service" string="Service" context="{'group_by': 'service_id'}"/>
+                    <filter name="group_status" string="Tracking Status" context="{'group_by': 'tracking_status'}"/>
+                    <filter name="group_country" string="Destination" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_date" string="Ship Date" context="{'group_by': 'ship_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_shipstation_label_pivot" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.label.pivot</field>
+        <field name="model">zivoit.shipstation.label</field>
+        <field name="arch" type="xml">
+            <pivot sample="1"><field name="carrier_id" type="row"/><field name="service_id" type="row"/><field name="quoted_cost" type="measure"/><field name="total_cost" type="measure"/><field name="difference" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_shipstation_label_graph" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.label.graph</field>
+        <field name="model">zivoit.shipstation.label</field>
+        <field name="arch" type="xml">
+            <graph type="bar" sample="1"><field name="carrier_id"/><field name="total_cost" type="measure"/></graph>
+        </field>
+    </record>
+
+    <record id="action_shipstation_label" model="ir.actions.act_window">
+        <field name="name">Labels</field>
+        <field name="res_model">zivoit.shipstation.label</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_labels': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No label yet</p><p>Open a ready delivery and press Compare Rates to buy the first one.</p></field>
+    </record>
+    <record id="action_shipstation_analysis" model="ir.actions.act_window">
+        <field name="name">Shipping Cost Analysis</field>
+        <field name="res_model">zivoit.shipstation.label</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('state', '=', 'done'), ('is_test', '=', False)]</field>
+    </record>
+
+    <record id="view_shipstation_manifest_form" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.manifest.form</field>
+        <field name="model">zivoit.shipstation.manifest</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header><button name="action_print" type="object" string="Print Manifest" class="btn-primary"/></header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="carrier_id"/><field name="warehouse_id"/><field name="ship_date"/></group>
+                        <group><field name="parcel_count"/><field name="submission_id"/><field name="account_id"/></group>
+                    </group>
+                    <field name="label_ids" readonly="1"><list><field name="tracking_number"/><field name="carrier_label"/><field name="picking_id"/><field name="partner_id"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_shipstation_manifest_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.manifest.list</field>
+        <field name="model">zivoit.shipstation.manifest</field>
+        <field name="arch" type="xml"><list create="0"><field name="name"/><field name="carrier_id"/><field name="warehouse_id"/><field name="ship_date"/><field name="parcel_count"/></list></field>
+    </record>
+    <record id="action_shipstation_manifest" model="ir.actions.act_window">
+        <field name="name">Manifests</field>
+        <field name="res_model">zivoit.shipstation.manifest</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No manifest yet</p><p>Close the day with one scan sheet per carrier: ShipStation &gt; Operations &gt; Close the Day.</p></field>
+    </record>
+
+    <record id="view_shipstation_job_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.job.list</field>
+        <field name="model">zivoit.shipstation.job</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="state == 'failed'" decoration-muted="state == 'done'">
+                <header><button name="action_retry" type="object" string="Retry"/></header>
+                <field name="create_date"/><field name="kind"/><field name="record_name" string="Record"/><field name="attempts"/><field name="next_try" invisible="state != 'pending'"/>
+                <field name="error"/><field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-info="state == 'pending'"/>
+                <button name="action_open_record" type="object" string="Open" invisible="not res_id"/>
+                <button name="action_retry" type="object" string="Retry" invisible="state != 'failed'" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                <field name="res_id" column_invisible="1"/><field name="res_model" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_shipstation_job_form" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.job.form</field>
+        <field name="model">zivoit.shipstation.job</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header><button name="action_retry" type="object" string="Retry" invisible="state == 'pending'" groups="zivoit_shipstation_connector.group_shipstation_manager"/><button name="action_open_record" type="object" string="Open Record" invisible="not res_id"/><field name="state" widget="statusbar"/></header>
+                <sheet><group><group><field name="res_id" invisible="1"/><field name="res_model" invisible="1"/><field name="kind"/><field name="record_name"/><field name="account_id"/></group><group><field name="attempts"/><field name="next_try"/><field name="done_at"/></group></group><field name="error"/></sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_shipstation_job_search" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.job.search</field>
+        <field name="model">zivoit.shipstation.job</field>
+        <field name="arch" type="xml">
+            <search><field name="record_name"/><field name="error"/><filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/><filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/><filter name="done" string="Done" domain="[('state', '=', 'done')]"/><group><filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_shipstation_job" model="ir.actions.act_window">
+        <field name="name">Background Jobs</field>
+        <field name="res_model">zivoit.shipstation.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_shipstation_log_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.log.list</field>
+        <field name="model">zivoit.shipstation.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="not success"><field name="create_date"/><field name="method"/><field name="endpoint"/><field name="status"/><field name="duration" digits="[6, 2]"/><field name="user_id" optional="show"/><field name="account_id" optional="hide"/><field name="success" column_invisible="1"/></list>
+        </field>
+    </record>
+    <record id="view_shipstation_log_form" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.log.form</field>
+        <field name="model">zivoit.shipstation.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0"><sheet><group><group><field name="create_date"/><field name="method"/><field name="endpoint"/></group><group><field name="status"/><field name="duration"/><field name="user_id"/></group></group>
+                <notebook><page string="Request" name="request"><field name="request" widget="code" options="{'mode': 'javascript'}"/></page><page string="Response" name="response"><field name="response" widget="code" options="{'mode': 'javascript'}"/></page></notebook></sheet></form>
+        </field>
+    </record>
+    <record id="view_shipstation_log_search" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.log.search</field>
+        <field name="model">zivoit.shipstation.log</field>
+        <field name="arch" type="xml">
+            <search><field name="endpoint"/><field name="request"/><field name="response"/><filter name="errors" string="Errors" domain="[('success', '=', False)]"/></search>
+        </field>
+    </record>
+    <record id="action_shipstation_log" model="ir.actions.act_window">
+        <field name="name">API Logs</field>
+        <field name="res_model">zivoit.shipstation.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

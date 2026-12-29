@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="tracking_page" name="Parcel Tracking">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="title">Parcel tracking</t>
+            <div class="container py-5" style="max-width: 760px;">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <img t-attf-src="/web/image/res.company/{{ company.id }}/logo" t-att-alt="company.name" style="max-height: 56px; max-width: 220px;"/>
+                    <span class="text-muted" t-out="label.sale_id.name or label.picking_id.name or ''"/>
+                </div>
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-1" t-out="label.carrier_label or ''"/>
+                        <h2 class="mb-1" t-field="label.tracking_status"/>
+                        <p class="mb-3" t-if="label.tracking_message" t-out="label.tracking_message"/>
+                        <div t-if="problem" class="alert alert-warning">The carrier reported a problem with this parcel. We are following it.</div>
+                        <p t-if="label.tracking_status == 'delivered' and label.delivered_at">Delivered on <strong t-field="label.delivered_at" t-options="{'widget': 'datetime'}"/></p>
+                        <p t-elif="label.estimated_date">Estimated delivery: <strong t-field="label.estimated_date"/></p>
+                        <div class="d-flex my-4">
+                            <div t-foreach="steps" t-as="step" class="flex-fill text-center px-1">
+                                <div t-attf-style="height: 6px; border-radius: 3px; background-color: {{ '#2ca8e0' if step[1] else '#dfe5ec' }};"/>
+                                <small t-attf-class="{{ 'fw-bold' if step[1] else 'text-muted' }}" t-out="step[0]"/>
+                            </div>
+                        </div>
+                        <p class="mb-0">Tracking number: <strong t-out="label.tracking_number or ''"/>
+                            <a t-if="label.tracking_url" t-att-href="label.tracking_url" target="_blank" rel="noopener" class="ms-2">Carrier page</a></p>
+                    </div>
+                </div>
+                <div class="card shadow-sm mt-4" t-if="label.event_ids">
+                    <ul class="list-group list-group-flush">
+                        <li t-foreach="label.event_ids" t-as="event" class="list-group-item d-flex py-3">
+                            <div class="text-muted small" style="width: 170px;"><span t-field="event.date" t-options="{'widget': 'datetime'}"/></div>
+                            <div><div t-out="event.description or ''"/><small class="text-muted" t-out="event.location or ''"/></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

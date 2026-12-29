@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_shipstation" model="product.product">
+        <field name="name">ShipStation Shipping</field>
+        <field name="default_code">SHIPSTATION</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="delivery.product_category_deliveries"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="invoice_policy">order</field>
+    </record>
+    <record id="product_marketplace_tax" model="product.product">
+        <field name="name">Marketplace Tax</field>
+        <field name="default_code">SHIPSTATION-TAX</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="invoice_policy">order</field>
+    </record>
+
+    <record id="cron_worker" model="ir.cron">
+        <field name="name">ShipStation: process background jobs</field>
+        <field name="model_id" ref="model_zivoit_shipstation_job"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_work()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_dispatch" model="ir.cron">
+        <field name="name">ShipStation: export deliveries, import shipments, refresh tracking</field>
+        <field name="model_id" ref="model_zivoit_shipstation_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_dispatch()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_daily" model="ir.cron">
+        <field name="name">ShipStation: refresh carriers and balances, flag late parcels</field>
+        <field name="model_id" ref="model_zivoit_shipstation_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_daily()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <record id="mail_template_tracking" model="mail.template">
+        <field name="name">ShipStation: Tracking Update</field>
+        <field name="model_id" ref="model_zivoit_shipstation_label"/>
+        <field name="subject">{{ object.company_id.name }}: your parcel {{ object.sale_id.name or object.picking_id.name or '' }} is {{ dict(object._fields['tracking_status']._description_selection(object.env)).get(object.tracking_status, '').lower() }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="description">Sent to the customer when the status of a ShipStation parcel changes.</field>
+        <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-size:14px;">
+    <p>Hello <t t-out="object.partner_id.name or ''">Brandon Freeman</t>,</p>
+    <p>Your parcel <strong t-out="object.tracking_number or ''">1Z999AA10123456784</strong>
+        sent with <t t-out="object.carrier_label or ''">UPS Ground</t> has a new status:
+        <strong t-out="dict(object._fields['tracking_status']._description_selection(object.env)).get(object.tracking_status, '')">In Transit</strong>.</p>
+    <p t-if="object.tracking_message" t-out="object.tracking_message">Departed from the sorting facility.</p>
+    <p t-if="object.estimated_date and object.tracking_status != 'delivered'">Estimated delivery: <strong t-out="format_date(object.estimated_date)">Jan 4, 2027</strong></p>
+    <p style="margin:24px 0;"><a t-att-href="object.portal_url" style="background-color:#0f4c81;color:#ffffff;padding:10px 18px;text-decoration:none;border-radius:4px;">Track my parcel</a></p>
+    <p>Thank you,<br/><t t-out="object.company_id.name or ''">YourCompany</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

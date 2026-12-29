@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="ShipStation" web_icon="zivoit_shipstation_connector,static/description/icon.png" groups="stock.group_stock_user" sequence="145"/>
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="action_shipstation_dashboard" sequence="1"/>
+    <menuitem id="menu_operations" name="Operations" parent="menu_root" sequence="10"/>
+    <menuitem id="menu_labels" name="Labels" parent="menu_operations" action="action_shipstation_label" sequence="1"/>
+    <menuitem id="menu_manifest_wizard" name="Close the Day" parent="menu_operations" action="action_shipstation_manifest_wizard" sequence="5"/>
+    <menuitem id="menu_manifests" name="Manifests" parent="menu_operations" action="action_shipstation_manifest" sequence="6"/>
+    <menuitem id="menu_reporting" name="Cost Analysis" parent="menu_root" action="action_shipstation_analysis" sequence="20"/>
+    <menuitem id="menu_monitoring" name="Monitoring" parent="menu_root" sequence="30"/>
+    <menuitem id="menu_jobs" name="Background Jobs" parent="menu_monitoring" action="action_shipstation_job" sequence="1"/>
+    <menuitem id="menu_logs" name="API Logs" parent="menu_monitoring" action="action_shipstation_log" groups="group_shipstation_manager" sequence="2"/>
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" groups="group_shipstation_manager" sequence="90"/>
+    <menuitem id="menu_rules" name="Shipping Rules" parent="menu_config" action="action_shipstation_rule" sequence="1"/>
+    <menuitem id="menu_methods" name="Delivery Methods" parent="menu_config" action="delivery.action_delivery_carrier_form" sequence="2"/>
+    <menuitem id="menu_services" name="Services" parent="menu_config" action="action_shipstation_service" sequence="3"/>
+    <menuitem id="menu_packages" name="Package Types" parent="menu_config" action="action_shipstation_package" sequence="4"/>
+</odoo>

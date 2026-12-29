@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_zivoit_shipstation_account_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.account multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_account"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_carrier_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.carrier multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_carrier"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_service_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.service multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_service"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_package_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.package multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_package"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_warehouse_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.warehouse multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_warehouse"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_store_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.store multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_store"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_rule_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.rule multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_label_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.label multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_label"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_tracking_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.tracking multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_tracking"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_manifest_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.manifest multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_manifest"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_job_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.job multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_job"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_zivoit_shipstation_log_company" model="ir.rule">
+        <field name="name">zivoit.shipstation.log multi-company</field>
+        <field name="model_id" ref="model_zivoit_shipstation_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

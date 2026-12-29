@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shipstation_account_form" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.account.form</field>
+        <field name="model">zivoit.shipstation.account</field>
+        <field name="arch" type="xml">
+            <form string="ShipStation Account">
+                <header>
+                    <button name="action_connect" type="object" string="Connect" class="btn-primary" invisible="state == 'connected'" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <button name="action_sync_shipments" type="object" string="Import Shipments" class="btn-primary" invisible="state != 'connected'"  groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <button name="action_sync_metadata" type="object" string="Refresh Carriers" invisible="state != 'connected'" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <button name="action_import_products" type="object" string="Match Products" invisible="state != 'connected'" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <button name="action_enable_webhooks" type="object" string="Enable Real-time Updates" invisible="state != 'connected' or webhook_active" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <button name="action_disable_webhooks" type="object" string="Disable Real-time Updates" invisible="not webhook_active" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <button name="action_disconnect" type="object" string="Disconnect" invisible="state != 'connected'" groups="zivoit_shipstation_connector.group_shipstation_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not last_error"><field name="last_error" readonly="1"/></div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not test_mode">Test labels are on: labels are printed as samples and must not be shipped.</div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_ready" type="object" class="oe_stat_button" icon="fa-cubes"><field name="ready_count" widget="statinfo" string="To Ship"/></button>
+                        <button name="action_view_labels" type="object" class="oe_stat_button" icon="fa-tag"><field name="label_count" widget="statinfo" string="Labels"/></button>
+                        <button name="action_view_labels" type="object" class="oe_stat_button" icon="fa-truck" context="{'label_filter': 'in_transit'}"><field name="transit_count" widget="statinfo" string="In Transit"/></button>
+                        <button name="action_view_labels" type="object" class="oe_stat_button" icon="fa-exclamation-triangle" context="{'label_filter': 'problem'}"><field name="exception_count" widget="statinfo" string="Problems"/></button>
+                        <button name="action_view_failed_jobs" type="object" class="oe_stat_button" icon="fa-times-circle"><field name="failed_job_count" widget="statinfo" string="Failed Jobs"/></button>
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-history" groups="zivoit_shipstation_connector.group_shipstation_manager"><div class="o_stat_info"><span class="o_stat_text">API Logs</span></div></button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Connected" bg_color="text-bg-success" invisible="not active or state != 'connected'"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. ShipStation US"/></h1></div>
+                    <group>
+                        <group string="Connection">
+                            <field name="active" invisible="1"/>
+                            <field name="webhook_active" invisible="1"/>
+                            <field name="has_v1" invisible="1"/>
+                            <field name="api_version" widget="radio" readonly="state == 'connected'"/>
+                            <field name="api_key" password="True" required="1" readonly="state == 'connected'"/>
+                            <field name="api_secret" password="True" invisible="api_version != 'v1'" required="api_version == 'v1'" readonly="state == 'connected'"/>
+                            <field name="use_v1_orders" invisible="api_version != 'v2'" readonly="state == 'connected'"/>
+                            <field name="v1_api_key" password="True" invisible="api_version != 'v2' or not use_v1_orders" required="api_version == 'v2' and use_v1_orders" readonly="state == 'connected'"/>
+                            <field name="v1_api_secret" password="True" invisible="api_version != 'v2' or not use_v1_orders" required="api_version == 'v2' and use_v1_orders" readonly="state == 'connected'"/>
+                            <field name="api_url" groups="base.group_no_one" readonly="state == 'connected'"/>
+                        </group>
+                        <group string="General">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'connected'"/>
+                            <field name="currency_id"/>
+                            <field name="exception_user_id"/>
+                            <field name="fallback_phone"/>
+                            <field name="last_shipment_sync" readonly="1"/>
+                            <field name="last_webhook" invisible="not webhook_active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Settings" name="settings">
+                            <group>
+                                <group string="Labels">
+                                    <field name="test_mode"/>
+                                    <field name="label_format" invisible="api_version == 'v1'"/>
+                                    <field name="label_layout" invisible="api_version == 'v1' or label_format != 'pdf'"/>
+                                    <field name="address_validation" invisible="api_version == 'v1'"/>
+                                    <field name="price_guard"/>
+                                    <field name="low_balance"/>
+                                </group>
+                                <group string="Automation">
+                                    <field name="auto_export"/>
+                                    <field name="auto_sync_shipments"/>
+                                    <field name="auto_validate"/>
+                                    <field name="auto_tracking" invisible="api_version == 'v1'"/>
+                                    <field name="notify_customer" invisible="api_version == 'v1'"/>
+                                    <field name="late_days" invisible="api_version == 'v1'"/>
+                                </group>
+                                <group string="Real-time Updates" groups="zivoit_shipstation_connector.group_shipstation_manager">
+                                    <field name="webhook_url" widget="CopyClipboardChar" readonly="1"/>
+                                    <field name="verify_signature" invisible="api_version == 'v1'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Carriers" name="carriers">
+                            <field name="carrier_ids" readonly="1">
+                                <list>
+                                    <field name="name"/><field name="nickname"/><field name="account_number" optional="hide"/>
+                                    <field name="service_count" string="Services"/><field name="requires_funds"/>
+                                    <field name="currency_id" column_invisible="1"/><field name="balance" invisible="not requires_funds"/><field name="send_rates" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ship-from Locations" name="locations">
+                            <field name="warehouse_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="name"/><field name="address"/><field name="is_default"/><field name="warehouse_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Shipping Rules" name="rules">
+                            <field name="rule_ids" context="{'default_account_id': id}">
+                                <list>
+                                    <field name="sequence" widget="handle"/><field name="name"/><field name="destination"/>
+                                    <field name="min_weight" optional="show"/><field name="max_weight" optional="show"/>
+                                    <field name="strategy"/><field name="service_id"/><field name="use_count"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Stores" name="stores" invisible="not has_v1">
+                            <field name="store_ids" context="{'default_account_id': id}">
+                                <list create="0" delete="0">
+                                    <field name="name"/><field name="marketplace"/><field name="import_orders"/><field name="auto_confirm"/>
+                                    <field name="warehouse_id" optional="show"/><field name="team_id" optional="show"/><field name="last_import" optional="show"/>
+                                    <button name="action_import_now" type="object" string="Import Now" invisible="not import_orders"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <div class="oe_title"><h1><field name="name"/></h1><field name="marketplace"/></div>
+                                        <group>
+                                            <field name="company_id" invisible="1"/><field name="account_id" invisible="1"/>
+                                            <group string="Order Import">
+                                                <field name="import_orders"/><field name="auto_confirm" invisible="not import_orders"/>
+                                                <field name="create_products" invisible="not import_orders"/><field name="apply_taxes" invisible="not import_orders"/>
+                                                <field name="last_import"/>
+                                            </group>
+                                            <group string="Odoo">
+                                                <field name="warehouse_id"/><field name="team_id"/><field name="method_id"/><field name="export_store"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_shipstation_account_kanban" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.account.kanban</field>
+        <field name="model">zivoit.shipstation.account</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard" highlight_color="color" group_create="0" records_draggable="0">
+                <field name="state"/>
+                <field name="currency_id"/>
+                <field name="webhook_active"/>
+                <field name="test_mode"/>
+                <templates>
+                    <t t-name="menu" groups="zivoit_shipstation_connector.group_shipstation_manager">
+                        <field name="color" widget="kanban_color_picker"/>
+                        <a role="menuitem" type="open" class="dropdown-item">Settings</a>
+                    </t>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start pe-4">
+                            <field name="name" class="fw-bold fs-4"/>
+                            <field name="state" widget="badge" decoration-success="state == 'connected'" decoration-danger="state == 'error'" decoration-muted="state == 'draft'"/>
+                        </div>
+                        <div class="text-muted small mb-3">
+                            <field name="carrier_count"/> carriers
+                            <t t-if="record.webhook_active.raw_value"> | Real-time</t>
+                            <t t-if="record.test_mode.raw_value"> | Test labels</t>
+                        </div>
+                        <div class="row g-2 text-center">
+                            <div class="col-4"><a name="action_view_ready" type="object" class="d-block border rounded p-2"><field name="ready_count" class="fs-3 fw-bold d-block"/>To ship</a></div>
+                            <div class="col-4"><a name="action_view_labels" type="object" context="{'label_filter': 'in_transit'}" class="d-block border rounded p-2"><field name="transit_count" class="fs-3 fw-bold d-block"/>In transit</a></div>
+                            <div class="col-4"><a name="action_view_labels" type="object" context="{'label_filter': 'delivered'}" class="d-block border rounded p-2"><field name="delivered_count" class="fs-3 fw-bold d-block"/>Delivered</a></div>
+                            <div class="col-4"><a name="action_view_labels" type="object" context="{'label_filter': 'problem'}" class="d-block border rounded p-2"><span t-att-class="record.exception_count.raw_value ? 'text-danger' : ''"><field name="exception_count" class="fs-3 fw-bold d-block"/></span>Problems</a></div>
+                            <div class="col-4"><a name="action_view_failed_jobs" type="object" class="d-block border rounded p-2"><span t-att-class="record.failed_job_count.raw_value ? 'text-danger' : ''"><field name="failed_job_count" class="fs-3 fw-bold d-block"/></span>Failed jobs</a></div>
+                            <div class="col-4"><a name="action_view_labels" type="object" class="d-block border rounded p-2"><field name="label_count" class="fs-3 fw-bold d-block"/>Labels</a></div>
+                        </div>
+                        <div class="mt-3 d-flex justify-content-between"><span class="text-muted">Postage this month</span><field name="month_cost" widget="monetary" class="fw-bold"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_shipstation_account_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.account.list</field>
+        <field name="model">zivoit.shipstation.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/><field name="name"/><field name="api_version"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'connected'" decoration-danger="state == 'error'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_shipstation_dashboard" model="ir.actions.act_window">
+        <field name="name">ShipStation</field>
+        <field name="res_model">zivoit.shipstation.account</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Connect your ShipStation account</p><p>Paste your API key, press Connect, and compare every carrier from Odoo.</p></field>
+    </record>
+
+    <record id="view_shipstation_rule_form" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.rule.form</field>
+        <field name="model">zivoit.shipstation.rule</field>
+        <field name="arch" type="xml">
+            <form string="Shipping Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Light parcels by post"/></h1></div>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <group string="When">
+                            <field name="account_id" options="{'no_create': True}"/>
+                            <label for="min_weight" string="Weight"/>
+                            <div class="o_row"><field name="min_weight" class="oe_inline"/> to <field name="max_weight" class="oe_inline"/> <field name="weight_uom_name" class="oe_inline"/></div>
+                            <label for="min_value" string="Order Value"/>
+                            <div class="o_row"><field name="min_value" class="oe_inline"/> to <field name="max_value" class="oe_inline"/></div>
+                            <field name="destination"/>
+                            <field name="country_ids" widget="many2many_tags"/>
+                            <field name="state_ids" widget="many2many_tags"/>
+                            <field name="zip_prefixes"/>
+                            <field name="categ_ids" widget="many2many_tags"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="warehouse_ids" widget="many2many_tags"/>
+                            <field name="team_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Then">
+                            <field name="strategy" widget="radio"/>
+                            <field name="service_id" invisible="strategy != 'service'" required="strategy == 'service'"/>
+                            <field name="max_days" invisible="strategy != 'best_value'"/>
+                            <field name="carrier_ids" widget="many2many_tags" invisible="strategy == 'service'"/>
+                            <field name="package_id"/>
+                            <field name="confirmation"/>
+                            <field name="insurance"/>
+                            <field name="use_count"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_shipstation_rule_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.rule.list</field>
+        <field name="model">zivoit.shipstation.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/><field name="name"/><field name="account_id"/><field name="destination"/>
+                <field name="min_weight"/><field name="max_weight"/><field name="min_value" optional="hide"/><field name="max_value" optional="hide"/>
+                <field name="strategy"/><field name="service_id"/><field name="use_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_shipstation_rule" model="ir.actions.act_window">
+        <field name="name">Shipping Rules</field>
+        <field name="res_model">zivoit.shipstation.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Choose services automatically</p><p>The first rule matching the weight, value, destination or products of an order decides the service, package, confirmation and insurance.</p></field>
+    </record>
+
+    <record id="view_shipstation_service_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.service.list</field>
+        <field name="model">zivoit.shipstation.service</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/><field name="carrier_id"/><field name="code"/><field name="domestic"/><field name="international"/><field name="multi_package"/><field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_shipstation_service" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">zivoit.shipstation.service</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_shipstation_package_list" model="ir.ui.view">
+        <field name="name">zivoit.shipstation.package.list</field>
+        <field name="model">zivoit.shipstation.package</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0">
+                <field name="account_id" column_invisible="1"/>
+                <field name="carrier_id" readonly="1"/><field name="name"/><field name="code" readonly="1"/><field name="length"/><field name="width"/><field name="height"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_shipstation_package" model="ir.actions.act_window">
+        <field name="name">Package Types</field>
+        <field name="res_model">zivoit.shipstation.package</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

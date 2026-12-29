@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delivery_carrier_form_shipstation" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.shipstation</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//button[@name='toggle_prod_environment'])[1]" position="attributes">
+                <attribute name="invisible" add="(delivery_type == 'zivoit_shipstation')" separator=" or "/>
+            </xpath>
+            <xpath expr="(//button[@name='toggle_prod_environment'])[2]" position="attributes">
+                <attribute name="invisible" add="(delivery_type == 'zivoit_shipstation')" separator=" or "/>
+            </xpath>
+            <xpath expr="(//button[@name='toggle_debug'])[1]" position="attributes">
+                <attribute name="invisible" add="(delivery_type == 'zivoit_shipstation')" separator=" or "/>
+            </xpath>
+            <xpath expr="(//button[@name='toggle_debug'])[2]" position="attributes">
+                <attribute name="invisible" add="(delivery_type == 'zivoit_shipstation')" separator=" or "/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="ShipStation" name="shipstation" invisible="delivery_type != 'zivoit_shipstation'">
+                    <group>
+                        <group string="Service">
+                            <field name="ss_account_id" required="delivery_type == 'zivoit_shipstation'" options="{'no_create': True}"/>
+                            <field name="ss_strategy" widget="radio" required="delivery_type == 'zivoit_shipstation'"/>
+                            <field name="ss_service_id" invisible="ss_strategy != 'service'" required="delivery_type == 'zivoit_shipstation' and ss_strategy == 'service'" options="{'no_create': True}"/>
+                            <field name="ss_max_days" invisible="ss_strategy != 'best_value'"/>
+                            <field name="ss_carrier_ids" widget="many2many_tags" invisible="ss_strategy == 'service'" options="{'no_create': True}"/>
+                            <field name="ss_use_rules"/>
+                        </group>
+                        <group string="Parcel">
+                            <field name="ss_package_type_id"/>
+                            <field name="ss_package_id" options="{'no_create': True}"/>
+                            <field name="ss_confirmation"/>
+                            <field name="ss_insurance"/>
+                            <field name="ss_saturday"/>
+                        </group>
+                        <group string="Customs">
+                            <field name="ss_customs_contents"/>
+                            <field name="ss_customs_non_delivery"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form_shipstation" model="ir.ui.view">
+        <field name="name">stock.picking.form.shipstation</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='send_to_shipper']" position="after">
+                <button name="action_ss_compare" type="object" string="Compare Rates" class="btn-primary" groups="stock.group_stock_user"
+                        invisible="delivery_type != 'zivoit_shipstation' or picking_type_code != 'outgoing' or state not in ('assigned', 'done') or ss_status not in ('none', 'exported')"/>
+                <button name="action_ss_export" type="object" string="Send to ShipStation" groups="stock.group_stock_user"
+                        invisible="delivery_type != 'zivoit_shipstation' or picking_type_code != 'outgoing' or state != 'assigned' or ss_status != 'none' or ss_source_order_id"/>
+                <button name="action_ss_print_labels" type="object" string="Print Label" groups="stock.group_stock_user"
+                        invisible="delivery_type != 'zivoit_shipstation' or ss_status in ('none', 'exported')"/>
+            </xpath>
+            <xpath expr="//header" position="after">
+                <div class="alert alert-danger mb-0" role="alert" invisible="not ss_error"><strong>ShipStation: </strong><field name="ss_error" readonly="1" nolabel="1" class="d-inline"/></div>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_ss_view_labels" type="object" class="oe_stat_button" icon="fa-tag" invisible="not ss_label_count">
+                    <field name="ss_label_count" widget="statinfo" string="Labels"/>
+                </button>
+            </div>
+            <xpath expr="//group[@name='carrier_data']" position="inside">
+                <field name="ss_account_id" invisible="1"/>
+                <field name="ss_source_order_id" invisible="1"/>
+                <field name="ss_status" widget="badge" invisible="delivery_type != 'zivoit_shipstation'" decoration-success="ss_status == 'delivered'" decoration-info="ss_status in ('exported', 'label', 'transit')" decoration-danger="ss_status == 'exception'"/>
+                <field name="ss_service_id" invisible="delivery_type != 'zivoit_shipstation'" readonly="ss_status not in ('none', 'exported')" placeholder="Chosen automatically" options="{'no_create': True, 'no_open': True}"/>
+                <field name="ss_remote_ref" invisible="not ss_remote_ref"/>
+                <field name="carrier_price" string="Shipping Cost" invisible="delivery_type != 'zivoit_shipstation' or not carrier_price" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_list_shipstation" model="ir.ui.view">
+        <field name="name">stock.picking.list.shipstation</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="ss_status" optional="hide" widget="badge" decoration-success="ss_status == 'delivered'" decoration-info="ss_status in ('exported', 'label', 'transit')" decoration-danger="ss_status == 'exception'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_search_shipstation" model="ir.ui.view">
+        <field name="name">stock.picking.search.shipstation</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <filter name="starred" position="after">
+                <separator/>
+                <filter name="ss_to_label" string="ShipStation: To Label" domain="[('ss_account_id', '!=', False), ('state', '=', 'assigned'), ('ss_status', 'in', ('none', 'exported'))]"/>
+                <filter name="ss_labelled" string="ShipStation: Label Ready" domain="[('ss_status', '=', 'label')]"/>
+                <filter name="ss_problem" string="ShipStation: Problems" domain="['|', ('ss_status', '=', 'exception'), ('ss_error', '!=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_server_queue_labels" model="ir.actions.server">
+        <field name="name">ShipStation: Buy Labels</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_ss_queue_labels()</field>
+    </record>
+    <record id="action_server_print_labels" model="ir.actions.server">
+        <field name="name">ShipStation: Print Labels</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_ss_print_labels()</field>
+    </record>
+
+    <record id="view_order_form_shipstation" model="ir.ui.view">
+        <field name="name">sale.order.form.shipstation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="delivery.view_order_form_with_carrier"/>
+        <field name="arch" type="xml">
+            <div name="so_button_below_order_lines" position="inside">
+                <field name="ss_can_compare" invisible="1"/>
+                <button name="action_ss_compare" type="object" string="Compare Rates" class="btn-secondary" invisible="is_all_service or not order_line or not ss_can_compare"/>
+            </div>
+            <div name="button_box" position="inside">
+                <button name="action_ss_view_labels" type="object" class="oe_stat_button" icon="fa-truck" invisible="not ss_label_count">
+                    <field name="ss_label_count" widget="statinfo" string="Shipments"/>
+                </button>
+            </div>
+            <xpath expr="//group[@name='sale_shipping']" position="inside">
+                <field name="ss_service_id" invisible="not ss_service_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="ss_quoted_cost" invisible="not ss_quoted_cost"/>
+                <field name="ss_store_id" invisible="not ss_store_id" options="{'no_open': True}"/>
+                <field name="ss_order_ref" invisible="not ss_order_ref"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
